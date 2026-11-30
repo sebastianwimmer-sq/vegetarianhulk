@@ -692,12 +692,26 @@
 "ort": "Illertissen",
 "plz": "89257"
 },
+"48.24156,12.52679": {
+"bezirk": "",
+"kreis": "Landkreis Mühldorf am Inn",
+"land": "Bayern",
+"ort": "Mühldorf a. Inn",
+"plz": "84453"
+},
 "48.258,13.0375": {
 "bezirk": "",
 "kreis": "Bezirk Braunau",
 "land": "Oberösterreich",
 "ort": "Braunau am Inn",
 "plz": ""
+},
+"48.27558,10.22946": {
+"bezirk": "",
+"kreis": "Landkreis Neu-Ulm",
+"land": "Bayern",
+"ort": "Schleebuch",
+"plz": "89297"
 },
 "48.2765,10.07595": {
 "bezirk": "",
@@ -1826,6 +1840,13 @@
 "ort": "Nürnberg",
 "plz": "90480"
 },
+"49.45394,11.07731": {
+"bezirk": "",
+"kreis": "Nürnberg",
+"land": "Bayern",
+"ort": "Nürnberg",
+"plz": "90403"
+},
 "49.45523,11.11213": {
 "bezirk": "",
 "kreis": "Nürnberg",
@@ -2253,6 +2274,13 @@
 "ort": "Haßfurt",
 "plz": "97437"
 },
+"50.04334,7.80431": {
+"bezirk": "",
+"kreis": "Rheingau-Taunus-Kreis",
+"land": "Hessen",
+"ort": "Lorch (Rhein)",
+"plz": "65391"
+},
 "50.04498,10.23429": {
 "bezirk": "",
 "kreis": "",
@@ -2294,6 +2322,13 @@
 "land": "Bayern",
 "ort": "Kahl am Main",
 "plz": "63796"
+},
+"50.10155,10.99993": {
+"bezirk": "",
+"kreis": "Landkreis Lichtenfels",
+"land": "Bayern",
+"ort": "Bad Staffelstein",
+"plz": "96231"
 },
 "50.10157,10.99992": {
 "bezirk": "",
@@ -2932,6 +2967,13 @@
 "ort": "Dippoldiswalde",
 "plz": ""
 },
+"50.85069,12.46307": {
+"bezirk": "",
+"kreis": "Zwickau",
+"land": "Sachsen",
+"ort": "Meerane",
+"plz": "08393"
+},
 "50.85116,11.19308": {
 "bezirk": "",
 "kreis": "Landkreis Weimarer Land",
@@ -3065,6 +3107,13 @@
 "ort": "Freiberg",
 "plz": ""
 },
+"50.91905,14.05702": {
+"bezirk": "",
+"kreis": "Sächsische Schweiz-Osterzgebirge",
+"land": "Sachsen",
+"ort": "Königstein",
+"plz": "01824"
+},
 "50.91992,6.95301": {
 "bezirk": "",
 "kreis": "Köln",
@@ -3092,6 +3141,13 @@
 "land": "Thüringen",
 "ort": "Dürrenberg",
 "plz": "07586"
+},
+"50.93349,12.70594": {
+"bezirk": "",
+"kreis": "Mittelsachsen",
+"land": "Sachsen",
+"ort": "Penig",
+"plz": "09322"
 },
 "50.93512,6.94042": {
 "bezirk": "",
@@ -3184,6 +3240,13 @@
 "ort": "Weimar",
 "plz": "99428"
 },
+"50.96231,13.94187": {
+"bezirk": "",
+"kreis": "Sächsische Schweiz-Osterzgebirge",
+"land": "Sachsen",
+"ort": "Pirna",
+"plz": ""
+},
 "50.96553,11.34392": {
 "bezirk": "",
 "kreis": "",
@@ -3197,6 +3260,13 @@
 "land": "Thüringen",
 "ort": "Eisenach",
 "plz": "99817"
+},
+"50.96818,11.90587": {
+"bezirk": "",
+"kreis": "Saale-Holzland-Kreis",
+"land": "Thüringen",
+"ort": "Eisenberg",
+"plz": "07607"
 },
 "50.96825,11.90567": {
 "bezirk": "",
@@ -3450,6 +3520,13 @@
 "ort": "Grevenbroich",
 "plz": "41515"
 },
+"51.09404,7.19535": {
+"bezirk": "",
+"kreis": "Rheinisch-Bergischer Kreis",
+"land": "Nordrhein-Westfalen",
+"ort": "Wermelskirchen",
+"plz": "42929"
+},
 "51.09998,6.15495": {
 "bezirk": "",
 "kreis": "Kreis Heinsberg",
@@ -3470,6 +3547,13 @@
 "land": "Nordrhein-Westfalen",
 "ort": "Jüchen",
 "plz": "41363"
+},
+"51.10499,13.62871": {
+"bezirk": "",
+"kreis": "Meißen",
+"land": "Sachsen",
+"ort": "Radebeul",
+"plz": ""
 },
 "51.10863,10.64519": {
 "bezirk": "",
@@ -3617,6 +3701,13 @@
 "land": "Nordrhein-Westfalen",
 "ort": "Mönchengladbach",
 "plz": "41236"
+},
+"51.16862,6.93317": {
+"bezirk": "",
+"kreis": "Kreis Mettmann",
+"land": "Nordrhein-Westfalen",
+"ort": "Hilden",
+"plz": "40723"
 },
 "51.17921,13.47558": {
 "bezirk": "",
@@ -4367,6 +4458,13 @@
 "ort": "Alfen",
 "plz": ""
 },
+"51.6812,7.81916": {
+"bezirk": "",
+"kreis": "Hamm",
+"land": "Nordrhein-Westfalen",
+"ort": "Hamm",
+"plz": ""
+},
 "51.68147,12.53747": {
 "bezirk": "",
 "kreis": "Wittenberg",
@@ -4458,6 +4556,13 @@
 "ort": "Ermsleben",
 "plz": "06463"
 },
+"51.73214,11.16642": {
+"bezirk": "",
+"kreis": "Landkreis Harz",
+"land": "Sachsen-Anhalt",
+"ort": "Ballenstedt",
+"plz": ""
+},
 "51.73882,6.85659": {
 "bezirk": "",
 "kreis": "Kreis Borken",
@@ -4499,6 +4604,20 @@
 "land": "Sachsen-Anhalt",
 "ort": "Wernigerode",
 "plz": "38879"
+},
+"51.76255,7.39615": {
+"bezirk": "",
+"kreis": "Kreis Coesfeld",
+"land": "Nordrhein-Westfalen",
+"ort": "Lüdinghausen",
+"plz": ""
+},
+"51.76448,8.5623": {
+"bezirk": "",
+"kreis": "Kreis Paderborn",
+"land": "Nordrhein-Westfalen",
+"ort": "Delbrück",
+"plz": "33129"
 },
 "51.79204,10.95319": {
 "bezirk": "",
@@ -4696,6 +4815,13 @@
 "ort": "Münster",
 "plz": "48143"
 },
+"51.97323,7.28796": {
+"bezirk": "",
+"kreis": "Kreis Coesfeld",
+"land": "Nordrhein-Westfalen",
+"ort": "Billerbeck",
+"plz": "48727"
+},
 "51.9776,7.2913": {
 "bezirk": "",
 "kreis": "Kreis Coesfeld",
@@ -4709,6 +4835,20 @@
 "land": "Sachsen-Anhalt",
 "ort": "Schönebeck (Elbe)",
 "plz": "39218"
+},
+"52.06149,11.4405": {
+"bezirk": "",
+"kreis": "Börde",
+"land": "Sachsen-Anhalt",
+"ort": "Wanzleben-Börde",
+"plz": "39164"
+},
+"52.07219,11.83337": {
+"bezirk": "",
+"kreis": "Jerichower Land",
+"land": "Sachsen-Anhalt",
+"ort": "Gommern",
+"plz": "39245"
 },
 "52.08375,8.74605": {
 "bezirk": "",
@@ -4752,6 +4892,13 @@
 "ort": "Magdeburg",
 "plz": ""
 },
+"52.12883,11.83055": {
+"bezirk": "",
+"kreis": "Jerichower Land",
+"land": "Sachsen-Anhalt",
+"ort": "Gommern",
+"plz": "39291"
+},
 "52.13159,11.63889": {
 "bezirk": "",
 "kreis": "Magdeburg",
@@ -4766,12 +4913,26 @@
 "ort": "Ummendorf",
 "plz": "39365"
 },
+"52.15796,11.71584": {
+"bezirk": "",
+"kreis": "Jerichower Land",
+"land": "Sachsen-Anhalt",
+"ort": "Biederitz",
+"plz": "39175"
+},
 "52.1687,11.63587": {
 "bezirk": "",
 "kreis": "Magdeburg",
 "land": "Sachsen-Anhalt",
 "ort": "Magdeburg",
 "plz": ""
+},
+"52.20352,11.6184": {
+"bezirk": "",
+"kreis": "Börde",
+"land": "Sachsen-Anhalt",
+"ort": "Barleben",
+"plz": "39179"
 },
 "52.22289,13.76609": {
 "bezirk": "",
@@ -4793,6 +4954,20 @@
 "land": "Brandenburg",
 "ort": "Mittenwalde",
 "plz": "15749"
+},
+"52.27395,11.85636": {
+"bezirk": "",
+"kreis": "Jerichower Land",
+"land": "Sachsen-Anhalt",
+"ort": "Burg",
+"plz": "39288"
+},
+"52.29141,11.41216": {
+"bezirk": "",
+"kreis": "Börde",
+"land": "Sachsen-Anhalt",
+"ort": "Haldensleben",
+"plz": "39340"
 },
 "52.29164,13.79064": {
 "bezirk": "",
@@ -4942,6 +5117,13 @@
 "plz": "49434"
 },
 "52.48657,13.35927": {
+"bezirk": "",
+"kreis": "Berlin",
+"land": "Berlin",
+"ort": "Berlin",
+"plz": ""
+},
+"52.49714,13.44993": {
 "bezirk": "",
 "kreis": "Berlin",
 "land": "Berlin",
@@ -5276,6 +5458,13 @@
 "land": "Sachsen-Anhalt",
 "ort": "Seehausen (Altmark)",
 "plz": "39615"
+},
+"52.98512,9.84061": {
+"bezirk": "",
+"kreis": "Heidekreis",
+"land": "Niedersachsen",
+"ort": "Soltau",
+"plz": "29614"
 },
 "52.99221,11.58366": {
 "bezirk": "",
