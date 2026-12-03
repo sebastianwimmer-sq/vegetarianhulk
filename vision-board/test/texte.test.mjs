@@ -17,3 +17,7 @@ test('unbekannte Sprache fällt auf DE zurück', () => assert.deepEqual(texte('f
 test('die fünf Bereiche gibt es in beiden Sprachen', () => {
   for (const s of ['de', 'en']) for (const b of ['disziplin', 'glaube', 'koerper', 'bauen', 'eigenes']) assert.ok(texte(s)[`bereich_${b}`]);
 });
+test('Vers im Wortlaut der Startseite (DE) und KJV (EN)', () => {
+  assert.equal(texte('de').vers_text, '„Denn siebenmal fällt der Gerechte und steht wieder auf.“');
+  assert.equal(texte('en').vers_text, '“For a just man falleth seven times, and riseth up again.”');
+});

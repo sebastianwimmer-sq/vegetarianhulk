@@ -35,6 +35,12 @@ import RADAR_DOI_HTML_EN from '../../email-templates/confirm-radar.en.html';
 import RADAR_WILLKOMMEN_HTML from '../../email-templates/welcome-radar.html';
 import RADAR_WILLKOMMEN_HTML_EN from '../../email-templates/welcome-radar.en.html';
 import WELCOME_HTML_EN from '../../email-templates/welcome-berg-starter.en.html';
+/* Vision Board (03.12.2026): Bestätigung und die einzelne Reset-Mail, siehe reset.js. */
+import RESET_DOI_HTML from '../../email-templates/confirm-reset.html';
+import RESET_DOI_HTML_EN from '../../email-templates/confirm-reset.en.html';
+import RESET_HTML from '../../email-templates/reset.html';
+import RESET_HTML_EN from '../../email-templates/reset.en.html';
+import { resetBestaetigen, RESET_SEITE, WAS } from './reset.js';
 
 /* Je Sprache: Liste, Mails, Danke-Seite. Englisch geht auf eine eigene Brevo-Liste
    (NL_LIST_ID_EN) — die deutsche Liste bekommt nie eine englische Anmeldung und umgekehrt. */
@@ -42,11 +48,13 @@ const SPRACHEN = {
   de: { liste: (env) => Number(env.NL_LIST_ID), doi: () => DOI_HTML, starter: () => WELCOME_HTML,
     doiBetreff: 'Fast dabei — einmal bestätigen 🏔️', starterBetreff: 'Dein Berg-Starter 🏔️',
     danke: 'https://vegetarianhulk.de/danke.html', abmelden: 'Abmelden',
-    radar: { doi: () => RADAR_DOI_HTML, willkommen: () => RADAR_WILLKOMMEN_HTML, doiBetreff: 'Weihnachtsmarkt-Radar: einmal bestätigen', betreff: 'Du bist dabei: Weihnachtsmarkt-Radar', seite: 'https://vegetarianhulk.de/weihnachtsmarkt/' } },
+    radar: { doi: () => RADAR_DOI_HTML, willkommen: () => RADAR_WILLKOMMEN_HTML, doiBetreff: 'Weihnachtsmarkt-Radar: einmal bestätigen', betreff: 'Du bist dabei: Weihnachtsmarkt-Radar', seite: 'https://vegetarianhulk.de/weihnachtsmarkt/' },
+    reset: { doi: () => RESET_DOI_HTML, mail: () => RESET_HTML, doiBetreff: 'Vision Board: einmal bestätigen', betreff: 'Dein 3-Tage-Reset' } },
   en: { liste: (env) => Number(env.NL_LIST_ID_EN), doi: () => DOI_HTML_EN, starter: () => WELCOME_HTML_EN,
     doiBetreff: 'Almost there — confirm once 🏔️', starterBetreff: 'Your Hike Starter 🏔️',
     danke: 'https://vegetarianhulk.de/en/thanks/', abmelden: 'Unsubscribe',
-    radar: { doi: () => RADAR_DOI_HTML_EN, willkommen: () => RADAR_WILLKOMMEN_HTML_EN, doiBetreff: 'Christmas Market Radar: confirm once', betreff: 'You are in: Christmas Market Radar', seite: 'https://vegetarianhulk.de/en/christmas-markets/' } },
+    radar: { doi: () => RADAR_DOI_HTML_EN, willkommen: () => RADAR_WILLKOMMEN_HTML_EN, doiBetreff: 'Christmas Market Radar: confirm once', betreff: 'You are in: Christmas Market Radar', seite: 'https://vegetarianhulk.de/en/christmas-markets/' },
+    reset: { doi: () => RESET_DOI_HTML_EN, mail: () => RESET_HTML_EN, doiBetreff: 'Vision Board: confirm once', betreff: 'Your 3-day reset' } },
 };
 /** Nur 'en' ist englisch; alles andere (auch Fehlendes) bleibt deutsch. */
 const spracheVon = (wert) => (wert === 'en' ? 'en' : 'de');
@@ -246,14 +254,15 @@ function fuellen(html, s) {
 
 async function sendDoiMail(env, email, confirmUrl, sprache = 'de', thema = '') {
   const s = SPRACHEN[sprache];
-  const vorlage = thema === 'radar' ? s.radar.doi() : s.doi();
+  const istReset = thema === 'reset' || thema === 'reset-letter';
+  const vorlage = thema === 'radar' ? s.radar.doi() : istReset ? s.reset.doi().replaceAll('{{ vb.was }}', WAS[sprache][thema]) : s.doi();
   const html = fuellen(vorlage.replaceAll('{{ doubleoptin }}', confirmUrl), s);
   const res = await brevo(env, '/smtp/email', {
     method: 'POST',
     body: JSON.stringify({
       sender: DOI_SENDER,
       to: [{ email }],
-      subject: thema === 'radar' ? s.radar.doiBetreff : s.doiBetreff,
+      subject: thema === 'radar' ? s.radar.doiBetreff : istReset ? s.reset.doiBetreff : s.doiBetreff,
       htmlContent: html,
     }),
   });
@@ -284,6 +293,19 @@ async function sendStarterMail(env, email, sprache = 'de') {
   if (!res.ok) {
     const detail = await res.text().catch(() => '');
     throw new Error(`Brevo Starter ${res.status}: ${detail.slice(0, 200)}`);
+  }
+}
+
+/* Vision Board: die eine Reset-Mail nach der Bestätigung (kein Listeneintrag). */
+async function sendResetMail(env, email, sprache = 'de') {
+  const s = SPRACHEN[sprache];
+  const res = await brevo(env, '/smtp/email', {
+    method: 'POST',
+    body: JSON.stringify({ sender: DOI_SENDER, to: [{ email }], subject: s.reset.betreff, htmlContent: fuellen(s.reset.mail(), s) }),
+  });
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '');
+    throw new Error(`Brevo Reset ${res.status}: ${detail.slice(0, 200)}`);
   }
 }
 
@@ -578,9 +600,18 @@ async function handleNewsletterConfirm(request, env) {
   if (!gueltig || gueltig.abgelaufen || !env.BREVO_API_KEY) {
     // abgelaufen/ungültig → Danke-Seite erklärt es und bietet neues Eintragen an (Radar: zurück auf die Radar-Seite)
     if (gueltig?.thema === 'radar') return Response.redirect(SPRACHEN[gueltig.sprache].radar.seite + '#anmeldung-abgelaufen', 302);
+    if (gueltig?.thema?.startsWith('reset')) return Response.redirect(RESET_SEITE[gueltig.sprache] + '#anmeldung-abgelaufen', 302);
     return Response.redirect(bestaetigungsZiel(env, 'abgelaufen', gueltig?.sprache), 302);
   }
   const { email, sprache, thema } = gueltig;
+  if (thema === 'reset' || thema === 'reset-letter') {
+    const ziel = await resetBestaetigen({ email, sprache, thema }, {
+      sendReset: (e, s) => sendResetMail(env, e, s),
+      addToList: (e, s) => addContactToList(env, e, s),
+      sendStarter: (e, s) => sendStarterMail(env, e, s),
+    });
+    return Response.redirect(ziel, 302);
+  }
   if (thema === 'radar') {
     /* Radar: nur die Radar-Liste, nie der Letter. Zurück geht es auf die Radar-Seite; der Zustand steht hinter dem #. */
     const seite = SPRACHEN[sprache].radar.seite;

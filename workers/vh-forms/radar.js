@@ -86,7 +86,10 @@ export async function handleRadarRueckmeldung(request, env, origin, { json, isRa
    Wer sich auf der Radar-Seite einträgt, hat nur in Radar-Mails eingewilligt („wenn neue Märkte dazukommen und
    wenn der Radar im nächsten Advent wieder startet“), nicht in den Letter. Das Thema steht deshalb mit im
    signierten Bestätigungs-Link; ältere Links ohne Thema bleiben, was sie waren. */
-export const themaVon = (wert) => (wert === 'radar' ? 'radar' : '');
+/* Erlaubte Themen im signierten DOI-Link. radar: Weihnachtsmarkt-Radar. reset, reset-letter:
+   Vision Board (03.12.2026), siehe reset.js. Alles andere ist der normale Letter (''). */
+const THEMEN = ['radar', 'reset', 'reset-letter'];
+export const themaVon = (wert) => (THEMEN.includes(wert) ? wert : '');
 
 /* Nutzlast des Bestätigungs-Links: email|ablauf[|sprache[|thema]]. Die Sprache steht nur drin, wenn sie
    englisch ist oder ein Thema folgt (alte Links: email|ablauf und email|ablauf|en). */
