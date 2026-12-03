@@ -18,6 +18,7 @@ const speicher = (() => { try { return window.localStorage; } catch { return nul
 
 let z = holen(speicher);
 let gewarnt = false;
+let dauerHinweis = '';   // Speicher-Warnung: bleibt stehen, bis sie nicht mehr stimmt
 const bildFehler = {};
 
 for (const knoten of document.querySelectorAll('[data-t]')) if (t[knoten.dataset.t]) knoten.textContent = t[knoten.dataset.t];
@@ -25,14 +26,14 @@ for (const knoten of document.querySelectorAll('[data-stand]')) knoten.textConte
 
 function hinweis(text) {
   const p = $('#vb-hinweis');
-  p.textContent = text || '';
-  p.hidden = !text;
+  p.textContent = text || dauerHinweis;
+  p.hidden = !p.textContent;
 }
 
 function speichern() {
   const r = merken(z, speicher);
   $('#vb-vergessen').hidden = !hatInhalt();
-  if (!r.ok && !gewarnt) { gewarnt = true; hinweis(r.grund === 'voll' ? t.speicher_voll : t.speicher_aus); }
+  if (!r.ok && !gewarnt) { gewarnt = true; dauerHinweis = r.grund === 'voll' ? t.speicher_voll : t.speicher_aus; hinweis(''); }
   vorschauPlanen();
 }
 
@@ -139,7 +140,7 @@ function bilderNeu() {
       delete bildFehler[id];
       const r = await fotoAnnehmen(id, datei, ziel && ziel.bild.art === 'foto' ? ziel.bild.ref : null);
       if (!r.ok) { bildFehler[id] = FOTO_FEHLER[r.grund] || t.foto_kaputt; bilderNeu(); return; }
-      if (!r.gemerkt && !gewarnt) { gewarnt = true; hinweis(t.speicher_voll); }
+      if (!r.gemerkt && !gewarnt) { gewarnt = true; dauerHinweis = r.grund === 'voll' ? t.speicher_voll : t.speicher_aus; hinweis(''); }
       bildSetzen(id, { art: 'foto', ref: r.ref });
     },
     motiv: (id, ausloeser) => motivWaehlen(id, ausloeser),
@@ -188,6 +189,7 @@ async function allesLoeschen() {
   allesVergessen();
   z = leer();
   gewarnt = false;
+  dauerHinweis = '';
 }
 /* Springt zu einem späteren Schritt und legt die Zwischenschritte in den Verlauf: Zurück geht dann
    immer genau einen Schritt zurück, auch nach dem Neuladen. */

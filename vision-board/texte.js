@@ -36,7 +36,7 @@ const DE = {
   motiv_knopf: 'Aus der Auswahl',
   ohne_bild: 'Ohne Bild',
   foto_format: 'Das ist kein Foto, das ich lesen kann. Nimm ein JPG, PNG oder WebP.',
-  foto_heic: 'Dieses Foto ist im iPhone-Format HEIC. Mach einen Bildschirmfoto davon oder stell in den Kamera-Einstellungen auf „Maximale Kompatibilität“.',
+  foto_heic: 'Dieses Foto ist im iPhone-Format HEIC. Mach ein Bildschirmfoto davon oder stell in den Kamera-Einstellungen auf „Maximale Kompatibilität“.',
   foto_gross: 'Das Foto ist größer als 40 MB. Nimm bitte ein kleineres.',
   foto_kaputt: 'Das Foto ließ sich nicht öffnen. Versuch ein anderes.',
   fertig_titel: 'Dein Board 2027',

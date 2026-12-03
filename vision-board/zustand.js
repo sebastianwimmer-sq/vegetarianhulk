@@ -97,12 +97,21 @@ async function vorgang(modus, arbeit) {
 }
 
 export const fotos = {
+  /* Als ArrayBuffer, nicht als Blob: WebKit (Safari) lehnt Blobs in IndexedDB teils ab (gemessen 03.12.). */
   async ablegen(id, blob) {
-    try { await vorgang('readwrite', (s) => s.put(blob, id)); return { ok: true }; }
+    try {
+      const eintrag = { typ: blob.type || 'image/jpeg', daten: await blob.arrayBuffer() };
+      await vorgang('readwrite', (s) => s.put(eintrag, id));
+      return { ok: true };
+    }
     catch (fehler) { return { ok: false, grund: fehler && fehler.name === 'QuotaExceededError' ? 'voll' : 'aus' }; }
   },
   async holen(id) {
-    try { const blob = await vorgang('readonly', (s) => s.get(id)); return blob instanceof Blob ? blob : null; }
+    try {
+      const e = await vorgang('readonly', (s) => s.get(id));
+      if (e instanceof Blob) return e;
+      return e && e.daten instanceof ArrayBuffer ? new Blob([e.daten], { type: e.typ }) : null;
+    }
     catch { return null; }
   },
   async entfernen(id) {

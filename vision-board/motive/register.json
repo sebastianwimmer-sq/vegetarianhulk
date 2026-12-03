@@ -1,0 +1,362 @@
+[
+ {
+  "datei": "motive/disziplin-schuhe.webp",
+  "bereich": "disziplin",
+  "alt_de": "Laufschuhe an der Tür",
+  "alt_en": "Running shoes by the door",
+  "prompt": "A pair of running shoes on a wooden floor by the door, laces loose, ready to go. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/disziplin-wecker.webp",
+  "bereich": "disziplin",
+  "alt_de": "Wecker kurz vor fünf",
+  "alt_en": "Alarm clock just before five",
+  "prompt": "An old analog alarm clock on a wooden nightstand, hands at ten to five, plain face without numbers. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/disziplin-klimmzug.webp",
+  "bereich": "disziplin",
+  "alt_de": "Klimmzugstange im Türrahmen",
+  "alt_en": "Pull-up bar in a doorway",
+  "prompt": "A pull-up bar mounted in a wooden doorway with a towel hanging over it. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/disziplin-kettlebell.webp",
+  "bereich": "disziplin",
+  "alt_de": "Kettlebell auf dem Holzboden",
+  "alt_en": "Kettlebell on a wooden floor",
+  "prompt": "A cast iron kettlebell on a worn wooden floor. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/disziplin-seil.webp",
+  "bereich": "disziplin",
+  "alt_de": "Springseil auf dem Boden",
+  "alt_en": "Jump rope on the floor",
+  "prompt": "A coiled jump rope on a wooden floor. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/disziplin-stoppuhr.webp",
+  "bereich": "disziplin",
+  "alt_de": "Stoppuhr auf der Bank",
+  "alt_en": "Stopwatch on a bench",
+  "prompt": "A simple stopwatch on a wooden bench. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/disziplin-jacke.webp",
+  "bereich": "disziplin",
+  "alt_de": "Trainingsjacke und Wasserglas",
+  "alt_en": "Training jacket and a glass of water",
+  "prompt": "A folded training jacket and a glass of cold water on a wooden chair. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/disziplin-pfad.webp",
+  "bereich": "disziplin",
+  "alt_de": "Waldweg mit Raureif",
+  "alt_en": "Forest trail with frost",
+  "prompt": "A narrow forest trail with frost on the ground, first light between the trees. Photograph, quiet early morning before sunrise in the Bavarian Alps, deep forest-green shadows, first warm golden light, calm and honest, natural film look. No people, no text, no logos, no brands",
+  "modell": "soul_location",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/glaube-bibel.webp",
+  "bereich": "glaube",
+  "alt_de": "Offene Bibel und Kaffee",
+  "alt_en": "Open Bible and coffee",
+  "prompt": "An open old Bible on a wooden table next to a cup of black coffee. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/glaube-kerze.webp",
+  "bereich": "glaube",
+  "alt_de": "Kerze am gefrorenen Fenster",
+  "alt_en": "Candle at a frosted window",
+  "prompt": "A single candle burning on a frosted windowsill. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/glaube-gipfelkreuz.webp",
+  "bereich": "glaube",
+  "alt_de": "Gipfelkreuz bei Sonnenaufgang",
+  "alt_en": "Summit cross at sunrise",
+  "prompt": "A simple wooden summit cross on a mountain top at sunrise, sea of clouds below. Photograph, quiet early morning before sunrise in the Bavarian Alps, deep forest-green shadows, first warm golden light, calm and honest, natural film look. No people, no text, no logos, no brands",
+  "modell": "soul_location",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/glaube-kapelle.webp",
+  "bereich": "glaube",
+  "alt_de": "Kapelle im Schnee",
+  "alt_en": "Chapel in the snow",
+  "prompt": "A small alpine chapel in snow at dawn, warm light in the window. Photograph, quiet early morning before sunrise in the Bavarian Alps, deep forest-green shadows, first warm golden light, calm and honest, natural film look. No people, no text, no logos, no brands",
+  "modell": "soul_location",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/glaube-tagebuch.webp",
+  "bereich": "glaube",
+  "alt_de": "Tagebuch und Tee",
+  "alt_en": "Journal and tea",
+  "prompt": "A worn leather journal closed with a pencil on top, next to a cup of tea. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/glaube-bank.webp",
+  "bereich": "glaube",
+  "alt_de": "Bank mit offenem Buch",
+  "alt_en": "Bench with an open book",
+  "prompt": "A wooden bench on a hill with an open book lying on it, mountains behind. Photograph, quiet early morning before sunrise in the Bavarian Alps, deep forest-green shadows, first warm golden light, calm and honest, natural film look. No people, no text, no logos, no brands",
+  "modell": "soul_location",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/glaube-laterne.webp",
+  "bereich": "glaube",
+  "alt_de": "Laterne im Schnee",
+  "alt_en": "Lantern in the snow",
+  "prompt": "A lantern glowing on a snowy path. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/glaube-fenster.webp",
+  "bereich": "glaube",
+  "alt_de": "Licht auf Kirchenbänken",
+  "alt_en": "Light on church pews",
+  "prompt": "Morning light falling through a tall church window onto empty wooden pews. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/koerper-haferflocken.webp",
+  "bereich": "koerper",
+  "alt_de": "Haferflocken mit Beeren",
+  "alt_en": "Oats with berries",
+  "prompt": "A bowl of oats with berries and nuts on a wooden table. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/koerper-linsen.webp",
+  "bereich": "koerper",
+  "alt_de": "Linseneintopf im Topf",
+  "alt_en": "Lentil stew in a pot",
+  "prompt": "A cast iron pot of lentil stew on a wooden table. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/koerper-wasser.webp",
+  "bereich": "koerper",
+  "alt_de": "Wasser mit Zitrone",
+  "alt_en": "Water with lemon",
+  "prompt": "A glass of water with a slice of lemon on a windowsill. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/koerper-hanteln.webp",
+  "bereich": "koerper",
+  "alt_de": "Hanteln und Matte",
+  "alt_en": "Dumbbells and a mat",
+  "prompt": "A pair of dumbbells next to a rolled exercise mat on a wooden floor. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/koerper-gemuese.webp",
+  "bereich": "koerper",
+  "alt_de": "Gemüse auf dem Brett",
+  "alt_en": "Vegetables on a board",
+  "prompt": "Fresh vegetables and greens on a wooden cutting board. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/koerper-teller.webp",
+  "bereich": "koerper",
+  "alt_de": "Teller mit Ofengemüse",
+  "alt_en": "Plate of roasted vegetables",
+  "prompt": "A plate of roasted vegetables and chickpeas. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/koerper-laufweg.webp",
+  "bereich": "koerper",
+  "alt_de": "Laufweg zu den Bergen",
+  "alt_en": "Running path to the mountains",
+  "prompt": "A gravel running path through a meadow towards the mountains at sunrise. Photograph, quiet early morning before sunrise in the Bavarian Alps, deep forest-green shadows, first warm golden light, calm and honest, natural film look. No people, no text, no logos, no brands",
+  "modell": "soul_location",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/koerper-bach.webp",
+  "bereich": "koerper",
+  "alt_de": "Klarer Bergbach",
+  "alt_en": "Clear mountain stream",
+  "prompt": "A clear cold mountain stream over stones in a forest. Photograph, quiet early morning before sunrise in the Bavarian Alps, deep forest-green shadows, first warm golden light, calm and honest, natural film look. No people, no text, no logos, no brands",
+  "modell": "soul_location",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/bauen-werkbank.webp",
+  "bereich": "bauen",
+  "alt_de": "Werkzeug und Skizzenbuch",
+  "alt_en": "Tools and a sketchbook",
+  "prompt": "Hand tools and a sketch notebook with a pencil on a wooden workbench. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/bauen-laptop.webp",
+  "bereich": "bauen",
+  "alt_de": "Laptop und Kaffee",
+  "alt_en": "Laptop and coffee",
+  "prompt": "A closed laptop and a cup of coffee on a wooden desk. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/bauen-buecher.webp",
+  "bereich": "bauen",
+  "alt_de": "Bücherstapel und Lampe",
+  "alt_en": "Books and a lamp",
+  "prompt": "A stack of books with plain spines next to a desk lamp. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/bauen-regal.webp",
+  "bereich": "bauen",
+  "alt_de": "Halb gebautes Regal",
+  "alt_en": "Half-built shelf",
+  "prompt": "A half-built wooden shelf with clamps and a saw. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/bauen-setzling.webp",
+  "bereich": "bauen",
+  "alt_de": "Setzling im Topf",
+  "alt_en": "Seedling in a pot",
+  "prompt": "A small green seedling in a clay pot on a windowsill. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/bauen-plaene.webp",
+  "bereich": "bauen",
+  "alt_de": "Pläne und Lineal",
+  "alt_en": "Plans and a ruler",
+  "prompt": "Rolled-up paper plans and a wooden ruler on a table. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/bauen-kamera.webp",
+  "bereich": "bauen",
+  "alt_de": "Kamera auf dem Stativ",
+  "alt_en": "Camera on a tripod",
+  "prompt": "A camera on a small tripod in a quiet room. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/bauen-ziegel.webp",
+  "bereich": "bauen",
+  "alt_de": "Ziegel und Kelle",
+  "alt_en": "Bricks and a trowel",
+  "prompt": "A neat stack of bricks with a trowel. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/eigenes-see.webp",
+  "bereich": "eigenes",
+  "alt_de": "Bergsee im Morgennebel",
+  "alt_en": "Mountain lake in morning mist",
+  "prompt": "A mountain lake at dawn, mist on the water, dark green forest, peaks catching first light. Photograph, quiet early morning before sunrise in the Bavarian Alps, deep forest-green shadows, first warm golden light, calm and honest, natural film look. No people, no text, no logos, no brands",
+  "modell": "soul_location",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/eigenes-wolkenmeer.webp",
+  "bereich": "eigenes",
+  "alt_de": "Wolkenmeer vom Gipfel",
+  "alt_en": "Sea of clouds from a summit",
+  "prompt": "View from a summit at sunrise over a sea of clouds. Photograph, quiet early morning before sunrise in the Bavarian Alps, deep forest-green shadows, first warm golden light, calm and honest, natural film look. No people, no text, no logos, no brands",
+  "modell": "soul_location",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/eigenes-huette.webp",
+  "bereich": "eigenes",
+  "alt_de": "Hütte mit Licht im Fenster",
+  "alt_en": "Cabin with a lit window",
+  "prompt": "A wooden cabin in a snowy forest with warm light in the window. Photograph, quiet early morning before sunrise in the Bavarian Alps, deep forest-green shadows, first warm golden light, calm and honest, natural film look. No people, no text, no logos, no brands",
+  "modell": "soul_location",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/eigenes-strasse.webp",
+  "bereich": "eigenes",
+  "alt_de": "Landstraße zu den Bergen",
+  "alt_en": "Country road to the mountains",
+  "prompt": "An empty country road through meadows towards the mountains. Photograph, quiet early morning before sunrise in the Bavarian Alps, deep forest-green shadows, first warm golden light, calm and honest, natural film look. No people, no text, no logos, no brands",
+  "modell": "soul_location",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/eigenes-winterwald.webp",
+  "bereich": "eigenes",
+  "alt_de": "Winterwald mit erster Sonne",
+  "alt_en": "Winter forest with first sun",
+  "prompt": "A winter forest with fresh snow and the first sun between the trunks. Photograph, quiet early morning before sunrise in the Bavarian Alps, deep forest-green shadows, first warm golden light, calm and honest, natural film look. No people, no text, no logos, no brands",
+  "modell": "soul_location",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/eigenes-bank.webp",
+  "bereich": "eigenes",
+  "alt_de": "Bank über dem Tal",
+  "alt_en": "Bench above the valley",
+  "prompt": "A wooden bench overlooking a wide valley. Photograph, quiet early morning before sunrise in the Bavarian Alps, deep forest-green shadows, first warm golden light, calm and honest, natural film look. No people, no text, no logos, no brands",
+  "modell": "soul_location",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/eigenes-rucksack.webp",
+  "bereich": "eigenes",
+  "alt_de": "Rucksack am Gipfel",
+  "alt_en": "Backpack on a summit",
+  "prompt": "A hiking backpack resting on a summit rock. Photograph, quiet early morning before sunrise in the Bavarian Alps, deep forest-green shadows, first warm golden light, calm and honest, natural film look. No people, no text, no logos, no brands",
+  "modell": "soul_location",
+  "datum": "2026-12-03"
+ },
+ {
+  "datei": "motive/eigenes-sterne.webp",
+  "bereich": "eigenes",
+  "alt_de": "Sternenhimmel über den Bergen",
+  "alt_en": "Stars over the mountains",
+  "prompt": "A starry sky over dark mountains just before dawn. Photograph, quiet early morning before sunrise in the Bavarian Alps, deep forest-green shadows, first warm golden light, calm and honest, natural film look. No people, no text, no logos, no brands",
+  "modell": "soul_location",
+  "datum": "2026-12-03"
+ }
+]
