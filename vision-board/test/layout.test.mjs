@@ -62,3 +62,16 @@ test('Messer bekommt die Art des Kastens (Wort und Vers haben eigene Schrift)', 
   layout(zGlaube, 'handy', (t, px, g, art) => { arten.add(art); return messe(t, px); });
   assert.ok(arten.has('wort') && arten.has('vers'));
 });
+test('Karte ohne Bild schmiegt sich an den Text (kein Leerraum)', () => {
+  const zk = { ...leer(), wort: 'Ruhe', ziele: [ziel(0, { bild: { art: null, ref: null } })] };
+  const ks = layout(zk, 'handy', messe);
+  const karte = ks.find((k) => k.art === 'ziel');
+  const texte = ks.filter((k) => k.zielId === karte.zielId && k.zeilen);
+  const textH = texte.at(-1).y + texte.at(-1).h - texte[0].y;
+  assert.ok(karte.h <= textH + 2 * 26 + 1, `Karte ${karte.h} Text ${textH}`);
+});
+test('Karte mit Bild ist mindestens so hoch wie das Bild plus Rand', () => {
+  const ks = layout({ ...leer(), ziele: [ziel(0)] }, 'handy', messe);
+  const karte = ks.find((k) => k.art === 'ziel'); const bild = ks.find((k) => k.art === 'bild');
+  assert.ok(bild.h >= 180 && karte.h >= bild.h + 2 * 26 - 0.01);
+});

@@ -43,8 +43,8 @@ function himmel(ctx, w, h, rnd) {
 
 function berge(ctx, w, h) {
   const lage = (punkte, farbe) => { ctx.beginPath(); ctx.moveTo(0, h); for (const [x, y] of punkte) ctx.lineTo(x * w, y * h); ctx.lineTo(w, h); ctx.closePath(); ctx.fillStyle = farbe; ctx.fill(); };
-  lage([[0, 0.86], [0.2, 0.8], [0.37, 0.84], [0.5, 0.74], [0.64, 0.82], [0.81, 0.78], [1, 0.83]], FARBE.berg);
-  lage([[0, 0.92], [0.24, 0.9], [0.5, 0.93], [0.77, 0.89], [1, 0.92]], FARBE.tief);
+  lage([[0, 0.93], [0.2, 0.895], [0.37, 0.915], [0.5, 0.865], [0.64, 0.905], [0.81, 0.885], [1, 0.91]], FARBE.berg);
+  lage([[0, 0.955], [0.24, 0.945], [0.5, 0.96], [0.77, 0.94], [1, 0.955]], FARBE.tief);
 }
 
 function rund(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
@@ -72,7 +72,8 @@ export function zeichnen(ctx, zustand, format, bilder, t) {
   for (const k of layout(zustand, format, messerFuer(ctx), t)) {
     if (k.art === 'ziel') {
       rund(ctx, k.x, k.y, k.w, k.h, 28 * u);
-      ctx.fillStyle = 'rgba(244,234,212,0.10)'; ctx.fill();
+      ctx.fillStyle = 'rgba(4,26,18,0.62)'; ctx.fill();
+      ctx.fillStyle = 'rgba(244,234,212,0.08)'; ctx.fill();
       ctx.strokeStyle = 'rgba(244,234,212,0.18)'; ctx.lineWidth = 2 * u; ctx.stroke();
     } else if (k.art === 'bild') {
       const bitmap = bilder.get(k.zielId);

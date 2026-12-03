@@ -100,19 +100,17 @@ export function layout(zustand, format, messe, t = texte('de')) {
   }
 
   const lueckeKarten = 28 * u;
-  let y = oben + kaesten[0].h + 56 * u;
-  const kartenH = Math.floor(Math.min(380 * u, (unten - y - lueckeKarten * (ziele.length - 1)) / ziele.length));
   const pad = 26 * u;
+  let y = oben + kaesten[0].h + 56 * u;
+  const maxH = Math.floor(Math.min(380 * u, (unten - y - lueckeKarten * (ziele.length - 1)) / ziele.length));
   for (const ziel of ziele) {
-    kaesten.push({ art: 'ziel', x: rand, y, w: breite, h: kartenH, zielId: ziel.id });
-    let textX = rand + pad;
-    if (ziel.bild.art) {
-      const seite = Math.min(kartenH - 2 * pad, breite * 0.34);
-      kaesten.push({ art: 'bild', x: rand + pad, y: y + (kartenH - seite) / 2, w: seite, h: seite, zielId: ziel.id, bild: ziel.bild });
-      textX += seite + pad;
-    }
+    const bildSeite = ziel.bild.art ? Math.min(maxH - 2 * pad, 220 * u, breite * 0.34) : 0;
+    const textX = rand + pad + (bildSeite ? bildSeite + pad : 0);
     const textW = rand + breite - pad - textX;
-    const { gesetzt, hoehe } = zielSetzen(zielTexte(ziel, t), textW, kartenH - 2 * pad, u, messe);
+    const { gesetzt, hoehe } = zielSetzen(zielTexte(ziel, t), textW, maxH - 2 * pad, u, messe);
+    const kartenH = Math.min(maxH, Math.max(hoehe, bildSeite) + 2 * pad);
+    kaesten.push({ art: 'ziel', x: rand, y, w: breite, h: kartenH, zielId: ziel.id });
+    if (bildSeite) kaesten.push({ art: 'bild', x: rand + pad, y: y + (kartenH - bildSeite) / 2, w: bildSeite, h: bildSeite, zielId: ziel.id, bild: ziel.bild });
     let ty = y + (kartenH - hoehe) / 2;
     for (const b of gesetzt) {
       const h = b.zeilen.length * b.px * ZH;
