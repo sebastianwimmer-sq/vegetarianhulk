@@ -23,7 +23,7 @@ WEIT = ('Photograph, quiet early morning before sunrise in the Bavarian Alps, de
 MOTIVE = [
     ('disziplin-schuhe', 'disziplin', 'nah', 'A pair of running shoes on a wooden floor by the door, laces loose, ready to go', 'Laufschuhe an der Tür', 'Running shoes by the door'),
     ('disziplin-wecker', 'disziplin', 'nah', 'An old analog alarm clock on a wooden nightstand, hands at ten to five, plain face without numbers', 'Wecker kurz vor fünf', 'Alarm clock just before five'),
-    ('disziplin-klimmzug', 'disziplin', 'nah', 'A pull-up bar mounted in a wooden doorway with a towel hanging over it', 'Klimmzugstange im Türrahmen', 'Pull-up bar in a doorway'),
+    ('disziplin-klimmzug', 'disziplin', 'nah', 'A black steel pull-up bar clearly visible across a wooden doorway, seen from below, a towel hanging over one end', 'Klimmzugstange im Türrahmen', 'Pull-up bar in a doorway'),
     ('disziplin-kettlebell', 'disziplin', 'nah', 'A cast iron kettlebell on a worn wooden floor', 'Kettlebell auf dem Holzboden', 'Kettlebell on a wooden floor'),
     ('disziplin-seil', 'disziplin', 'nah', 'A coiled jump rope on a wooden floor', 'Springseil auf dem Boden', 'Jump rope on the floor'),
     ('disziplin-stoppuhr', 'disziplin', 'nah', 'A simple stopwatch on a wooden bench', 'Stoppuhr auf der Bank', 'Stopwatch on a bench'),
@@ -34,7 +34,7 @@ MOTIVE = [
     ('glaube-gipfelkreuz', 'glaube', 'weit', 'A simple wooden summit cross on a mountain top at sunrise, sea of clouds below', 'Gipfelkreuz bei Sonnenaufgang', 'Summit cross at sunrise'),
     ('glaube-kapelle', 'glaube', 'weit', 'A small alpine chapel in snow at dawn, warm light in the window', 'Kapelle im Schnee', 'Chapel in the snow'),
     ('glaube-tagebuch', 'glaube', 'nah', 'A worn leather journal closed with a pencil on top, next to a cup of tea', 'Tagebuch und Tee', 'Journal and tea'),
-    ('glaube-bank', 'glaube', 'weit', 'A wooden bench on a hill with an open book lying on it, mountains behind', 'Bank mit offenem Buch', 'Bench with an open book'),
+    ('glaube-bank', 'glaube', 'nah', 'An open book lying on a weathered wooden bench outdoors, golden sunrise light on the pages, mountains soft in the background', 'Bank mit offenem Buch', 'Bench with an open book'),
     ('glaube-laterne', 'glaube', 'nah', 'A lantern glowing on a snowy path', 'Laterne im Schnee', 'Lantern in the snow'),
     ('glaube-fenster', 'glaube', 'nah', 'Morning light falling through a tall church window onto empty wooden pews', 'Licht auf Kirchenbänken', 'Light on church pews'),
     ('koerper-haferflocken', 'koerper', 'nah', 'A bowl of oats with berries and nuts on a wooden table', 'Haferflocken mit Beeren', 'Oats with berries'),
@@ -120,11 +120,16 @@ def main():
         raise SystemExit(f'fehlen noch: {rot}')
     (WURZEL / 'motive').mkdir(exist_ok=True)
     heute = datetime.date.today().isoformat()
+    reg_datei = WURZEL / 'motive' / 'register.json'
+    alt = {m['datei']: m for m in json.loads(reg_datei.read_text())} if reg_datei.exists() else {}
     register = []
     for name, bereich, art, motiv, alt_de, alt_en in MOTIVE:
         webp(a.roh / f'{name}.png', WURZEL / 'motive' / f'{name}.webp')
         register.append({'datei': f'motive/{name}.webp', 'bereich': bereich, 'alt_de': alt_de, 'alt_en': alt_en,
-                         'prompt': prompt(art, motiv), 'modell': modell(art), 'datum': heute})
+                         'prompt': prompt(art, motiv), 'modell': modell(art),
+                         # Datum der Erzeugung: bleibt, solange Prompt und Modell gleich sind (sonst ist es ein neues Bild)
+                         'datum': (alt.get(f'motive/{name}.webp', {}).get('datum') if alt.get(f'motive/{name}.webp', {}).get('prompt') == prompt(art, motiv)
+                                   and alt.get(f'motive/{name}.webp', {}).get('modell') == modell(art) else None) or heute})
     (WURZEL / 'motive' / 'register.json').write_text(json.dumps(register, ensure_ascii=False, indent=1) + '\n')
     print(f'{len(register)} Motive, register.json geschrieben')
 

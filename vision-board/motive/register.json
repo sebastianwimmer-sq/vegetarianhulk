@@ -22,9 +22,9 @@
   "bereich": "disziplin",
   "alt_de": "Klimmzugstange im Türrahmen",
   "alt_en": "Pull-up bar in a doorway",
-  "prompt": "A pull-up bar mounted in a wooden doorway with a towel hanging over it. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "prompt": "A black steel pull-up bar clearly visible across a wooden doorway, seen from below, a towel hanging over one end. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
   "modell": "gpt_image_2",
-  "datum": "2026-12-03"
+  "datum": "2026-12-04"
  },
  {
   "datei": "motive/disziplin-kettlebell.webp",
@@ -121,9 +121,9 @@
   "bereich": "glaube",
   "alt_de": "Bank mit offenem Buch",
   "alt_en": "Bench with an open book",
-  "prompt": "A wooden bench on a hill with an open book lying on it, mountains behind. Photograph, quiet early morning before sunrise in the Bavarian Alps, deep forest-green shadows, first warm golden light, calm and honest, natural film look. No people, no text, no logos, no brands",
-  "modell": "soul_location",
-  "datum": "2026-12-03"
+  "prompt": "An open book lying on a weathered wooden bench outdoors, golden sunrise light on the pages, mountains soft in the background. Close-up photograph, the subject large and centered, filling most of the frame. Early morning before sunrise, soft warm first light from a window on the side, deep forest-green shadows, honest and calm, natural film look. No people, no text, no letters, no numbers, no logos, no brands",
+  "modell": "gpt_image_2",
+  "datum": "2026-12-04"
  },
  {
   "datei": "motive/glaube-laterne.webp",
