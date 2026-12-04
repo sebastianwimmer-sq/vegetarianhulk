@@ -1,8 +1,7 @@
 {
   "datum": "2026-12-04",
   "frage": "Bildweg 3 (KI-Bild je Besucherin über Workers AI flux-1-schnell) im Gratiskontingent?",
-  "status": "nicht gemessen",
-  "warum_nicht_gemessen": "Der feste Cloudflare-Token (Schlüsselbund cloudflare-api-token-s2s) hat kein Workers-AI-Recht: /accounts/<id>/ai/models/search gibt 403. Nach Regel wird der Token im Dashboard erweitert (Workers AI: Lesen + Bearbeiten, Account Analytics: Lesen), kein zweiter angelegt.",
+  "status": "gemessen",
   "rechnung_aus_preisliste": {
     "quelle": "https://developers.cloudflare.com/workers-ai/platform/pricing/ und .../models/flux-1-schnell/ (gelesen 2026-12-04)",
     "neurons_je_512er_kachel": 4.8,
@@ -15,6 +14,16 @@
     "nutzerinnen_tag_hoechstens": 86,
     "einschraenkung": "Das Kontingent gilt für das ganze Cloudflare-Konto, andere Workers-AI-Nutzung zieht davon ab."
   },
-  "entscheidung": "Weg 3 bleibt aus. 86 am Tag reichen nicht, sobald ein Reel auf die Seite zeigt, und gemessen ist nichts. Weg 1 (eigenes Foto) und Weg 2 (40 Motive) tragen das Board allein.",
-  "wieder_aufnehmen_wenn": "Token hat das Recht: scripts/vision-board-ki-kosten.mjs schreiben, 3 Bilder, Neurons aus aiInferenceAdaptiveGroups lesen, dann neu entscheiden."
+  "entscheidung": "Weg 3 bleibt aus. Gemessen 172,8 Neurons je Bild (dreimal so viel wie aus der Preisliste gerechnet), das Gratiskontingent trägt höchstens 28 Nutzerinnen am Tag, und das nur, wenn sonst nichts im Konto Workers AI nutzt. Weg 1 (eigenes Foto) und Weg 2 (40 Motive) tragen das Board allein.",
+  "wieder_aufnehmen_wenn": "Cloudflare senkt den Neuron-Preis für flux-1-schnell oder ein günstigeres Bildmodell erscheint: node scripts/vision-board-ki-kosten.mjs erneut laufen lassen und neu entscheiden.",
+  "messung": {
+    "modell": "@cf/black-forest-labs/flux-1-schnell",
+    "schritte": "Standard (4)",
+    "aufrufe": 3,
+    "neurons_gesamt": 518.4,
+    "neurons_je_bild": 172.8,
+    "quelle": "GraphQL aiInferenceAdaptiveGroups, Zeitfenster des Laufs",
+    "nutzerinnen_tag_hoechstens": 28,
+    "annahme": "2 Bilder je Nutzerin, ganzes Tageskontingent nur für das Board"
+  }
 }
