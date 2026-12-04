@@ -16,16 +16,21 @@ export function bestaetigt(thema) {
 
 /* Nach dem Klick im Bestätigungslink. deps: sendReset, addToList, sendStarter (je (email, sprache)).
    Gibt die Adresse zurück, auf die der Browser weitergeleitet wird; der Zustand steht hinter dem #. */
-export async function resetBestaetigen({ email, sprache, thema }, deps) {
+export async function resetBestaetigen({ email, sprache, thema, schluessel }, deps) {
   const seite = RESET_SEITE[sprache === 'en' ? 'en' : 'de'];
   const was = bestaetigt(thema);
+  /* Ein Link löst nur einmal Mails aus (Abschlussprüfung I2): wiederholte Klicks, Schleifen und Link-Scanner
+     landen auf „unterwegs“ ohne neue Mail. Gemerkt wird erst nach Erfolg, ein Fehler darf neu versucht werden. */
+  const schon = async () => { try { return Boolean(schluessel && deps.schonGesendet && (await deps.schonGesendet(schluessel))); } catch { return false; } };
+  const merken = async () => { try { if (schluessel && deps.merken) await deps.merken(schluessel); } catch { /* nur Bremse */ } };
+  if (await schon()) return `${seite}#reset-unterwegs`;
   try {
     await deps.sendReset(email, sprache);
   } catch (err) {
     console.error('vh-forms reset mail failed:', err.message || err);
     return `${seite}#reset-fehler`;
   }
-  if (!was.letter) return `${seite}#reset-unterwegs`;
+  if (!was.letter) { await merken(); return `${seite}#reset-unterwegs`; }
   try {
     await deps.addToList(email, sprache);
   } catch (err) {
@@ -33,6 +38,7 @@ export async function resetBestaetigen({ email, sprache, thema }, deps) {
     return `${seite}#letter-fehler`;
   }
   try { await deps.sendStarter(email, sprache); } catch (err) { console.error('vh-forms reset starter failed:', err.message || err); }
+  await merken();
   return `${seite}#reset-unterwegs`;
 }
 

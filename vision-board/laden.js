@@ -4,8 +4,9 @@ import { alsBlob } from './zeichnen.js';
 
 const dateiname = (format) => `vision-board-2027-${format}.png`;
 
-export async function laden({ format, zustand, bilder, t, dialog, bildEl }) {
-  const blob = await alsBlob(zustand, format, bilder, t);
+/* vorab: schon gezeichnetes Bild (vorrat.js). Dann läuft bis navigator.share kein await, das Tippen zählt noch. */
+export async function laden({ format, zustand, bilder, t, dialog, bildEl, vorab = null }) {
+  const blob = vorab || (await alsBlob(zustand, format, bilder, t));
   const datei = new File([blob], dateiname(format), { type: 'image/png' });
   const handy = matchMedia('(pointer: coarse)').matches;
 

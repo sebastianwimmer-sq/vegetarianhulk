@@ -18,3 +18,18 @@ test('Hochformat 3000x4000', () => assert.deepEqual(zielMasse(3000, 4000, 1600),
 import { grundNachFehler } from '../foto.js';
 test('Öffnen scheitert bei HEIC: Grund heic', () => assert.equal(grundNachFehler({ type: '', name: 'IMG_2.heic' }), 'heic'));
 test('Öffnen scheitert bei JPG: Grund kaputt', () => assert.equal(grundNachFehler({ type: 'image/jpeg', name: 'a.jpg' }), 'kaputt'));
+
+/* Abschlussprüfung I3: ältere WebKit kennen imageOrientation 'from-image' nicht und werfen TypeError */
+import { bitmapOeffnen } from '../foto.js';
+test('I3: TypeError wegen Option → zweiter Versuch ohne Option', async () => {
+  const aufrufe = [];
+  const erstellen = async (d, opt) => { aufrufe.push(opt); if (opt) throw new TypeError('bad enum'); return 'bitmap'; };
+  assert.equal(await bitmapOeffnen('datei', erstellen), 'bitmap');
+  assert.equal(aufrufe.length, 2);
+});
+test('I3: kaputtes Bild (kein TypeError) wirft weiter, kein zweiter Versuch', async () => {
+  let n = 0;
+  const erstellen = async () => { n++; throw new DOMException('kaputt', 'InvalidStateError'); };
+  await assert.rejects(bitmapOeffnen('datei', erstellen));
+  assert.equal(n, 1);
+});

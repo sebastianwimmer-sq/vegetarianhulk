@@ -39,6 +39,22 @@ export async function fotoAnnehmen(zielId, datei, alteRef) {
   return { ok: true, ref, gemerkt: abgelegt.ok, grund: abgelegt.grund };
 }
 
+/* Nach dem Laden: Foto-Refs, deren Foto nicht (mehr) im Speicher liegt, werden geleert statt als leeres Feld
+   stehen zu bleiben (Abschlussprüfung I1: Foto galt nur für die Sitzung). Gibt neue Ziele + betroffene Ziel-IDs. */
+export async function verloreneFotosLoesen(ziele, gibtEs = async (ref) => Boolean(await fotos.holen(ref))) {
+  const verloren = [];
+  const neu = [];
+  for (const ziel of ziele) {
+    if (ziel.bild && ziel.bild.art === 'foto') {
+      let da = notfall.has(ziel.bild.ref);
+      if (!da) { try { da = await gibtEs(ziel.bild.ref); } catch { da = false; } }
+      if (!da) { verloren.push(ziel.id); neu.push({ ...ziel, bild: { art: null, ref: null } }); continue; }
+    }
+    neu.push(ziel);
+  }
+  return { ziele: neu, verloren };
+}
+
 export async function fotoVergessen(ref) {
   if (!ref) return;
   notfall.delete(ref); bitmaps.delete(ref);

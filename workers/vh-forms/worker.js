@@ -594,6 +594,18 @@ async function handleListeEn(request, env, name = LISTE_EN_NAME) {
   return json({ ok: true, id: JSON.parse(text).id, neu: true }, 200, '');
 }
 
+/* Einmal-Merker je Bestätigungslink (Abschlussprüfung I2): Cache des Rechenzentrums, 7 Tage wie der Link.
+   Ohne KV/D1 gilt er je Rechenzentrum; zusammen mit der IP-Bremse reicht das gegen Schleifen und Scanner-Doppelklicks. */
+async function linkSchluessel(token) {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(token)));
+  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+const merkerUrl = (k) => `https://vh-forms.intern/einmal/${k}`;
+const EINMAL = {
+  schonGesendet: async (k) => Boolean(await caches.default.match(merkerUrl(k))),
+  merken: async (k) => caches.default.put(merkerUrl(k), new Response('1', { headers: { 'Cache-Control': 'max-age=604800' } })),
+};
+
 async function handleNewsletterConfirm(request, env) {
   const token = new URL(request.url).searchParams.get('t');
   const gueltig = await verifyDoiToken(env, token);
@@ -605,7 +617,8 @@ async function handleNewsletterConfirm(request, env) {
   }
   const { email, sprache, thema } = gueltig;
   if (thema === 'reset' || thema === 'reset-letter') {
-    const ziel = await resetBestaetigen({ email, sprache, thema }, {
+    const ziel = await resetBestaetigen({ email, sprache, thema, schluessel: await linkSchluessel(token) }, {
+      ...EINMAL,
       sendReset: (e, s) => sendResetMail(env, e, s),
       addToList: (e, s) => addContactToList(env, e, s),
       sendStarter: (e, s) => sendStarterMail(env, e, s),
@@ -769,6 +782,10 @@ export default {
       return handleListeEn(request, env, LISTE_RADAR_NAME);
     }
     if (request.method === 'GET' && url.pathname === '/newsletter/confirm') {
+      // Bremse je IP mit eigenem Präfix (zählt nicht gegen Anmeldungen): ein Mensch klickt ein-, zweimal
+      if (isRateLimited('confirm:' + (request.headers.get('CF-Connecting-IP') || 'unknown'))) {
+        return new Response('Zu viele Aufrufe. Bitte in ein paar Minuten noch einmal. / Too many requests, please try again in a few minutes.', { status: 429, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Retry-After': '600' } });
+      }
       return handleNewsletterConfirm(request, env);
     }
     if (request.method !== 'POST' || url.pathname !== '/brand-inquiry') {

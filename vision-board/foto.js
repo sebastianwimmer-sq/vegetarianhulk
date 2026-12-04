@@ -35,8 +35,19 @@ export function grundNachFehler(datei) {
 }
 
 /* Dreht nach EXIF, verkleinert auf MAX_KANTE, gibt JPEG zurück. Wirft bei kaputtem Bild. */
+/* Ältere WebKit (iOS 16) kennen imageOrientation 'from-image' nicht und werfen TypeError (Abschlussprüfung I3):
+   dann ohne Option öffnen; die Kamera-Drehung übernimmt dort der Browser ohnehin selbst. */
+export async function bitmapOeffnen(datei, erstellen = (d, opt) => createImageBitmap(d, opt)) {
+  try {
+    return await erstellen(datei, { imageOrientation: 'from-image' });
+  } catch (err) {
+    if (err instanceof TypeError) return erstellen(datei);
+    throw err;
+  }
+}
+
 export async function fotoVerkleinern(datei, maxKante = MAX_KANTE) {
-  const bild = await createImageBitmap(datei, { imageOrientation: 'from-image' });
+  const bild = await bitmapOeffnen(datei);
   try {
     const { w, h } = zielMasse(bild.width, bild.height, maxKante);
     const leinwand = document.createElement('canvas');

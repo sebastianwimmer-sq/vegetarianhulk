@@ -3,9 +3,10 @@
 import { texte } from './texte.js';
 import { istSaison } from './saison.js';
 import { leer, neuesZiel, merken, holen, vergessen, fotos, SCHRITTE, MAX_ZIELE } from './zustand.js';
-import { zeichnen, schriftenLaden } from './zeichnen.js';
+import { zeichnen, schriftenLaden, alsBlob } from './zeichnen.js';
+import { vorrat } from './vorrat.js';
 import { FORMATE } from './layout.js';
-import { motiveLaden, fotoAnnehmen, fotoVergessen, bilderFuer, daumenUrl, allesVergessen } from './bilder.js';
+import { motiveLaden, fotoAnnehmen, fotoVergessen, bilderFuer, daumenUrl, allesVergessen, verloreneFotosLoesen } from './bilder.js';
 import { zieleZeichnen, bilderZeichnen, motiveZeichnen } from './liste.js';
 import { hakenStarten } from './senden.js';
 import { laden } from './laden.js';
@@ -61,11 +62,17 @@ async function vorschauMalen() {
 const hatInhalt = () => Boolean(z.wort || z.ziele.some((ziel) => ziel.wunsch || ziel.hindernis || ziel.schritt || ziel.bild.art));
 const gefuellt = () => z.ziele.filter((ziel) => ziel.wunsch || ziel.hindernis || ziel.schritt);
 
+/* Fertige Bilder liegen bereit, sobald „Fertig“ erreicht ist (vorrat.js, Abschlussprüfung I4).
+   Stand = alles, was gezeichnet wird; der Schritt gehört nicht dazu. */
+const boardStand = () => JSON.stringify({ ...z, schritt: undefined });
+const bildVorrat = vorrat(async (format) => alsBlob(z, format, await bilderFuer(z), t));
+
 function zeigen(name, { push = true, rollen = true } = {}) {
   const schritt = SCHRITTE.includes(name) ? name : 'start';
   for (const s of document.querySelectorAll('.vb-schritt')) s.hidden = s.dataset.schritt !== schritt;
   $('#vb-fuss').hidden = schritt === 'start';
   $('#vb-weiter').hidden = schritt === 'fertig';
+  if (schritt === 'fertig') setTimeout(() => bildVorrat.vorbereiten(['handy', 'a4', 'story'], boardStand()), 0);
   if (schritt === 'start') {
     $('#vb-start').textContent = hatInhalt() ? t.weiter_bauen : t.start;
     $('#vb-neu').hidden = !hatInhalt();
@@ -176,7 +183,9 @@ for (const knopf of document.querySelectorAll('[data-format]')) {
   knopf.addEventListener('click', async () => {
     knopf.disabled = true;
     try {
-      await laden({ format: knopf.dataset.format, zustand: z, bilder: await bilderFuer(z), t, dialog: $('#vb-halten'), bildEl: haltenBild() });
+      const vorab = bildVorrat.sofort(knopf.dataset.format, boardStand());
+      const bilder = vorab ? null : await bilderFuer(z);
+      await laden({ format: knopf.dataset.format, zustand: z, bilder, t, dialog: $('#vb-halten'), bildEl: haltenBild(), vorab });
     } catch {
       hinweis(t.laden_fehler);
     } finally {
@@ -230,6 +239,9 @@ if (!istSaison(new Date())) {
 } else {
   hakenStarten({ form: $('#vb-haken'), t, sprache });
   motive = await motiveLaden();
+  // Fotos, die nur für die letzte Sitzung galten, sind nach dem Neuladen weg: Feld leeren und sagen, statt leer zu zeigen
+  const { ziele: geprueft, verloren } = await verloreneFotosLoesen(z.ziele);
+  if (verloren.length) { z.ziele = geprueft; for (const id of verloren) bildFehler[id] = t.foto_weg; speichern(); }
   const zurueckAusMail = rueckkehr();
   const ziel = zurueckAusMail && hatInhalt() ? 'fertig' : z.schritt;
   history.replaceState({ vb: 'start' }, '', location.pathname);

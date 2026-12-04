@@ -56,3 +56,22 @@ import { WAS } from './reset.js';
 test('WAS nennt für beide Sprachen genau, was angehakt wurde', () => {
   for (const s of ['de', 'en']) { assert.match(WAS[s].reset, /reset/i); assert.doesNotMatch(WAS[s].reset, /newsletter/i); assert.match(WAS[s]['reset-letter'], /newsletter/i); }
 });
+
+/* Abschlussprüfung I2: derselbe Bestätigungslink darf nur einmal Mails auslösen (Brevo-Kontingent, Link-Scanner) */
+test('I2: zweiter Klick auf denselben Link schickt keine zweite Mail, landet trotzdem auf „unterwegs“', async () => {
+  const { n, deps } = zaehler();
+  const gesehen = new Set();
+  const einmal = { schonGesendet: async (k) => gesehen.has(k), merken: async (k) => { gesehen.add(k); } };
+  const a = await resetBestaetigen({ email: 'a@b.de', sprache: 'de', thema: 'reset-letter', schluessel: 'tok1' }, { ...deps, ...einmal });
+  const b = await resetBestaetigen({ email: 'a@b.de', sprache: 'de', thema: 'reset-letter', schluessel: 'tok1' }, { ...deps, ...einmal });
+  assert.equal(a, RESET_SEITE.de + '#reset-unterwegs');
+  assert.equal(b, RESET_SEITE.de + '#reset-unterwegs');
+  assert.deepEqual(n, { reset: 1, liste: 1, starter: 1 });
+});
+test('I2: scheitert die Reset-Mail, wird nichts gemerkt (neuer Klick darf es nochmal versuchen)', async () => {
+  const { deps } = zaehler('reset');
+  const gesehen = new Set();
+  await resetBestaetigen({ email: 'a@b.de', sprache: 'de', thema: 'reset', schluessel: 'tok2' },
+    { ...deps, schonGesendet: async (k) => gesehen.has(k), merken: async (k) => { gesehen.add(k); } });
+  assert.equal(gesehen.size, 0);
+});
