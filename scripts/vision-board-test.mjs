@@ -96,12 +96,27 @@ async function downloadPruefen(p, format, handy) {
     soll(dl.suggestedFilename() === `vision-board-2027-${format}.png`, dl.suggestedFilename());
     return;
   }
+  const vorher = await p.evaluate(() => (window.__geteilt || []).length);
   await p.click(`#vb-laden-${format}`);
+  if (await p.evaluate(() => Boolean(window.__teilenAttrappe))) {
+    // Teilen-Blatt (iPhone): die geteilte Datei selbst messen
+    await p.waitForFunction((n) => window.__geteilt.length > n, vorher);
+    const m = await p.evaluate(async () => { const f = window.__geteilt.at(-1); const b = await createImageBitmap(f); return { name: f.name, typ: f.type, w: b.width, h: b.height }; });
+    soll(m.typ === 'image/png' && m.name === `vision-board-2027-${format}.png` && m.w === MASSE[format][0] && m.h === MASSE[format][1], `${format}: ${JSON.stringify(m)}`);
+    soll(!(await p.evaluate(() => document.querySelector('#vb-halten').open)), 'nach dem Teilen trotzdem der Bild-Dialog');
+    return;
+  }
   await p.waitForFunction(() => document.querySelector('#vb-halten').open && document.querySelector('#vb-halten-bild').complete && document.querySelector('#vb-halten-bild').naturalWidth > 0);
   const m = await p.evaluate(() => ({ w: document.querySelector('#vb-halten-bild').naturalWidth, h: document.querySelector('#vb-halten-bild').naturalHeight }));
   soll(m.w === MASSE[format][0] && m.h === MASSE[format][1], `${format}: ${JSON.stringify(m)}`);
   await p.click('#vb-halten-zu');
 }
+
+/* Teilen-Blatt abfangen: 'ok' merkt die Datei, 'nein' lehnt ab wie ein Browser ohne Erlaubnis (Instagram-Browser). */
+const teilen = (ctx, art) => ctx.addInitScript((a) => {
+  window.__teilenAttrappe = a; window.__geteilt = [];
+  navigator.share = async ({ files }) => { if (a === 'nein') throw new DOMException('nein', 'NotAllowedError'); window.__geteilt.push(files[0]); };
+}, art);
 
 async function geraetLauf(g, basis) {
   console.log(`\n${g.name}`);
@@ -111,7 +126,7 @@ async function geraetLauf(g, basis) {
   try {
     /* ---- Kundenweg von Anfang bis Download und Häkchen ---- */
     await fall(g.name, 'Kundenweg: Start bis Download (3 Formate) und Häkchen', async () => {
-      const ctx = await neu(); const { p, fehler, extern, anmeldungen } = await seite(ctx, basis);
+      const ctx = await neu(); if (handy) await teilen(ctx, 'ok'); const { p, fehler, extern, anmeldungen } = await seite(ctx, basis);
       await laden(p, basis);
       await bisZiele(p); await zweiZiele(p); await klickWeiter(p);
       await p.waitForSelector('#vb-bild-1-foto', { state: 'attached' });
@@ -139,6 +154,15 @@ async function geraetLauf(g, basis) {
       soll(Object.keys(a).every((k) => erlaubt.includes(k)), `Board-Daten in der Anmeldung: ${Object.keys(a)}`);
       soll(!JSON.stringify(a).includes('Halbmarathon') && !JSON.stringify(a).includes('Dranbleiben'), 'Ziele in der Anmeldung');
       soll(fehler.length === 0, `Fehler: ${fehler.join(' | ')}`);
+      await ctx.close();
+    });
+
+    await fall(g.name, 'Teilen geht nicht (In-App-Browser): Bild groß zeigen zum Sichern', async () => {
+      if (!handy) return;
+      const ctx = await neu(); await teilen(ctx, 'nein'); const { p } = await seite(ctx, basis);
+      await laden(p, basis); await bisZiele(p); await zweiZiele(p); await klickWeiter(p); await klickWeiter(p);
+      await p.evaluate(() => { window.__teilenAttrappe = null; });
+      await downloadPruefen(p, 'handy', true);
       await ctx.close();
     });
 

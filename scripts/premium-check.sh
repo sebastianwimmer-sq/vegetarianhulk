@@ -107,6 +107,8 @@ lauf "Sichtbarkeit (Fixtures)"       node scripts/sichtbar-check.mjs --selbsttes
 lauf "Radar: Termin-Leser + Daten-Tor" bash -c "cd scripts/markt && python3 -m unittest test_datum test_pruefen test_kuratiert test_bezirk test_bauen"
 lauf "Radar: Daten"                  python3 scripts/markt/pruefen.py
 # 17.11.2026: radar.css/js standen nie in bump-asset-versions.sh, die Seiten trugen ?v=0 – alter Stil im Zwischenspeicher
+lauf "Vision Board (Unit)"         node --test vision-board/test/ workers/vh-forms/
+lauf "Vision Board: Versionsstempel"  bash -c '! grep -HoE "[a-z./-]+\?v=0\b" vision-board/index.html'
 lauf "Radar: Versionsstempel"        bash -c '! grep -HoE "[a-z./-]+\?v=0\b" weihnachtsmarkt/index.html en/christmas-markets/index.html'
 lauf "Radar: Rueckmeldung (Worker)"  node --test workers/vh-forms/radar.test.mjs
 lauf "Motion-Loop (Fixtures)"        node "$HOME/kit-build/motion-loop/mess.mjs" --selbsttest
@@ -120,6 +122,7 @@ if [ "$SCHNELL" -eq 0 ]; then
   lauf "Hoehenmeter-Leiste"             node scripts/hoehenmeter-check.mjs
   lauf "Nichts bleibt unsichtbar"        node scripts/sichtbar-check.mjs
   lauf "Radar im Browser (3 Geraete)"    node scripts/markt/radar-test.mjs
+  lauf "Vision Board im Browser (3 Geraete)" node scripts/vision-board-test.mjs
   # Bewegung gegen die Entscheidung (motion-loop/marken/vh.json) — misst DIESEN Baum
   lauf "Bewegung gegen Entscheidung"    env MOTION_WURZEL="$PWD" node "$HOME/kit-build/motion-loop/mess.mjs" vh
   lauf "Barrierefreiheit, alle v3-Seiten" node scripts/a11y-check.mjs
