@@ -38,6 +38,8 @@ ASSETS=(
   motion-reveal.js
   update-check.js
   newsletter-form.js
+  vision-board/board.css
+  vision-board/board.js
   danke-block.js
   newsletter/form.js
   codes/partners.js

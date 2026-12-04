@@ -167,6 +167,8 @@ function motivWaehlen(id, ausloeser) {
   dialog.showModal();
 }
 $('#vb-motive-zu').addEventListener('click', () => $('#vb-motive').close());
+// Das Bild zum Sichern entsteht erst, wenn es gebraucht wird: ein leeres <img> in der Seite zählt sonst als „nicht geladen“
+const haltenBild = () => $('#vb-halten-bild') || $('#vb-halten-platz').appendChild(Object.assign(document.createElement('img'), { id: 'vb-halten-bild', alt: '' }));
 $('#vb-halten-zu').addEventListener('click', () => $('#vb-halten').close());
 
 /* ---- Download ---- */
@@ -174,7 +176,7 @@ for (const knopf of document.querySelectorAll('[data-format]')) {
   knopf.addEventListener('click', async () => {
     knopf.disabled = true;
     try {
-      await laden({ format: knopf.dataset.format, zustand: z, bilder: await bilderFuer(z), t, dialog: $('#vb-halten'), bildEl: $('#vb-halten-bild') });
+      await laden({ format: knopf.dataset.format, zustand: z, bilder: await bilderFuer(z), t, dialog: $('#vb-halten'), bildEl: haltenBild() });
     } catch {
       hinweis(t.laden_fehler);
     } finally {
