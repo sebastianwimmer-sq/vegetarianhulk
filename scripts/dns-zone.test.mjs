@@ -1,0 +1,54 @@
+// Tests für scripts/dns-zone.mjs: der Abgleich muss eine fehlende oder abweichende Antwort rot melden.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { erwartet, normalisieren, vergleichen } from './dns-zone.mjs';
+
+const SOLL = {
+  zone: 'beispiel.de',
+  records: [
+    { type: 'MX', name: '@', content: 'mx00.udag.de', priority: 10 },
+    { type: 'MX', name: '@', content: 'mx01.udag.de', priority: 20 },
+    { type: 'TXT', name: '_dmarc', content: 'v=DMARC1; p=none' },
+    { type: 'CNAME', name: 'www', content: 'x.github.io' },
+  ],
+};
+
+test('erwartet: gruppiert je Name und Typ, MX mit Priorität', () => {
+  const e = erwartet(SOLL);
+  assert.deepEqual(e.get('MX beispiel.de'), ['10 mx00.udag.de', '20 mx01.udag.de']);
+  assert.deepEqual(e.get('TXT _dmarc.beispiel.de'), ['v=DMARC1; p=none']);
+  assert.deepEqual(e.get('CNAME www.beispiel.de'), ['x.github.io']);
+});
+
+test('normalisieren: Punkt am Ende, Anführungszeichen, geteilte TXT-Strings, Reihenfolge', () => {
+  assert.deepEqual(normalisieren('TXT', '"v=spf1 a" "b ~all"\n'), ['v=spf1 ab ~all']);
+  assert.deepEqual(normalisieren('MX', '20 mx01.udag.de.\n10 mx00.udag.de.\n'), ['10 mx00.udag.de', '20 mx01.udag.de']);
+  assert.deepEqual(normalisieren('CNAME', ''), []);
+});
+
+test('vergleichen: gleiche Antworten → keine Abweichung', () => {
+  const antwort = (typ, name) => ({
+    'MX beispiel.de': '10 mx00.udag.de.\n20 mx01.udag.de.',
+    'TXT _dmarc.beispiel.de': '"v=DMARC1; p=none"',
+    'CNAME www.beispiel.de': 'x.github.io.',
+  })[`${typ} ${name}`];
+  assert.deepEqual(vergleichen(erwartet(SOLL), antwort), []);
+});
+
+test('vergleichen: fehlender MX ist rot und nennt den Eintrag', () => {
+  const antwort = (typ, name) => ({
+    'MX beispiel.de': '10 mx00.udag.de.',
+    'TXT _dmarc.beispiel.de': '"v=DMARC1; p=none"',
+    'CNAME www.beispiel.de': 'x.github.io.',
+  })[`${typ} ${name}`];
+  const fehler = vergleichen(erwartet(SOLL), antwort);
+  assert.equal(fehler.length, 1);
+  assert.match(fehler[0], /MX beispiel\.de/);
+  assert.match(fehler[0], /20 mx01\.udag\.de/);
+});
+
+test('vergleichen: keine Antwort (Abfrage gescheitert) ist „nicht gemessen“, nie grün', () => {
+  const fehler = vergleichen(erwartet(SOLL), () => null);
+  assert.equal(fehler.length, 3);
+  assert.ok(fehler.every((f) => /nicht gemessen/.test(f)));
+});

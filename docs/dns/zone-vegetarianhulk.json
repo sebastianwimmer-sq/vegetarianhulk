@@ -1,0 +1,22 @@
+{
+  "zone": "vegetarianhulk.de",
+  "stand": "2026-12-05",
+  "quelle": "dig gegen ns.udag.de und ns.udag.net (autoritativ) und 1.1.1.1, SOA 2026050765; kein Wildcard, kein AAAA/CAA/HTTPS am Apex, AXFR verweigert",
+  "hinweis": "Von außen gefunden heißt nicht vollständig: vor der Umstellung einmal gegen die Liste in der united-domains-Oberfläche halten. Alles grau (DNS only), auch nach dem Umzug: GitHub Pages stellt sein Zertifikat nur ohne Proxy aus.",
+  "records": [
+    { "type": "A", "name": "@", "content": "185.199.108.153", "ttl": 600 },
+    { "type": "A", "name": "@", "content": "185.199.109.153", "ttl": 600 },
+    { "type": "A", "name": "@", "content": "185.199.110.153", "ttl": 600 },
+    { "type": "A", "name": "@", "content": "185.199.111.153", "ttl": 600 },
+    { "type": "CNAME", "name": "www", "content": "sebastianwimmer-sq.github.io" },
+    { "type": "MX", "name": "@", "content": "mx00.udag.de", "priority": 10, "ttl": 3600 },
+    { "type": "MX", "name": "@", "content": "mx01.udag.de", "priority": 20, "ttl": 3600 },
+    { "type": "TXT", "name": "@", "content": "v=spf1 include:_smtp.udag.de include:spf.brevo.com ~all" },
+    { "type": "TXT", "name": "@", "content": "brevo-code:c8c774c16dc73361f76297cb33c7ca37" },
+    { "type": "TXT", "name": "_dmarc", "content": "v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com" },
+    { "type": "CNAME", "name": "brevo1._domainkey", "content": "b1.vegetarianhulk-de.dkim.brevo.com" },
+    { "type": "CNAME", "name": "brevo2._domainkey", "content": "b2.vegetarianhulk-de.dkim.brevo.com" },
+    { "type": "A", "name": "autoconfig", "content": "89.31.143.90" },
+    { "type": "A", "name": "autodiscover", "content": "89.31.143.90" }
+  ]
+}

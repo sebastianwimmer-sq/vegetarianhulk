@@ -80,6 +80,8 @@ lauf "Text (Fixtures)"               python3 scripts/text-check.py --selbsttest
 lauf "Quellen (Fixtures)"            python3 scripts/quellen-einbauen.py --selbsttest
 lauf "Schild (Fixtures)"             python3 scripts/schild-check.py --selbsttest
 lauf "Saison-Schilder (Fixtures)"    python3 scripts/saison-schilder.py --selbsttest
+lauf "DNS-Abgleich (Fixtures)"     node --test scripts/dns-zone.test.mjs
+lauf "DNS = Soll-Liste (1.1.1.1)"    node scripts/dns-zone.mjs --pruefen 1.1.1.1
 lauf "Fremde Hosts & Ordner"         python3 scripts/fremdhosts-check.py
 lauf "Inline-Handler gegen CSP"      python3 scripts/inline-handler-check.py
 lauf "Inline-Handler (Fixtures)"      python3 scripts/inline-handler-check.py --selbsttest
