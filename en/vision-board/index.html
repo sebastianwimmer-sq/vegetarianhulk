@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com https://*.challenges.cloudflare.com https://vh-forms.peaking.workers.dev; base-uri 'none'; form-action 'self'; frame-src https://challenges.cloudflare.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Vision Board 2027 for your lock screen | VegetarianHulk</title>
+<meta name="description" content="Build your 2027 vision board in five minutes: one word, up to four goals with what stands in the way and a first step, plus your own pictures. As a lock screen, to print, or as a story. No sign-up, everything stays on your phone.">
+<link rel="canonical" href="https://vegetarianhulk.de/en/vision-board/">
+<meta name="theme-color" content="#06231A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vision Board 2027 for your lock screen | VegetarianHulk">
+<meta property="og:description" content="One word, up to four goals, the first step. As a lock screen, to print, or as a story. Everything stays on your phone.">
+<meta property="og:url" content="https://vegetarianhulk.de/en/vision-board/">
+<meta property="og:image" content="https://vegetarianhulk.de/vision-board/img/teilen-en.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="VegetarianHulk">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="preload" href="/fonts/playfair-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts.css?v=6dafcfa7">
+<link rel="stylesheet" href="/v3.css?v=7afa4266">
+<link rel="stylesheet" href="/vision-board/board.css?v=0">
+<meta name="vh-quelle" content="/vision-board/@f71b877b01607fc0">
+<!-- SPRACHE:KOPF -->
+<link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/vision-board/">
+<link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/vision-board/">
+<link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/vision-board/">
+<meta property="og:locale:alternate" content="de_DE">
+<!-- /SPRACHE:KOPF -->
+</head>
+<body class="vb-seite">
+<main>
+  <section class="vb-szene" aria-labelledby="vb-titel">
+    <canvas class="vb-sterne" aria-hidden="true"></canvas>
+    <svg class="vb-berge" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <path class="vb-berg-fern" d="M0 250 L180 200 L330 228 L520 150 L700 210 L880 168 L1060 222 L1250 182 L1440 214 L1440 400 L0 400Z"/>
+      <path class="vb-berg-mitte" d="M0 300 L260 230 L470 270 L640 190 L820 262 L1040 224 L1280 268 L1440 246 L1440 400 L0 400Z"/>
+      <path class="vb-berg-firn" d="M640 190 L820 262 L702 262Z"/>
+      <path class="vb-berg-nah" d="M0 352 L300 326 L640 362 L980 318 L1440 352 L1440 400 L0 400Z"/>
+    </svg>
+    <header class="topbar">
+      <span class="brandbox">
+        <a class="wordmark" href="/en/">VEGETARIAN<b>HULK</b></a>
+      </span>
+      <!-- SPRACHE:WECHSEL --><a class="sprache" href="/vision-board/" hreflang="de" lang="de" data-sprache="de"><svg class="sprache-flagge" viewBox="0 0 5 3" width="20" height="12" aria-hidden="true" focusable="false"><path fill="#000" d="M0 0h5v1H0z"/><path fill="#D00" d="M0 1h5v1H0z"/><path fill="#FFCE00" d="M0 2h5v1H0z"/></svg><span>Deutsch</span></a><!-- /SPRACHE:WECHSEL -->
+    </header>
+    <div class="vb-kopf">
+        <p class="vb-kicker" data-t="kicker">Today, 4:50 am. Bible. Gym.</p>
+        <h1 id="vb-titel" data-t="h1">What you see before you unlock your phone</h1>
+        <p class="vb-intro" data-t="intro">My day starts before it gets light. Your board sits where you look first in the morning: on your lock screen.</p>
+      <section class="vb-schritt" data-schritt="start" aria-labelledby="vb-start-titel">
+        <h2 id="vb-start-titel" class="vb-sr" tabindex="-1" data-t="start">Build my board</h2>
+        <p class="vb-privat" data-t="privat">Everything you type here and your photos stay on your device. I store none of it.</p>
+        <div class="vb-leiste">
+        <button class="vb-knopf" type="button" id="vb-start" data-t="start">Build my board</button>
+        <button class="vb-knopf vb-knopf--leise" type="button" id="vb-neu" hidden data-t="neu_anfangen">Start over</button>
+      </div>
+    </section>
+    </div>
+    <button class="vb-halt" type="button" id="vb-halt" aria-pressed="false" data-t="sterne_halt">Stop the stars</button>
+  </section>
+
+  <div class="vb-arbeit">
+  <div class="vb-werkbank" id="vb-werkbank">
+    <noscript><p class="vb-hinweis" data-t="noscript">Your browser builds the board itself. It needs JavaScript for that.</p></noscript>
+    <p class="vb-hinweis" id="vb-hinweis" role="status" aria-live="polite" hidden></p>
+
+
+    <section class="vb-schritt" data-schritt="wort" aria-labelledby="vb-wort-titel" hidden>
+      <p class="vb-stand" data-stand="1">Step 1 of 4</p>
+      <h2 id="vb-wort-titel" tabindex="-1" data-t="wort_titel">One word for your year</h2>
+      <label class="vb-feld">
+        <span data-t="wort_label">Your word for 2027</span>
+        <input id="vb-wort" type="text" maxlength="40" autocomplete="off" enterkeyhint="next" aria-describedby="vb-wort-hilfe">
+      </label>
+      <p class="vb-hilfe" id="vb-wort-hilfe" data-t="wort_hilfe">One that reminds you in the morning. Like Consistency, Calm or Courage.</p>
+    </section>
+
+    <section class="vb-schritt" data-schritt="ziele" aria-labelledby="vb-ziele-titel" hidden>
+      <p class="vb-stand" data-stand="2">Step 2 of 4</p>
+      <h2 id="vb-ziele-titel" tabindex="-1" data-t="ziele_titel">What do you want in 2027?</h2>
+      <p class="vb-hilfe" data-t="ziele_hilfe">Up to four goals. For each, write what stands in your way and what you do first. That is the part that really helps.</p>
+      <div class="vb-ziele" id="vb-ziele"></div>
+      <button class="vb-knopf vb-knopf--leise" type="button" id="vb-ziel-dazu" data-t="ziel_dazu">Add a goal</button>
+    </section>
+
+    <section class="vb-schritt" data-schritt="bilder" aria-labelledby="vb-bilder-titel" hidden>
+      <p class="vb-stand" data-stand="3">Step 3 of 4</p>
+      <h2 id="vb-bilder-titel" tabindex="-1" data-t="bilder_titel">A picture for every goal</h2>
+      <p class="vb-hilfe" data-t="bilder_hilfe">Use your own photo or one from my selection. Your photo never leaves your phone.</p>
+      <div class="vb-bilder" id="vb-bilder"></div>
+    </section>
+
+    <section class="vb-schritt" data-schritt="fertig" aria-labelledby="vb-fertig-titel" hidden>
+      <p class="vb-stand" data-stand="4">Step 4 of 4</p>
+      <h2 id="vb-fertig-titel" tabindex="-1" data-t="fertig_titel">Your board for 2027</h2>
+      <p class="vb-hilfe" data-t="fertig_hilfe">Set it as your lock screen, print it or share it as a story.</p>
+      <div class="vb-laden">
+        <button class="vb-knopf" type="button" id="vb-laden-handy" data-format="handy" data-t="laden_handy">For your lock screen</button>
+        <button class="vb-knopf vb-knopf--leise" type="button" id="vb-laden-a4" data-format="a4" data-t="laden_a4">For printing (A4)</button>
+        <button class="vb-knopf vb-knopf--leise" type="button" id="vb-laden-story" data-format="story" data-t="laden_story">As a story</button>
+      </div>
+
+      <form class="vb-haken" id="vb-haken" novalidate>
+        <h3 data-t="haken_titel">If you like</h3>
+        <label class="vb-wahl"><input type="checkbox" id="vb-haken-reset"> <span data-t="haken_reset">Send me the 3-day reset</span></label>
+        <label class="vb-wahl"><input type="checkbox" id="vb-haken-letter"> <span data-t="haken_letter">Newsletter when there is something new</span></label>
+        <p class="vb-hilfe" data-t="haken_frei">Both optional. You get your board either way.</p>
+        <div class="vb-mailzeile" id="vb-mailzeile" hidden>
+          <label class="vb-feld">
+            <span data-t="mail_label">Your email address</span>
+            <input id="vb-mail" type="email" autocomplete="email" inputmode="email" maxlength="200">
+          </label>
+          <div class="vb-falle" aria-hidden="true"><label>Please leave this field empty<input type="text" id="vb-honig" tabindex="-1" autocomplete="off"></label></div>
+          <div id="vb-turnstile"></div>
+          <p class="vb-hilfe vb-recht">When you send this, only your email address reaches me, never your board. I send you an email to confirm (double opt-in), and you can unsubscribe anytime. More in the <a href="/datenschutz.html#vision-board" hreflang="de">privacy policy (German)</a>.</p>
+          <button class="vb-knopf" type="submit" id="vb-senden" data-t="senden">Send</button>
+        </div>
+        <p class="vb-meldung" id="vb-meldung" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+
+    <div class="vb-fuss" id="vb-fuss" hidden>
+      <button class="vb-knopf vb-knopf--leise" type="button" id="vb-zurueck" data-t="zurueck">Back</button>
+      <button class="vb-knopf" type="button" id="vb-weiter" data-t="weiter">Next</button>
+    </div>
+
+    <section class="vb-saison" id="vb-saison" hidden>
+      <h2 data-t="saison_titel">Board season is over</h2>
+      <p data-t="saison_text">The board for 2028 comes back in December.</p>
+    </section>
+
+    <button class="vb-vergessen" type="button" id="vb-vergessen" data-t="vergessen">Delete everything on this device</button>
+  </div>
+  <aside class="vb-seitenblick" aria-label="Preview">
+    <p class="vb-seitenblick-titel" data-t="vorschau">This is how your lock screen looks</p>
+    <div class="vb-telefon" aria-hidden="true">
+        <div class="vb-glas">
+          <canvas class="vb-vorschau" id="vb-vorschau" width="390" height="844"></canvas>
+          <div class="vb-uhr"><span class="vb-uhr-zeit">4:50</span><span class="vb-uhr-tag" data-t="uhr_tag">Tuesday, January 5</span></div>
+        </div>
+      </div>
+  </aside>
+  </div>
+
+  <dialog class="vb-dialog" id="vb-motive" aria-labelledby="vb-motive-titel">
+    <h2 id="vb-motive-titel" data-t="motiv_titel">Pick a picture</h2>
+    <div class="vb-motiv-raster" id="vb-motiv-raster"></div>
+    <button class="vb-knopf vb-knopf--leise" type="button" id="vb-motive-zu" data-t="motiv_schliessen">Close</button>
+  </dialog>
+
+  <dialog class="vb-dialog" id="vb-halten" aria-labelledby="vb-halten-text">
+    <p id="vb-halten-text" data-t="laden_halten">Press and hold the image and choose &quot;Save to Photos&quot;.</p>
+    <img id="vb-halten-bild" alt="" src="data:,">
+    <button class="vb-knopf vb-knopf--leise" type="button" id="vb-halten-zu" data-t="motiv_schliessen">Close</button>
+  </dialog>
+</main>
+
+<footer>
+  <div class="inner">
+    <a class="wordmark" href="/en/">VEGETARIAN<b>HULK</b></a>
+    <p class="claim">Builder &amp; creator. Discipline over hype.</p>
+    <nav class="legal" aria-label="Legal">
+      <a href="/impressum.html" hreflang="de">Legal notice (German)</a>
+      <a href="/datenschutz.html" hreflang="de">Privacy (German)</a>
+      <span>© 2026 Sebastian Wimmer</span>
+    </nav>
+  </div>
+</footer>
+
+<nav class="nav" aria-label="Main navigation">
+  <a href="/en/">Home</a>
+  <a href="/en/partner-picks/">P&amp;P</a>
+  <a class="center" href="/en/hikes/">
+    <span class="mtn"><svg viewBox="0 0 72 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 50 26 16l10 16 8-12 22 30"/><path d="M22 23.5 26 20l4 5" opacity="0.85"/><path d="M40.5 25.5 44 21.5l3.5 5" opacity="0.85"/><circle cx="58" cy="11" r="4.5" opacity="0.9"/><path d="M12 50c8-4 16-3.4 22 0" opacity="0.45"/></svg></span>
+    Hulk&nbsp;Hikes
+  </a>
+  <a href="/en/newsletter/">News</a>
+  <a href="/en/brands/">Brands</a>
+</nav>
+
+<script type="module" src="/vision-board/board.js?v=0"></script>
+<script src="/v3.js?v=cd38f186" defer></script>
+</body>
+</html>

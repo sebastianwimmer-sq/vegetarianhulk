@@ -134,6 +134,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/partner-picks/"/>
   </url>
   <url>
+    <loc>https://vegetarianhulk.de/en/vision-board/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/vision-board/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/vision-board/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/vision-board/"/>
+  </url>
+  <url>
     <loc>https://vegetarianhulk.de/impressum.html</loc>
     <lastmod>2026-11-10</lastmod>
     <priority>0.3</priority>
@@ -228,8 +236,11 @@
   </url>
   <url>
     <loc>https://vegetarianhulk.de/vision-board/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/vision-board/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/vision-board/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/vision-board/"/>
   </url>
   <url>
     <loc>https://vegetarianhulk.de/weihnachtsmarkt/</loc>

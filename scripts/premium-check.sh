@@ -108,6 +108,7 @@ lauf "Radar: Termin-Leser + Daten-Tor" bash -c "cd scripts/markt && python3 -m u
 lauf "Radar: Daten"                  python3 scripts/markt/pruefen.py
 # 17.11.2026: radar.css/js standen nie in bump-asset-versions.sh, die Seiten trugen ?v=0 – alter Stil im Zwischenspeicher
 lauf "Vision Board (Unit)"         node --test vision-board/test/ workers/vh-forms/
+lauf "Vision Board: EN = Bau aus DE"  node scripts/vision-board-en.mjs --pruefen
 lauf "Vision Board: Versionsstempel"  bash -c '! grep -HoE "[a-z./-]+\?v=0\b" vision-board/index.html'
 lauf "Radar: Versionsstempel"        bash -c '! grep -HoE "[a-z./-]+\?v=0\b" weihnachtsmarkt/index.html en/christmas-markets/index.html'
 lauf "Radar: Rueckmeldung (Worker)"  node --test workers/vh-forms/radar.test.mjs
