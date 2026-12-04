@@ -23,3 +23,9 @@ NL_REDIRECT_URL = "https://vegetarianhulk.de/danke.html"
 type = "Text"
 globs = ["**/*.html"]
 fallthrough = true
+
+# Eigene Adresse auf der VH-Zone (Cloudflare seit 05.12.2026). Die alte workers.dev-Adresse bleibt parallel an,
+# bis keine Seite und keine alte Mail mehr auf sie zeigt.
+[[routes]]
+pattern = "forms.vegetarianhulk.de"
+custom_domain = true
