@@ -100,7 +100,7 @@
 
 /* ---- Fertig ---- */
 .vb-laden { display: grid; gap: 10px; }
-@media (min-width: 560px) { .vb-laden { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vb-laden .vb-knopf { padding: 0 12px; } }
+@media (min-width: 560px) { .vb-laden { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vb-laden .vb-knopf { padding: 0 12px; } #vb-laden-handy { grid-column: 1 / -1; } }
 .vb-haken { display: grid; gap: 12px; margin-top: 28px; padding: 20px; border-radius: var(--vb-r-gross); border: 1px solid var(--vb-glas-kante); background: var(--vb-glas); }
 .vb-haken h3 { margin: 0; font: 600 22px/1.2 'Playfair Display', Georgia, serif; }
 .vb-wahl { display: flex; gap: 12px; align-items: center; min-height: 44px; font-size: 17px; line-height: 1.4; cursor: pointer; }
@@ -117,7 +117,7 @@
 
 /* ---- Telefon ---- */
 .vb-seitenblick { display: grid; justify-items: center; gap: 14px; overflow-x: clip; }  /* Lichtschein (::before, 140 %) erzeugt sonst seitlichen Überlauf */
-@media (min-width: 960px) { .vb-seitenblick { top: 24px; } }
+@media (min-width: 960px) { .vb-seitenblick { top: 120px; } }
 .vb-seitenblick-titel { margin: 0; font-size: 15px; color: var(--vb-text-leise); }
 .vb-telefon { position: relative; width: min(300px, 72vw); aspect-ratio: 390 / 844; padding: 11px; border-radius: 48px;
   background: linear-gradient(145deg, #1b2a23, #070c0a);
@@ -149,3 +149,6 @@
   .vb-berge path, .vb-telefon { translate: none; rotate: none; transition: none; }
   .vb-knopf, .vb-feld input, .vb-bereich span { transition: none; }
 }
+
+/* Am Desktop steht die Hauptleiste fest oben (v3.css, ab 900 px, bis ~100 px): Schrittköpfe und Telefon bleiben darunter */
+@media (min-width: 900px) { html { scroll-padding-top: 120px; } .vb-telefon { width: min(300px, 72vw, calc((100svh - 170px) * 0.46)); } }

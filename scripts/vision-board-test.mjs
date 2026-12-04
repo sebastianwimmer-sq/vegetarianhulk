@@ -124,11 +124,16 @@ async function geraetLauf(g, basis) {
   const handy = Boolean(g.opts.hasTouch);
   const neu = () => browser.newContext({ ...g.opts, acceptDownloads: true });
   try {
+    /* Zum Zeigen: VB_BILDER=<ordner> fotografiert den Kundenweg je Gerät (Ansicht, wie die Person sie sieht) */
+    const bild = async (p, name) => { if (!process.env.VB_BILDER) return;
+      await p.evaluate(() => document.activeElement?.blur?.());
+      await p.waitForTimeout(400);
+      await p.screenshot({ path: join(process.env.VB_BILDER, `${g.name.replace(/\W+/g, '-')}-${name}.png`), animations: 'disabled' }); };
     /* ---- Kundenweg von Anfang bis Download und Häkchen ---- */
     await fall(g.name, 'Kundenweg: Start bis Download (3 Formate) und Häkchen', async () => {
       const ctx = await neu(); if (handy) await teilen(ctx, 'ok'); const { p, fehler, extern, anmeldungen } = await seite(ctx, basis);
-      await laden(p, basis);
-      await bisZiele(p); await zweiZiele(p); await klickWeiter(p);
+      await laden(p, basis); await bild(p, '1-start');
+      await bisZiele(p); await zweiZiele(p); await bild(p, '2-ziele'); await klickWeiter(p);
       await p.waitForSelector('#vb-bild-1-foto', { state: 'attached' });
       await foto(p, 1, join(FIX, 'quer.jpg'));
       await p.waitForFunction(() => document.querySelector('#vb-bild-1 .vb-daumen')?.naturalWidth > 0);
@@ -137,8 +142,8 @@ async function geraetLauf(g, basis) {
         await p.click('#vb-motiv-raster .vb-motiv >> nth=0');
         await p.waitForFunction(() => document.querySelector('#vb-bild-2 .vb-daumen')?.naturalWidth > 0);
       }
-      await klickWeiter(p);
-      soll((await schritt(p)) === 'fertig', 'nicht bei fertig');
+      await bild(p, '3-bilder'); await klickWeiter(p);
+      soll((await schritt(p)) === 'fertig', 'nicht bei fertig'); await bild(p, '4-fertig');
       for (const f of ['handy', 'a4', 'story']) await downloadPruefen(p, f, handy);
       soll(extern.length === 0, `ohne Häkchen fremde Anfragen: ${extern.join(', ')}`);
       await p.check('#vb-haken-reset'); await p.check('#vb-haken-letter');
