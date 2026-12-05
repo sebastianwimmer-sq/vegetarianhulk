@@ -115,6 +115,15 @@
       "quelle": "App-Store-Bewertungen (justuseapp Zusammenfassung) https://justuseapp.com/en/app/1155742410/vision-board/reviews ; GoalGrid https://apps.apple.com/us/app/-/id6758213766",
       "quelle_typ": "Nutzerbewertungen, Herstellerangaben",
       "datum": "2026-12-05"
+    },
+    {
+      "id": "wahl-klein-mit-empfehlung",
+      "sicherheit": "hart",
+      "aussage": "Viele Optionen schaden im Mittel nicht (Scheibehenne u. a. 2010: Effekt nahe null, 50 Experimente), aber deutlich, wenn Vorlieben unklar sind und die Wahl schwer ist (Chernev u. a. 2015, 99 Beobachtungen, Moderatoren: Komplexität, Schwierigkeit, unklare Vorlieben, Ziel). Klassiker: 24 statt 6 Marmeladen, 3 % statt 30 % kauften (Iyengar und Lepper 2000).",
+      "wirkung": "Wer zum ersten Mal ein Board baut, weiß meist nicht, was zu ihm passt: vier Stile statt zehn, je ein Beispiel und „passt zu dir, wenn …“, zwei Fragen für eine Empfehlung, Wechsel jederzeit ohne Datenverlust (senkt Reue). Gewählt: Ein Wort, Countdown, Jeden Tag ein Punkt, Jahr als Reise (vier verschiedene Anlässe: schlicht, Erlebnis, Gewohnheit, mehrere Ziele). Brief, Seilschaft und Folien werden Bausteine statt Stile, Sammelkarten und Morgen fallen weg (vorgegebene Ziele statt eigener; doppelt zu Punkten).",
+      "quelle": "https://abcwest.cogs.indiana.edu/pmwiki/pdf/scheibehenne.options.2010.pdf ; https://www.kellogg.northwestern.edu/faculty/research/detail/2015/when-product-assortment-leads-to-choice-overload-a-conceptual ; Iyengar & Lepper 2000 JPSP 79(6) https://doi.org/10.1037/0022-3514.79.6.995 ; Onboarding Spotify/Pinterest/Canva (Teardowns) https://appcues.com/blog/casey-winters-pinterest-user-onboarding",
+      "quelle_typ": "Meta-Analysen, Feldexperiment, Teardowns",
+      "datum": "2026-12-05"
     }
   ],
   "offene_belege": [
