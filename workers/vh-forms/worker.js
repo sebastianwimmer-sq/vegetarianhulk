@@ -21,6 +21,7 @@
 
 // Bestätigungs-Mail-Design (Quelle: email-templates/confirm-doi.html — bei Änderung neu rüberkopieren)
 import { handleRadarRueckmeldung, themaVon, doiNutzlast, doiLesen } from './radar.js';
+import { starterVomWorker } from './strecke.js';
 import DOI_HTML from '../../email-templates/confirm-doi.html';
 /* Beide Vorlagen kommen direkt aus email-templates/, nicht aus einer Kopie
    im Worker-Ordner. Die Kopie musste bisher bei jeder Änderung von Hand
@@ -600,7 +601,7 @@ async function handleNewsletterConfirm(request, env) {
        hakt. Diesen Fall als 'fehler' zu melden wäre gelogen — und ihn als 'ok'
        zu melden hieße, jemanden auf eine Mail warten zu lassen, die nie kommt. */
     try {
-      await sendStarterMail(env, email, sprache);
+      if (starterVomWorker(env)) await sendStarterMail(env, email, sprache);   // sonst schickt ihn die Brevo-Automatisierung (strecke.js)
     } catch (mailErr) {
       console.error('vh-forms starter mail failed:', mailErr.message || mailErr);
       return Response.redirect(bestaetigungsZiel(env, 'ok-ohne-starter', sprache), 302);

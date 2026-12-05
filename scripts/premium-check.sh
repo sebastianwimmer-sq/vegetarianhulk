@@ -125,6 +125,7 @@ lauf "Radar: Daten"                  python3 scripts/markt/pruefen.py
 # 17.11.2026: radar.css/js standen nie in bump-asset-versions.sh, die Seiten trugen ?v=0 – alter Stil im Zwischenspeicher
 lauf "Radar: Versionsstempel"        bash -c '! grep -HoE "[a-z./-]+\?v=0\b" weihnachtsmarkt/index.html en/christmas-markets/index.html'
 lauf "Radar: Rueckmeldung (Worker)"  node --test workers/vh-forms/radar.test.mjs
+lauf "Strecke: wer schickt den Starter" node --test workers/vh-forms/strecke.test.mjs
 lauf "Motion-Loop (Fixtures)"        node "$HOME/kit-build/motion-loop/mess.mjs" --selbsttest
 
 if [ "$SCHNELL" -eq 0 ]; then
