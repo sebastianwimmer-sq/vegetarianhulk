@@ -7,7 +7,7 @@
    Zeilen verschluckt. */
 // Brand-Anfrage → eigener Cloudflare-Worker (vh-forms, Repo: workers/vh-forms)
 // → Brevo Transactional → info@vegetarianhulk.de.
-const FORMS_ENDPOINT = 'https://vh-forms.peaking.workers.dev/brand-inquiry';
+const FORMS_ENDPOINT = 'https://forms.vegetarianhulk.de/brand-inquiry';
 
 // Englische Seite /en/brand-inquiry/ (20.10.2026): dieselbe Logik, Meldungen auf Englisch.
 // Der Vermerk im Brand-Feld landet im Betreff der Mail an Sebi — so sieht er ohne

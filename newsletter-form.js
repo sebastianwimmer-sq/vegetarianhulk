@@ -17,7 +17,7 @@
 (function () {
   'use strict';
 
-  var ENDPOINT = 'https://vh-forms.peaking.workers.dev/newsletter/subscribe';
+  var ENDPOINT = 'https://forms.vegetarianhulk.de/newsletter/subscribe';
   var BRAND = 'vegetarianhulk';
   // Cloudflare Turnstile: Sitekey eintragen → CAPTCHA aktiv (Widget vor dem Submit).
   // Leer = Schicht aus. Server-Gegenstück: TURNSTILE_SECRET im vh-forms-Worker.

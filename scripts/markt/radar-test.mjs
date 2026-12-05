@@ -33,9 +33,9 @@ async function ablauf(browser, kontext, pfad, name, sprache) {
   s.on('pageerror', (e) => fehler.push(String(e)));
   // Ladefehler zaehlt die Antwort selbst (mit Adresse); die eigenen Proben (simulierter 500er, gesperrtes Turnstile) nimmt das Tor aus.
   s.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) fehler.push(m.text()); });
-  s.on('response', (r) => { if (r.status() >= 400 && !/vh-forms\.peaking\.workers\.dev/.test(r.url())) fehler.push(`${r.status()} ${r.url()}`); });
-  s.on('requestfailed', (r) => { if (!/challenges\.cloudflare\.com|vh-forms\.peaking/.test(r.url())) fehler.push(`nicht geladen ${r.url()}`); });
-  await s.route('**/vh-forms.peaking.workers.dev/**', (r) => r.fulfill({ ...quittung, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' } }));
+  s.on('response', (r) => { if (r.status() >= 400 && !/forms\.vegetarianhulk\.de/.test(r.url())) fehler.push(`${r.status()} ${r.url()}`); });
+  s.on('requestfailed', (r) => { if (!/challenges\.cloudflare\.com|forms\.vegetarianhulk\.de/.test(r.url())) fehler.push(`nicht geladen ${r.url()}`); });
+  await s.route('**/forms.vegetarianhulk.de/**', (r) => r.fulfill({ ...quittung, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' } }));
   await s.route('**/challenges.cloudflare.com/**', (r) => r.abort());
   await s.goto(basis + pfad);
   pruef((await s.locator('html').getAttribute('lang')) === sprache, `${name}: Sprache der Seite ist nicht ${sprache}`);

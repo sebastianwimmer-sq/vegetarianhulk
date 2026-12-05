@@ -322,7 +322,7 @@ if (!adminToken) {
   process.exit(2);
 }
 
-const ENDPUNKT = 'https://vh-forms.peaking.workers.dev/newsletter/kampagne';
+const ENDPUNKT = 'https://forms.vegetarianhulk.de/newsletter/kampagne';
 const antwort = await fetch(ENDPUNKT, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${adminToken}` },

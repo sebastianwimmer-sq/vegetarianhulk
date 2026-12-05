@@ -46,7 +46,7 @@ Zwei Eigenheiten des Stacks verschieben die Prüfung dorthin, wo sie sonst niema
 | Host | wofür |
 |---|---|
 | `challenges.cloudflare.com` | Turnstile, Spam-Schutz der Formulare |
-| `vh-forms.peaking.workers.dev` | eigener Formular-Endpoint |
+| `forms.vegetarianhulk.de` | eigener Formular-Endpoint |
 | `api.open-meteo.com` | Live-Wetter auf den Tourseiten |
 
 Turnstile antwortet von wechselnden Unterdomains (`hagen.challenges…`) — der Eintrag

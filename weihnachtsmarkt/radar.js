@@ -5,7 +5,7 @@
   'use strict';
   var EN = document.documentElement.lang === 'en';
   var DATEN = '/weihnachtsmarkt/daten/';
-  var RUECKMELDUNG = 'https://vh-forms.peaking.workers.dev/radar/rueckmeldung';
+  var RUECKMELDUNG = 'https://forms.vegetarianhulk.de/radar/rueckmeldung';
   var KONTAKT = 'info@vegetarianhulk.de';
   var JE_SEITE = 12, TAGE_VORAUS = 28, AUFTAKT_ZEILEN = 6;
   var T = EN ? {

@@ -28,7 +28,7 @@ WURZEL = pathlib.Path(__file__).resolve().parent.parent
 # im selben Zug in datenschutz.html ein (Abschnitte 4 und 5).
 ERLAUBT = {
     "challenges.cloudflare.com": "Turnstile, Spam-Schutz der Formulare",
-    "vh-forms.peaking.workers.dev": "eigener Formular-Endpoint",
+    "forms.vegetarianhulk.de": "eigener Formular-Endpoint",
     "api.open-meteo.com": "Live-Wetter auf den Tourseiten",
 }
 

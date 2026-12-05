@@ -39,18 +39,18 @@ globalThis.fetch = async (url, init = {}) => {
 
 const ENV = { BREVO_API_KEY: 'k', NL_LIST_ID: '5', NL_LIST_ID_EN: '9', NL_ADMIN_TOKEN: 'geheim', NL_REDIRECT_URL: 'https://vegetarianhulk.de/danke.html' };
 let ip = 0;
-const post = (pfad, daten, kopf = {}) => worker.fetch(new Request('https://vh-forms.peaking.workers.dev' + pfad, {
+const post = (pfad, daten, kopf = {}) => worker.fetch(new Request('https://forms.vegetarianhulk.de' + pfad, {
   method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '10.0.0.' + (++ip), Origin: 'https://vegetarianhulk.de', ...kopf },
   body: JSON.stringify(daten) }), ENV);
 
 async function durchlauf(sprache, env = ENV, mehr = {}) {
   aufrufe = [];
-  const r = await worker.fetch(new Request('https://vh-forms.peaking.workers.dev/newsletter/subscribe', {
+  const r = await worker.fetch(new Request('https://forms.vegetarianhulk.de/newsletter/subscribe', {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '10.0.1.' + (++ip) },
     body: JSON.stringify({ email: `test-${sprache}@example.com`, ...(sprache ? { sprache } : {}), ...mehr }) }), env);
   const doi = aufrufe.find((a) => a.pfad === '/v3/smtp/email');
   if (r.status !== 200 || !doi) return { status: r.status };
-  const link = doi.body.htmlContent.match(/href="(https:\/\/vh-forms[^"]+)"/)[1];
+  const link = doi.body.htmlContent.match(/href="(https:\/\/forms\.vegetarianhulk\.de[^"]+)"/)[1];
   aufrufe = [];
   const klick = await worker.fetch(new Request(link), env);
   return {

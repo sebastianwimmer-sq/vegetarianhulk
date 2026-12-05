@@ -42,7 +42,7 @@ const SELBSTTEST = process.argv.includes('--selbsttest');
    datenschutz.html ein — sonst laedt die Seite etwas, das dort nicht steht. */
 const ERLAUBTE_HOSTS = {
   'challenges.cloudflare.com': 'Turnstile, Spam-Schutz der Formulare',
-  'vh-forms.peaking.workers.dev': 'eigener Formular-Endpoint',
+  'forms.vegetarianhulk.de': 'eigener Formular-Endpoint',
   'api.open-meteo.com': 'Live-Wetter auf den Tourseiten',
 };
 
