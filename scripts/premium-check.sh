@@ -122,8 +122,13 @@ if [ "$SCHNELL" -eq 0 ]; then
   lauf "Hoehenmeter-Leiste"             node scripts/hoehenmeter-check.mjs
   lauf "Nichts bleibt unsichtbar"        node scripts/sichtbar-check.mjs
   lauf "Radar im Browser (3 Geraete)"    node scripts/markt/radar-test.mjs
-  # Bewegung gegen die Entscheidung (motion-loop/marken/vh.json) — misst DIESEN Baum
-  lauf "Bewegung gegen Entscheidung"    env MOTION_WURZEL="$PWD" node "$HOME/kit-build/motion-loop/mess.mjs" vh
+  # Bewegung gegen die Entscheidung (motion-loop/marken/vh.json) — misst DIESEN Baum, mit dem Tor aus frischem
+  # origin/main (05.12.2026: ~/kit-build lag 287 Commits zurueck und hat fremde Aenderungen; ein Tor liest nie aus einem
+  # festen Checkout). Fehlt das Archiv, findet node mess.mjs nicht und der Lauf ist rot, nie still gruen.
+  MOTION_TOR=$(mktemp -d); git -C "$HOME/kit-build" fetch -q origin 2>/dev/null
+  git -C "$HOME/kit-build" archive origin/main motion-loop | tar -x -C "$MOTION_TOR" && mkdir -p "$MOTION_TOR/motion-loop/stand"
+  lauf "Bewegung gegen Entscheidung"    env MOTION_WURZEL="$PWD" node "$MOTION_TOR/motion-loop/mess.mjs" vh
+  rm -rf "${MOTION_TOR:?}"
   lauf "Barrierefreiheit, alle v3-Seiten" node scripts/a11y-check.mjs
   lauf "Darstellung, 4 Engines"        node scripts/tour-visual.mjs --site
   lauf "Bildbeschnitt der Kacheln"     node scripts/foto-check.mjs
