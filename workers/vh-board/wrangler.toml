@@ -1,0 +1,26 @@
+# vh-board — verschlüsselter Speicher für vegetarianhulk.de/board/ (Bauplan 05.12.2026, Sitzung 83)
+# NOCH NICHT AUSGELIEFERT. Live erst nach Sebis „passt“ (über cc), dann:
+#   npx wrangler d1 create vh-board  → database_id unten eintragen
+#   npx wrangler d1 execute vh-board --remote --file schema.sql
+#   wrangler secret put SALZ        (Zufallswert für den IP-Hash der Anlage-Bremse)
+#   ~/kit-build/worker-liefern.sh   (nie wrangler deploy von Hand), Eintrag in cloudflare-register.json
+name = "vh-board"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+workers_dev = false
+preview_urls = false
+
+[vars]
+ERLAUBT = "https://vegetarianhulk.de,https://www.vegetarianhulk.de"
+
+[triggers]
+crons = ["17 3 * * *"]   # täglich: abgelaufene Boards und Anlage-Spuren löschen
+
+[[routes]]
+pattern = "board.vegetarianhulk.de"
+custom_domain = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vh-board"
+database_id = "ERST-BEIM-LIVEGANG-ANLEGEN"

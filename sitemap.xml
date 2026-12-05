@@ -17,6 +17,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/anfrage.html"/>
   </url>
   <url>
+    <loc>https://vegetarianhulk.de/board/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/board/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/board/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/board/"/>
+  </url>
+  <url>
     <loc>https://vegetarianhulk.de/datenschutz.html</loc>
     <lastmod>2026-12-05</lastmod>
     <priority>0.3</priority>
@@ -28,6 +36,14 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/"/>
+  </url>
+  <url>
+    <loc>https://vegetarianhulk.de/en/board/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/board/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/board/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/board/"/>
   </url>
   <url>
     <loc>https://vegetarianhulk.de/en/brand-inquiry/</loc>

@@ -126,6 +126,8 @@ lauf "Radar: Daten"                  python3 scripts/markt/pruefen.py
 lauf "Radar: Versionsstempel"        bash -c '! grep -HoE "[a-z./-]+\?v=0\b" weihnachtsmarkt/index.html en/christmas-markets/index.html'
 lauf "Radar: Rueckmeldung (Worker)"  node --test workers/vh-forms/radar.test.mjs
 lauf "Motion-Loop (Fixtures)"        node "$HOME/kit-build/motion-loop/mess.mjs" --selbsttest
+# Vision Board (05.12.2026): Worker-Tests statisch, Browser-Tore (Klartext, Zustand, ein Inhalt, Ladezeit) unten.
+lauf "Vision Board: Worker"          node --test workers/vh-board/
 
 if [ "$SCHNELL" -eq 0 ]; then
   titel "Im Browser (Minuten)"
@@ -136,6 +138,7 @@ if [ "$SCHNELL" -eq 0 ]; then
   lauf "Hoehenmeter-Leiste"             node scripts/hoehenmeter-check.mjs
   lauf "Nichts bleibt unsichtbar"        node scripts/sichtbar-check.mjs
   lauf "Radar im Browser (3 Geraete)"    node scripts/markt/radar-test.mjs
+  lauf "Vision Board im Browser"       node scripts/board-check.mjs
   # Bewegung gegen die Entscheidung (motion-loop/marken/vh.json) — misst DIESEN Baum, mit dem Tor aus frischem
   # origin/main (05.12.2026: ~/kit-build lag 287 Commits zurueck und hat fremde Aenderungen; ein Tor liest nie aus einem
   # festen Checkout). Fehlt das Archiv, findet node mess.mjs nicht und der Lauf ist rot, nie still gruen.
