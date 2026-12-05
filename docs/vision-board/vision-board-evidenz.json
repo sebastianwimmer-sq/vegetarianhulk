@@ -1,0 +1,126 @@
+{
+  "_hinweis": "Was ein Vision Board wirklich bewirkt und was Vorfreude erzeugt. Grundlage für die zehn Richtungen (Loop nach Sebis Urteil 05.12.2026: „mehr bock auf 2027 aufbauen … aus 10 unterschiedliche richtungen“). sicherheit: hart = Meta-Analyse/mehrere Experimente · belegt = einzelne Studie/Primärquelle · trend = Kommentar, Marketing, Einzelstimmen.",
+  "stand": "2026-12-05",
+  "gilt_bis": "2027-06-30",
+  "erhoben_von": "Sitzung 83 (WebSearch, Primärquellen wo erreichbar)",
+  "regeln": [
+    {
+      "id": "nur-traeumen-schadet",
+      "sicherheit": "hart",
+      "aussage": "Reines positives Ausmalen des Ziels senkt Anstrengung und Zielerreichung, wenn der Weg schwer ist; kurzfristig hebt es die Stimmung, 1–7 Monate später mehr depressive Symptome.",
+      "wirkung": "Kein Board, das nur das schöne Ergebnis zeigt. Jede Richtung braucht einen Schritt, der den Weg oder das Hindernis sichtbar macht.",
+      "quelle": "Oettingen & Mayer 2002 (JPSP); Oettingen, Mayer & Portnow 2016 (Psych. Science); Übersicht Oettingen & Reininger 2016 https://www.psy.uni-hamburg.de/arbeitsbereiche/paedagogische-psychologie-und-motivation/personen/oettingen-gabriele/dokumente/oettingen-reininger-2016.pdf",
+      "quelle_typ": "primär, mehrere Experimente",
+      "datum": "2026-12-05",
+      "einschraenkung": "Gilt für schwere Wege; bei leichten Zielen schadet Träumen kaum."
+    },
+    {
+      "id": "woop-mental-kontrastieren",
+      "sicherheit": "hart",
+      "aussage": "Wunsch → bestes Ergebnis → inneres Hindernis → Wenn-dann-Plan (WOOP/MCII) erhöht die Zielerreichung; Meta-Analyse Gesundheitsverhalten g = 0,28.",
+      "wirkung": "Mindestens eine Richtung baut genau diese vier Schritte; in allen anderen steht wenigstens das Hindernis plus ein Wenn-dann-Satz auf dem Board.",
+      "quelle": "Cross & Sheffield 2019 (Meta-Analyse); Wang, Wang & Gai 2021 Frontiers in Psychology https://pmc.ncbi.nlm.nih.gov/articles/PMC8149892",
+      "quelle_typ": "Meta-Analysen",
+      "datum": "2026-12-05",
+      "einschraenkung": "Kleiner bis mittlerer Effekt, wenige Studien für Moderatoren."
+    },
+    {
+      "id": "wenn-dann-plaene",
+      "sicherheit": "hart",
+      "aussage": "Wenn-dann-Pläne (implementation intentions) wirken mittel bis stark auf die Zielerreichung: d = 0,65 über 94 Studien, über 8.000 Personen.",
+      "wirkung": "Der stärkste einzelne Baustein. Ein Feld „Wenn … dann …“ je Ziel, vorbefüllt mit einem Beispiel aus Sebis Alltag (Wecker 4:50 → Bibel, dann Gym).",
+      "quelle": "Gollwitzer & Sheeran 2006, Advances in Experimental Social Psychology 38, 69–119 https://www.socmot.uni-konstanz.de/publications/implementation-intentions-and-goal-achievement-meta-analysis-effects-and-processes",
+      "quelle_typ": "Meta-Analyse",
+      "datum": "2026-12-05"
+    },
+    {
+      "id": "weg-statt-ziel-ausmalen",
+      "sicherheit": "belegt",
+      "aussage": "Wer sich den Weg (das Lernen) ausmalt, plant besser, hat weniger Angst und schneidet besser ab als wer sich das Ergebnis (die Note) ausmalt; die Ergebnis-Gruppe schnitt schlechter ab.",
+      "wirkung": "Bilder auf dem Board zeigen Handlung (Schuhe am Trail, Bibel am Morgen), nicht nur Zustand (Gipfelfoto, Traumkörper).",
+      "quelle": "Pham & Taylor 1999, PSPB https://journals.sagepub.com/doi/10.1177/0146167299025002010",
+      "quelle_typ": "primär, ein Experiment",
+      "datum": "2026-12-05"
+    },
+    {
+      "id": "neuanfang-effekt",
+      "sicherheit": "hart",
+      "aussage": "Zeitliche Marken (Neujahr, Wochen-, Monatsbeginn, Geburtstag) erhöhen Zielsuche und Start; Laborexperimente zeigen die Ursache.",
+      "wirkung": "„2027“ als Neuanfang betonen ist richtig. Zusätzlich eigene Marken anbieten (erster Montag, Geburtstag, Monatsanfang) als Wiederkehr-Anlass.",
+      "quelle": "Dai, Milkman & Riis 2014 Management Science 60(10); 2015 Psych. Science https://faculty.wharton.upenn.edu/wp-content/uploads/2014/06/Dai_Fresh_Start_2014_Mgmt_Sci.pdf",
+      "quelle_typ": "Feldstudien + Experimente",
+      "datum": "2026-12-05"
+    },
+    {
+      "id": "vorfreude-auf-erlebnisse",
+      "sicherheit": "belegt",
+      "aussage": "Vorfreude auf Erlebnisse macht glücklicher als Vorfreude auf Dinge; beim Denken an ein kommendes Erlebnis steigt die Stimmung messbar, bei Dingen nicht.",
+      "wirkung": "„Bock auf 2027“ entsteht über Erlebnisse mit Datum (eine Tour, ein Lauf, ein Treffen), nicht über Besitz. Richtungen mit Countdown oder Reise zahlen darauf ein.",
+      "quelle": "Kumar, Killingsworth & Gilovich 2014, Psych. Science 25(10) https://www.psychologicalscience.org/journals/psychological-science/0956797614546556/",
+      "quelle_typ": "primär, vier Studien inkl. Experience-Sampling",
+      "datum": "2026-12-05"
+    },
+    {
+      "id": "brief-an-zukunfts-ich",
+      "sicherheit": "belegt",
+      "aussage": "Ein Brief an das Ich in 20 Jahren führte zu 1,4-mal mehr (selbst berichtetem) Sport als ein Brief an das Ich in 90 Tagen; Nähe zum Zukunfts-Ich hängt mit Sparen zusammen.",
+      "wirkung": "Richtung „Brief an dich 2027“ ist belegt, aber nur selbst berichtet; Wirkung am Ende messen wir nicht, nur ob jemand wiederkommt.",
+      "quelle": "Hershfield et al., UCLA Anderson Review https://www.anderson-review.ucla.edu/future-self-health ; Ersner-Hershfield et al. 2009",
+      "quelle_typ": "primär, Selbstbericht",
+      "datum": "2026-12-05",
+      "einschraenkung": "Selbstbericht; Sparwirkung eines Briefes nicht direkt belegt."
+    },
+    {
+      "id": "teilen-wem",
+      "sicherheit": "belegt",
+      "aussage": "Ein Identitätsziel öffentlich ankündigen kann die Anstrengung senken (vorweggenommenes Gefühl, es schon zu sein); ein Ziel einer Person mitteilen, deren Urteil man schätzt (höherer Status), erhöht Bindung und Erreichen.",
+      "wirkung": "Teilen nie als Pflicht und nie als Prahlen („Ich bin jetzt …“). Wenn Teilen, dann gezielt an EINE Person, die man schätzt („Schick es deinem Trainingspartner“), oder das Bild ohne Text.",
+      "quelle": "Gollwitzer, Sheeran, Michalski & Seifert 2009 https://pubmed.ncbi.nlm.nih.gov/19389130/ ; Klein, Lount, Park & Linford 2020 J. Applied Psych. https://pubmed.ncbi.nlm.nih.gov/31414830/",
+      "quelle_typ": "primär, je vier Studien",
+      "datum": "2026-12-05"
+    },
+    {
+      "id": "taeglich-sichtbar",
+      "sicherheit": "trend",
+      "aussage": "Praktikerinnen und Kritiker sind sich einig: ein Board wirkt nur, wo man es täglich sieht und wo es zu einer Handlung führt. Ein Board aus schönen Bildern ohne Aufgabe ist ein Moodboard.",
+      "wirkung": "Sperrbildschirm bleibt Hauptausgabe (täglich ~80 Blicke ohne Zusatzaufwand). Jedes Bild bekommt einen Zweck-Satz.",
+      "quelle": "Inc./Amy Morin; Psychology Today „Throw away your vision board“ https://www.psychologytoday.com/us/blog/the-blame-game/201205/throw-away-your-vision-board-0 ; Coaching-Beiträge (Skool, Podcasts)",
+      "quelle_typ": "Kommentar, Praxisstimmen",
+      "datum": "2026-12-05"
+    },
+    {
+      "id": "wrapped-gehoeren-und-abheben",
+      "sicherheit": "trend",
+      "aussage": "Jahresrückblicke wie Spotify Wrapped wirken, weil sie zwei Bedürfnisse gleichzeitig treffen: dazugehören und sich abheben (optimale Distinktheit, Brewer); sie zeigen die Person, nicht die Marke, und sind als Bild fürs Teilen gebaut.",
+      "wirkung": "Das Ergebnis zeigt SIE, nicht VH; VH nur als kleine Signatur. Ein Moment, in dem man sieht „das bin ich 2027“, in Schritten aufgedeckt wie Wrapped-Folien.",
+      "quelle": "Fortune 03.12.2025 https://fortune.com/2025/12/03/why-spotify-wrapped-marketing-genius-individuality-uniqueness-belonging-psychology/ ; Binghamton University https://www.binghamton.edu/news/story/5948/why-spotify-wrapped-goes-viral-every-year-binghamton-university-experts-weigh-in",
+      "quelle_typ": "Experten-Kommentar, keine Kontrollstudie",
+      "datum": "2026-12-05"
+    },
+    {
+      "id": "pinterest-kuratieren-statt-kopieren",
+      "sicherheit": "trend",
+      "aussage": "Pinterest Predicts 2026: Trends drehen sich um Selbstausdruck und Abtauchen; laut Pinterest sagen fast 4 von 10 Gen-Z-Nutzenden, dass sie eher eine eigene Identität als Ästhetiken zu kopieren; 67 % der Trends gehen von Gen Z aus.",
+      "wirkung": "Eigene Fotos und eigene Worte vor Vorlagen-Bildern; Vorlagen nur als Anstoß.",
+      "quelle": "Pinterest Newsroom https://newsroom.pinterest.com/news/pinterest-predicts-nonconformity-self-preservation-and-escapism-drive-21-trends-for-2026/ ; Axios 09.12.2025",
+      "quelle_typ": "Unternehmensangabe (Selbstauskunft, 88 % Trefferquote laut Pinterest)",
+      "datum": "2026-12-05",
+      "einschraenkung": "Vision Boards selbst stehen nicht in der Liste."
+    },
+    {
+      "id": "apps-hass-paywall",
+      "sicherheit": "trend",
+      "aussage": "Die häufigsten Klagen über Vision-Board-Apps im App Store: Kernfunktion hinter Abo (ein Board, ein Foto gratis), Kauf schaltet nicht frei, Export kaputt, Werbung trotz Kauf. Neue Apps werben mit Sperrbildschirm-Bild und „bleibt auf deinem Gerät“ (GoalGrid: Fortschritts-Punkte je Tag).",
+      "wirkung": "Unser Vorteil, den wir zeigen: ganz kostenlos, kein Konto, Export funktioniert sofort, nichts verlässt das Gerät. Fortschritts-Punkte als eigene Richtung prüfen.",
+      "quelle": "App-Store-Bewertungen (justuseapp Zusammenfassung) https://justuseapp.com/en/app/1155742410/vision-board/reviews ; GoalGrid https://apps.apple.com/us/app/-/id6758213766",
+      "quelle_typ": "Nutzerbewertungen, Herstellerangaben",
+      "datum": "2026-12-05"
+    }
+  ],
+  "offene_belege": [
+    "Reddit-Stimmen (r/getdisciplined, r/Manifestation) über die Suche nicht erreichbar; im angemeldeten Browser lesen, bevor eine Richtung gewählt wird.",
+    "Instagram: was unter VH-Beiträgen zu Zielen/Jahresstart kommentiert wurde (ig-analyse), noch nicht ausgewertet.",
+    "Pooled Effekt der Meta-Analyse Wang et al. 2021 nicht abgelesen.",
+    "Canva/Kittl: Januar-Spitze nur als Herstellerbehauptung, keine Zahl."
+  ]
+}
