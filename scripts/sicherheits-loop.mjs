@@ -43,6 +43,7 @@ const SELBSTTEST = process.argv.includes('--selbsttest');
 const ERLAUBTE_HOSTS = {
   'challenges.cloudflare.com': 'Turnstile, Spam-Schutz der Formulare',
   'forms.vegetarianhulk.de': 'eigener Formular-Endpoint',
+  'vh-forms.peaking.workers.dev': 'eigener Formular-Endpoint (Rückfall bis DNS überall)',
   'api.open-meteo.com': 'Live-Wetter auf den Tourseiten',
 };
 

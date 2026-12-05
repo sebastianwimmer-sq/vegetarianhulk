@@ -5,7 +5,17 @@
   'use strict';
   var EN = document.documentElement.lang === 'en';
   var DATEN = '/weihnachtsmarkt/daten/';
-  var RUECKMELDUNG = 'https://forms.vegetarianhulk.de/radar/rueckmeldung';
+  /* rueckfall:anfang */
+  /* Rückfall nach dem DNS-Umzug: kennt der Resolver forms.vegetarianhulk.de noch nicht (Netzfehler),
+     geht dieselbe Anfrage an die alte Worker-Adresse. Antwortet die neue Adresse, wird nichts doppelt
+     geschickt. Entfernen, sobald alle Resolver auflösen (Tor: scripts/formular-rueckfall-test.mjs). */
+  function vhSenden(pfad, init, f) {
+    var holen = f || function (u, i) { return fetch(u, i); };
+    return holen('https://forms.vegetarianhulk.de' + pfad, init).catch(function () {
+      return holen('https://vh-forms.peaking.workers.dev' + pfad, init);
+    });
+  }
+  /* rueckfall:ende */
   var KONTAKT = 'info@vegetarianhulk.de';
   var JE_SEITE = 12, TAGE_VORAUS = 28, AUFTAKT_ZEILEN = 6;
   var T = EN ? {
@@ -318,7 +328,7 @@
       var text = f.querySelector('textarea').value.trim(), markt = f.querySelector('input[type="text"]');
       if (!gefunden && !text) { meldung.textContent = T.pflichtText; meldung.hidden = false; return; }
       var knopf = f.querySelector('.wm-knopf'); knopf.disabled = true;
-      fetch(RUECKMELDUNG, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+      vhSenden('/radar/rueckmeldung', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
         gefunden: gefunden, sterne: gefunden ? sterne : 0, text: text, markt: markt ? markt.value.trim() : '',
         grund: gefunden ? '' : (f.querySelector('input[name="wm-grund"]:checked') || {}).value || '',
         region: zustand.plz.slice(0, 2), umkreis: zustand.km, sprache: EN ? 'en' : 'de', _honey: f.querySelector('.wm-falle input').value }) })

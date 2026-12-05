@@ -16,11 +16,14 @@ import { fileURLToPath } from 'node:url';
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MUSTER = /\bpeaking\b/i;
+/* Einzige Ausnahme: die alte Worker-Adresse als Rückfall der Formulare nach dem DNS-Umzug (05.12.2026),
+   für Besucher unsichtbar; entfällt mit dem Rückfall (scripts/formular-rueckfall-test.mjs). */
+const RUECKFALL_HOST = /vh-forms\.peaking\.workers\.dev/g;
 const ENDUNGEN = /\.(html?|js|mjs|css|xml|txt|json|webmanifest|svg)$/i;
 const INTERN = /^(scripts|workers|docs|node_modules|\.github|\.superpowers)\//;
 
 export function funde(name, text) {
-  return text.split('\n').flatMap((zeile, i) => (MUSTER.test(zeile) ? [`${name}:${i + 1}: ${zeile.trim().slice(0, 120)}`] : []));
+  return text.split('\n').flatMap((zeile, i) => (MUSTER.test(zeile.replace(RUECKFALL_HOST, '')) ? [`${name}:${i + 1}: ${zeile.trim().slice(0, 120)}`] : []));
 }
 
 function selbsttest() {
@@ -28,6 +31,8 @@ function selbsttest() {
     ['„always peaking“ in einer Mail rot', funde('a.html', '@vegetarianhulk · always peaking · always growing').length === 1],
     ['PEAKING-Worker-Adresse rot', funde('b.js', "fetch('https://x.peaking.workers.dev/')").length === 1],
     ['„German-speaking“ grün', funde('c.html', 'Young, German-speaking — and they buy too.').length === 0],
+    ['Rückfall-Adresse vh-forms grün', funde('e.js', "holen('https://vh-forms.peaking.workers.dev' + pfad)").length === 0],
+    ['Rückfall-Adresse + always peaking rot', funde('f.html', 'vh-forms.peaking.workers.dev · always peaking').length === 1],
     ['VH-Schluss grün', funde('d.html', '@vegetarianhulk · seit 10 Jahren vegetarisch').length === 0],
   ];
   for (const [titel, ok] of faelle) console.log(ok ? '🟢' : '🔴', titel);

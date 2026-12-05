@@ -17,7 +17,17 @@
 (function () {
   'use strict';
 
-  var ENDPOINT = 'https://forms.vegetarianhulk.de/newsletter/subscribe';
+  /* rueckfall:anfang */
+  /* Rückfall nach dem DNS-Umzug: kennt der Resolver forms.vegetarianhulk.de noch nicht (Netzfehler),
+     geht dieselbe Anfrage an die alte Worker-Adresse. Antwortet die neue Adresse, wird nichts doppelt
+     geschickt. Entfernen, sobald alle Resolver auflösen (Tor: scripts/formular-rueckfall-test.mjs). */
+  function vhSenden(pfad, init, f) {
+    var holen = f || function (u, i) { return fetch(u, i); };
+    return holen('https://forms.vegetarianhulk.de' + pfad, init).catch(function () {
+      return holen('https://vh-forms.peaking.workers.dev' + pfad, init);
+    });
+  }
+  /* rueckfall:ende */
   var BRAND = 'vegetarianhulk';
   // Cloudflare Turnstile: Sitekey eintragen → CAPTCHA aktiv (Widget vor dem Submit).
   // Leer = Schicht aus. Server-Gegenstück: TURNSTILE_SECRET im vh-forms-Worker.
@@ -336,7 +346,7 @@
     this.showState('sending');
     var self = this;
 
-    fetch(ENDPOINT, {
+    vhSenden('/newsletter/subscribe', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email, brand: BRAND, firstName: firstName, turnstileToken: turnstileToken, consent: true, consentText: self._t.einwilligungText, sprache: SPRACHE, thema: self._thema || undefined })

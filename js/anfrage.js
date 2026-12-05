@@ -7,7 +7,17 @@
    Zeilen verschluckt. */
 // Brand-Anfrage → eigener Cloudflare-Worker (vh-forms, Repo: workers/vh-forms)
 // → Brevo Transactional → info@vegetarianhulk.de.
-const FORMS_ENDPOINT = 'https://forms.vegetarianhulk.de/brand-inquiry';
+/* rueckfall:anfang */
+/* Rückfall nach dem DNS-Umzug: kennt der Resolver forms.vegetarianhulk.de noch nicht (Netzfehler),
+   geht dieselbe Anfrage an die alte Worker-Adresse. Antwortet die neue Adresse, wird nichts doppelt
+   geschickt. Entfernen, sobald alle Resolver auflösen (Tor: scripts/formular-rueckfall-test.mjs). */
+function vhSenden(pfad, init, f) {
+  var holen = f || function (u, i) { return fetch(u, i); };
+  return holen('https://forms.vegetarianhulk.de' + pfad, init).catch(function () {
+    return holen('https://vh-forms.peaking.workers.dev' + pfad, init);
+  });
+}
+/* rueckfall:ende */
 
 // Englische Seite /en/brand-inquiry/ (20.10.2026): dieselbe Logik, Meldungen auf Englisch.
 // Der Vermerk im Brand-Feld landet im Betreff der Mail an Sebi — so sieht er ohne
@@ -96,7 +106,7 @@ async function submitBrandInquiry(e) {
   btn.textContent = TEXT.sending;
 
   try {
-    const res = await fetch(FORMS_ENDPOINT, {
+    const res = await vhSenden('/brand-inquiry', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)

@@ -29,6 +29,7 @@ WURZEL = pathlib.Path(__file__).resolve().parent.parent
 ERLAUBT = {
     "challenges.cloudflare.com": "Turnstile, Spam-Schutz der Formulare",
     "forms.vegetarianhulk.de": "eigener Formular-Endpoint",
+    "vh-forms.peaking.workers.dev": "eigener Formular-Endpoint (Rückfall bis DNS überall)",
     "api.open-meteo.com": "Live-Wetter auf den Tourseiten",
 }
 
