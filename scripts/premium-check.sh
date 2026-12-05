@@ -32,6 +32,17 @@ fi
 echo $$ > "$SPERRE"
 trap 'rm -f "$SPERRE"' EXIT INT TERM
 
+# Ein schwerer Lauf zur Zeit ueber alle Sitzungen und Repos (05.12.2026: Speichermangel, Claude Code beendete
+# Hintergrundlaeufe in zwei Sitzungen): kit-build/schwer.sh stellt diesen Lauf in die gemeinsame Reihe und startet
+# erst bei genug freiem Speicher. Die Sperre gehoert dieser Shell und faellt mit ihrem Ende frei.
+SCHWER="$HOME/.s2s-wachen/kit-build/schwer.sh"; [ -x "$SCHWER" ] || SCHWER="$HOME/kit-build/schwer.sh"
+if [ -x "$SCHWER" ]; then
+  S2S_SCHWER_PID=$$ "$SCHWER" anstellen vh-premium-check "${1:-voll}" --klasse pruefen || exit $?
+  trap 'rm -f "$SPERRE"; S2S_SCHWER_PID=$$ "$SCHWER" frei' EXIT INT TERM
+else
+  echo "⚠ schwer.sh nicht gefunden (kit-build nicht auf origin/main): schwerer Lauf NICHT angestellt" >&2
+fi
+
 SCHNELL=0
 [ "${1:-}" = "--schnell" ] && SCHNELL=1
 FEHLER=0
