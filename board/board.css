@@ -148,9 +148,9 @@ img{display:block}
   translate:calc(100% + 24px) 0;transition:translate .7s var(--ruhig)}
 .offen-blatt .blatt{translate:0 0}
 .offen-blatt .blatt-grund{opacity:1;pointer-events:auto}
-.blatt .topbarbild{position:relative;height:250px}
-.blatt .topbarbild img{width:100%;height:100%;object-fit:cover}
-.blatt .topbarbild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#081d15)}
+.blatt .kopfbild{position:relative;height:250px}
+.blatt .kopfbild img{width:100%;height:100%;object-fit:cover}
+.blatt .kopfbild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#081d15)}
 .blatt .zu-knopf{position:absolute;z-index:2;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(3,21,14,.6);backdrop-filter:blur(8px);font-size:20px}
 .blatt .innen{padding:0 24px 28px;margin-top:-34px;position:relative}
 .blatt h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:34px;margin:0;letter-spacing:-.015em}

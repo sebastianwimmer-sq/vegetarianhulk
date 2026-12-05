@@ -191,6 +191,9 @@ async function torTastaturUndEn(browser, v) {
   await p.waitForSelector('body.offen-blatt');
   const fokus = await p.waitForFunction(() => document.activeElement?.id === 'f-ziel', null, { timeout: 3000 }).then(() => 'f-ziel', () => p.evaluate(() => document.activeElement?.id || document.activeElement?.tagName));
   if (fokus !== 'f-ziel') console.log('   Fokus im Blatt: ' + fokus);
+  // 05.12.2026: die Umbenennung .kopf→.topbar traf auch .kopfbild, das Kopfbild nahm die ganze Höhe und schob alle Felder aus dem Blick.
+  const blatt = await p.evaluate(() => { const b = document.querySelector('.blatt'); const k = b.firstElementChild.getBoundingClientRect(); const f = document.getElementById('f-ziel').getBoundingClientRect(); return { bild: Math.round(k.height), feld: Math.round(f.top - b.getBoundingClientRect().top), hoehe: Math.round(b.getBoundingClientRect().height) }; });
+  melde(blatt.bild >= 120 && blatt.bild <= 320 && blatt.feld < blatt.hoehe, `Blatt: Kopfbild ${blatt.bild} px (120–320), Zielfeld ${blatt.feld} px von oben, sichtbar in ${blatt.hoehe} px`);
   await p.keyboard.press('Escape');
   const zu = await p.evaluate(() => !document.body.classList.contains('offen-blatt') && document.activeElement?.classList.contains('s-berg'));
   if (!zu) console.log('   Fokus nach Esc: ' + await p.evaluate(() => document.activeElement?.className || document.activeElement?.tagName));
