@@ -14,6 +14,10 @@ Single-Source-of-Truth aller Brevo-Mails. **NICHT** Drag&Drop-Editor — HTML-Mo
 ## Brevo-Workflow (1× setup, dann automatisch)
 
 1. **Confirmation (Double-Opt-In):** Brevo → Contacts → List `vegetarianhulk-discipline-reset` → Double-Opt-In aktiv + `00-confirmation.html` als Template
+> **Abgelöst seit 06.12.2026:** Neue Kontakte bekommen die Begrüßungsstrecke (Brevo-Automatisierung #3 DE / #4 EN,
+> Vorlagen #25–#27 / #28–#30, Quelle `email-templates/strecke-*.html`, Schalter `STARTER_VERSAND` in
+> `workers/vh-forms/strecke.js`). Workflow #1 „Discipline Reset“ ist pausiert; der Abschnitt unten ist nur noch Geschichte.
+
 2. **Drip-Automation:** Brevo → Automation → Workflow „Discipline Reset 3-Day"
    - Trigger: Contact joins list
    - Step 1: Send `01-day1.html` (delay 0h)

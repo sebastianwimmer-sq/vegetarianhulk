@@ -21,7 +21,7 @@
 
 // Bestätigungs-Mail-Design (Quelle: email-templates/confirm-doi.html — bei Änderung neu rüberkopieren)
 import { handleRadarRueckmeldung, themaVon, doiNutzlast, doiLesen } from './radar.js';
-import { starterVomWorker } from './strecke.js';
+import { starterVomWorker, kontaktDaten, vornameVon } from './strecke.js';
 import DOI_HTML from '../../email-templates/confirm-doi.html';
 /* Beide Vorlagen kommen direkt aus email-templates/, nicht aus einer Kopie
    im Worker-Ordner. Die Kopie musste bisher bei jeder Änderung von Hand
@@ -212,8 +212,8 @@ async function doiKey(env) {
 }
 
 /* Die Sprache steht mit im signierten Link (dritter Teil) — aeltere Links ohne sie bleiben deutsch. */
-async function makeDoiToken(env, email, sprache = 'de', thema = '') {
-  const payload = new TextEncoder().encode(doiNutzlast(email, Date.now() + DOI_TOKEN_TTL_MS, sprache, thema));
+async function makeDoiToken(env, email, sprache = 'de', thema = '', vorname = '') {
+  const payload = new TextEncoder().encode(doiNutzlast(email, Date.now() + DOI_TOKEN_TTL_MS, sprache, thema, vorname));
   const sig = await crypto.subtle.sign('HMAC', await doiKey(env), payload);
   return `${b64url(payload)}.${b64url(sig)}`;
 }
@@ -226,11 +226,11 @@ async function verifyDoiToken(env, token) {
     const payload = b64urlDecode(p);
     const valid = await crypto.subtle.verify('HMAC', await doiKey(env), b64urlDecode(s), payload);
     if (!valid) return null;
-    const { email, ablauf, sprache, thema } = doiLesen(new TextDecoder().decode(payload));
+    const { email, ablauf, sprache, thema, vorname } = doiLesen(new TextDecoder().decode(payload));
     if (!EMAIL_RE.test(email)) return null;
     // Abgelaufen, aber echt signiert: Sprache und Thema sind bekannt, damit die Erklaerung passt.
     if (Date.now() > ablauf) return { abgelaufen: true, sprache, thema };
-    return { email, sprache, thema };
+    return { email, sprache, thema, vorname };
   } catch {
     return null;
   }
@@ -305,17 +305,17 @@ async function sendRadarWillkommen(env, email, sprache = 'de') {
 const radarListe = (env) => Number(env.NL_LIST_ID_RADAR) || 0;
 
 /* Nach Bestätigungs-Klick: Kontakt in die Liste (idempotent). */
-async function addContactToList(env, email, sprache = 'de', listeFest = 0) {
+async function addContactToList(env, email, sprache = 'de', listeFest = 0, vorname = '') {
   const liste = listeFest || SPRACHEN[sprache].liste(env);
   if (!liste) throw new Error(`keine Liste fuer Sprache ${sprache}`);
-  const res = await brevo(env, '/contacts', {
-    method: 'POST',
-    body: JSON.stringify({
-      email,
-      listIds: [liste],
-      updateEnabled: true,
-    }),
-  });
+  const senden = (daten) => brevo(env, '/contacts', { method: 'POST', body: JSON.stringify(daten) });
+  const daten = kontaktDaten(email, liste, vorname);
+  let res = await senden(daten);
+  // Lehnt Brevo das Feld VORNAME ab, trägt der zweite Versuch ohne ein: an einem Vornamen scheitert keine Anmeldung.
+  if (!res.ok && daten.attributes) {
+    console.error('vh-forms contact mit VORNAME abgelehnt:', res.status, (await res.text().catch(() => '')).slice(0, 200));
+    res = await senden(kontaktDaten(email, liste));
+  }
   if (!res.ok) {
     const detail = await res.text().catch(() => '');
     throw new Error(`Brevo Contact ${res.status}: ${detail.slice(0, 200)}`);
@@ -581,13 +581,13 @@ async function handleNewsletterConfirm(request, env) {
     if (gueltig?.thema === 'radar') return Response.redirect(SPRACHEN[gueltig.sprache].radar.seite + '#anmeldung-abgelaufen', 302);
     return Response.redirect(bestaetigungsZiel(env, 'abgelaufen', gueltig?.sprache), 302);
   }
-  const { email, sprache, thema } = gueltig;
+  const { email, sprache, thema, vorname } = gueltig;
   if (thema === 'radar') {
     /* Radar: nur die Radar-Liste, nie der Letter. Zurück geht es auf die Radar-Seite; der Zustand steht hinter dem #. */
     const seite = SPRACHEN[sprache].radar.seite;
     try {
       if (!radarListe(env)) throw new Error('NL_LIST_ID_RADAR fehlt');
-      await addContactToList(env, email, sprache, radarListe(env));
+      await addContactToList(env, email, sprache, radarListe(env), vorname);
       try { await sendRadarWillkommen(env, email, sprache); } catch (mailErr) { console.error('vh-forms radar welcome failed:', mailErr.message || mailErr); }
       return Response.redirect(seite + '#dabei', 302);
     } catch (err) {
@@ -596,7 +596,7 @@ async function handleNewsletterConfirm(request, env) {
     }
   }
   try {
-    await addContactToList(env, email, sprache);
+    await addContactToList(env, email, sprache, 0, vorname);
     /* Getrennt abgefangen: die Eintragung IST gelungen, auch wenn der Versand
        hakt. Diesen Fall als 'fehler' zu melden wäre gelogen — und ihn als 'ok'
        zu melden hieße, jemanden auf eine Mail warten zu lassen, die nie kommt. */
@@ -648,7 +648,7 @@ async function handleNewsletter(request, env, origin) {
   }
 
   try {
-    const token = await makeDoiToken(env, email, sprache, thema);
+    const token = await makeDoiToken(env, email, sprache, thema, vornameVon(body.firstName));
     const confirmUrl = new URL(request.url).origin + '/newsletter/confirm?t=' + encodeURIComponent(token);
     await sendDoiMail(env, email, confirmUrl, sprache, thema);
     return json({ ok: true }, 200, origin);
@@ -694,7 +694,7 @@ async function handleIntern(request, env, weg) {
     const k = await res.json().catch(() => ({}));
     return json({ ok: true, gefunden: true, listen: k.listIds || [], gesperrt: !!k.emailBlacklisted, angelegt: k.createdAt || null }, 200, '');
   }
-  try { await addContactToList(env, mail, 'de'); await sendStarterMail(env, mail, 'de'); }
+  try { await addContactToList(env, mail, 'de', 0, b.vorname); if (starterVomWorker(env)) await sendStarterMail(env, mail, 'de'); }
   catch (e) { console.error('vh-forms intern/newsletter:', e.message); return json({ ok: false, error: 'Newsletter ging nicht' }, 502, ''); }
   return json({ ok: true }, 200, '');
 }

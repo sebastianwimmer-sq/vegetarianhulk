@@ -5,3 +5,20 @@
    STARTER_VERSAND = "brevo" erst setzen, wenn die Automatisierung den Testversand an Sebis Adresse bestanden hat;
    bis dahin (und bei jedem anderen Wert) schickt der Worker den Starter wie bisher, damit keine Anmeldung leer ausgeht. */
 export const starterVomWorker = (env) => String(env?.STARTER_VERSAND || 'worker').trim() !== 'brevo';
+
+/* Vorname (cc 06.12.2026: Testanmeldung mit „Sebi“, die Mail sagte trotzdem „Hey du“). Das Formular schickt
+   firstName mit, der Worker warf ihn bis hierher weg. Jetzt reist er im signierten Bestätigungs-Link mit und
+   landet beim Klick im Brevo-Feld VORNAME, das die Vorlagen als {{ contact.VORNAME | default : "du" }} lesen.
+   Bereinigt: nur Buchstaben, Leerzeichen, Bindestrich, Apostroph und Punkt, höchstens 40 Zeichen; der Trenner „|“
+   des Links und Steuerzeichen fallen damit von selbst weg. Leer heißt: kein Feld, die Vorlage sagt „du“. */
+const VORNAME_MAX = 40;
+export function vornameVon(wert) {
+  if (typeof wert !== 'string') return '';
+  return wert.normalize('NFC').replace(/[^\p{L}\p{M} '’.-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, VORNAME_MAX).trim();
+}
+
+/* Body für POST /contacts: Liste immer, VORNAME nur, wenn einer da ist (ein leeres Feld überschriebe einen alten). */
+export function kontaktDaten(email, liste, vorname = '') {
+  const v = vornameVon(vorname);
+  return { email, listIds: [liste], updateEnabled: true, ...(v ? { attributes: { VORNAME: v } } : {}) };
+}

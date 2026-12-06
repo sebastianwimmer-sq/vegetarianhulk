@@ -1,3 +1,4 @@
+import { vornameVon } from './strecke.js';
 /* vh-forms · Rückmeldung zum Weihnachtsmarkt-Radar. Eigenes Modul ohne Vorlagen-Importe,
    damit die Regeln mit `node --test` prüfbar sind (worker.js importiert .html als Text). */
 const MAX_FIELD_LEN = 2000;
@@ -90,15 +91,17 @@ export const themaVon = (wert) => (wert === 'radar' ? 'radar' : '');
 
 /* Nutzlast des Bestätigungs-Links: email|ablauf[|sprache[|thema]]. Die Sprache steht nur drin, wenn sie
    englisch ist oder ein Thema folgt (alte Links: email|ablauf und email|ablauf|en). */
-export function doiNutzlast(email, ablauf, sprache = 'de', thema = '') {
+export function doiNutzlast(email, ablauf, sprache = 'de', thema = '', vorname = '') {
   const teile = [email, String(ablauf)];
   const en = sprache === 'en';
-  if (en || themaVon(thema)) teile.push(en ? 'en' : 'de');
-  if (themaVon(thema)) teile.push(themaVon(thema));
+  const v = vornameVon(vorname);
+  if (en || themaVon(thema) || v) teile.push(en ? 'en' : 'de');
+  if (themaVon(thema) || v) teile.push(themaVon(thema));
+  if (v) teile.push(v);   // fünfte Stelle (06.12.2026); ältere Links haben keine und bleiben ohne Vornamen
   return teile.join('|');
 }
 
 export function doiLesen(text) {
-  const [email = '', ablauf = '', sprache = '', thema = ''] = String(text).split('|');
-  return { email, ablauf: Number(ablauf), sprache: sprache === 'en' ? 'en' : 'de', thema: themaVon(thema) };
+  const [email = '', ablauf = '', sprache = '', thema = '', vorname = ''] = String(text).split('|');
+  return { email, ablauf: Number(ablauf), sprache: sprache === 'en' ? 'en' : 'de', thema: themaVon(thema), vorname: vornameVon(vorname) };
 }
