@@ -21,7 +21,7 @@
 
 // Bestätigungs-Mail-Design (Quelle: email-templates/confirm-doi.html — bei Änderung neu rüberkopieren)
 import { handleRadarRueckmeldung, themaVon, doiNutzlast, doiLesen } from './radar.js';
-import { starterVomWorker, kontaktDaten, vornameVon } from './strecke.js';
+import { starterVomWorker, kontaktDaten, vornameVon, anrede } from './strecke.js';
 import DOI_HTML from '../../email-templates/confirm-doi.html';
 /* Beide Vorlagen kommen direkt aus email-templates/, nicht aus einer Kopie
    im Worker-Ordner. Die Kopie musste bisher bei jeder Änderung von Hand
@@ -238,17 +238,17 @@ async function verifyDoiToken(env, token) {
 
 /* Merge-Tags fuellen: der Vorname bekommt den Standardwert der Vorlage („du“ / „there“).
    Ausdruecklich als replaceAll — scripts/mail-check.mjs liest genau diese Aufrufe. */
-function fuellen(html, s) {
+function fuellen(html, s, vorname = '') {
   return html
-    .replaceAll('{{ contact.VORNAME | default : "du" }}', 'du')
-    .replaceAll('{{ contact.VORNAME | default : "there" }}', 'there')
+    .replaceAll('{{ contact.VORNAME | default : "du" }}', anrede(vorname, 'du'))
+    .replaceAll('{{ contact.VORNAME | default : "there" }}', anrede(vorname, 'there'))
     .replaceAll('{{ unsubscribe }}', 'mailto:info@vegetarianhulk.de?subject=' + s.abmelden);
 }
 
-async function sendDoiMail(env, email, confirmUrl, sprache = 'de', thema = '') {
+async function sendDoiMail(env, email, confirmUrl, sprache = 'de', thema = '', vorname = '') {
   const s = SPRACHEN[sprache];
   const vorlage = thema === 'radar' ? s.radar.doi() : s.doi();
-  const html = fuellen(vorlage.replaceAll('{{ doubleoptin }}', confirmUrl), s);
+  const html = fuellen(vorlage.replaceAll('{{ doubleoptin }}', confirmUrl), s, vorname);
   const res = await brevo(env, '/smtp/email', {
     method: 'POST',
     body: JSON.stringify({
@@ -270,9 +270,9 @@ async function sendDoiMail(env, email, confirmUrl, sprache = 'de', thema = '') {
    ist von hier aus unsichtbar und damit auch im Zeitverhalten nicht zusagbar.
    Deshalb schickt ihn der Worker jetzt selbst, direkt nach der Eintragung:
    damit ist „wie schnell“ beantwortbar (Sekunden) und nachprüfbar. */
-async function sendStarterMail(env, email, sprache = 'de') {
+async function sendStarterMail(env, email, sprache = 'de', vorname = '') {
   const s = SPRACHEN[sprache];
-  const html = fuellen(s.starter(), s);
+  const html = fuellen(s.starter(), s, vorname);
   const res = await brevo(env, '/smtp/email', {
     method: 'POST',
     body: JSON.stringify({
@@ -289,11 +289,11 @@ async function sendStarterMail(env, email, sprache = 'de') {
 }
 
 /* Willkommen zum Radar: sagt noch einmal, was kommt (ein bis zwei Mails im Jahr) und führt zurück auf die Seite. */
-async function sendRadarWillkommen(env, email, sprache = 'de') {
+async function sendRadarWillkommen(env, email, sprache = 'de', vorname = '') {
   const s = SPRACHEN[sprache];
   const res = await brevo(env, '/smtp/email', {
     method: 'POST',
-    body: JSON.stringify({ sender: DOI_SENDER, to: [{ email }], subject: s.radar.betreff, htmlContent: fuellen(s.radar.willkommen(), s) }),
+    body: JSON.stringify({ sender: DOI_SENDER, to: [{ email }], subject: s.radar.betreff, htmlContent: fuellen(s.radar.willkommen(), s, vorname) }),
   });
   if (!res.ok) {
     const detail = await res.text().catch(() => '');
@@ -588,7 +588,7 @@ async function handleNewsletterConfirm(request, env) {
     try {
       if (!radarListe(env)) throw new Error('NL_LIST_ID_RADAR fehlt');
       await addContactToList(env, email, sprache, radarListe(env), vorname);
-      try { await sendRadarWillkommen(env, email, sprache); } catch (mailErr) { console.error('vh-forms radar welcome failed:', mailErr.message || mailErr); }
+      try { await sendRadarWillkommen(env, email, sprache, vorname); } catch (mailErr) { console.error('vh-forms radar welcome failed:', mailErr.message || mailErr); }
       return Response.redirect(seite + '#dabei', 302);
     } catch (err) {
       console.error('vh-forms radar confirm failed:', err.message || err);
@@ -601,7 +601,7 @@ async function handleNewsletterConfirm(request, env) {
        hakt. Diesen Fall als 'fehler' zu melden wäre gelogen — und ihn als 'ok'
        zu melden hieße, jemanden auf eine Mail warten zu lassen, die nie kommt. */
     try {
-      if (starterVomWorker(env)) await sendStarterMail(env, email, sprache);   // sonst schickt ihn die Brevo-Automatisierung (strecke.js)
+      if (starterVomWorker(env)) await sendStarterMail(env, email, sprache, vorname);   // sonst schickt ihn die Brevo-Automatisierung (strecke.js)
     } catch (mailErr) {
       console.error('vh-forms starter mail failed:', mailErr.message || mailErr);
       return Response.redirect(bestaetigungsZiel(env, 'ok-ohne-starter', sprache), 302);
@@ -648,9 +648,10 @@ async function handleNewsletter(request, env, origin) {
   }
 
   try {
-    const token = await makeDoiToken(env, email, sprache, thema, vornameVon(body.firstName));
+    const vorname = vornameVon(body.firstName);
+    const token = await makeDoiToken(env, email, sprache, thema, vorname);
     const confirmUrl = new URL(request.url).origin + '/newsletter/confirm?t=' + encodeURIComponent(token);
-    await sendDoiMail(env, email, confirmUrl, sprache, thema);
+    await sendDoiMail(env, email, confirmUrl, sprache, thema, vorname);
     return json({ ok: true }, 200, origin);
   } catch (err) {
     console.error('vh-forms newsletter failed:', err.message || err);
@@ -694,7 +695,7 @@ async function handleIntern(request, env, weg) {
     const k = await res.json().catch(() => ({}));
     return json({ ok: true, gefunden: true, listen: k.listIds || [], gesperrt: !!k.emailBlacklisted, angelegt: k.createdAt || null }, 200, '');
   }
-  try { await addContactToList(env, mail, 'de', 0, b.vorname); if (starterVomWorker(env)) await sendStarterMail(env, mail, 'de'); }
+  try { await addContactToList(env, mail, 'de', 0, b.vorname); if (starterVomWorker(env)) await sendStarterMail(env, mail, 'de', b.vorname); }
   catch (e) { console.error('vh-forms intern/newsletter:', e.message); return json({ ok: false, error: 'Newsletter ging nicht' }, 502, ''); }
   return json({ ok: true }, 200, '');
 }

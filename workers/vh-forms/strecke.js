@@ -22,3 +22,10 @@ export function kontaktDaten(email, liste, vorname = '') {
   const v = vornameVon(vorname);
   return { email, listIds: [liste], updateEnabled: true, ...(v ? { attributes: { VORNAME: v } } : {}) };
 }
+
+/* Anrede in den Mails, die der Worker selbst schickt (DOI, Rückfall-Starter, Radar-Willkommen): der bereinigte
+   Vorname, HTML-sicher, sonst der Standard der Vorlage („du“ / „there“). cc 06.12.2026: DOI sagte „Hey du“. */
+export function anrede(vorname, ersatz) {
+  const v = vornameVon(vorname);
+  return v ? v.replace(/['’]/g, (c) => (c === "'" ? '&#39;' : c)) : ersatz;
+}

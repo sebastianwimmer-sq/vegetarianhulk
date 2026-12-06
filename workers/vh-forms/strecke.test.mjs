@@ -1,7 +1,7 @@
 /* node --test workers/vh-forms/strecke.test.mjs */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { starterVomWorker, vornameVon, kontaktDaten } from './strecke.js';
+import { starterVomWorker, vornameVon, kontaktDaten, anrede } from './strecke.js';
 import { doiNutzlast, doiLesen } from './radar.js';
 
 test('ohne Schalter oder auf worker schickt der Worker den Starter (keine Anmeldung geht leer aus)', () => {
@@ -35,4 +35,10 @@ test('Kontakt für Brevo: VORNAME nur, wenn einer da ist', () => {
   assert.deepEqual(kontaktDaten('a@b.de', 5, 'Sebi'), { email: 'a@b.de', listIds: [5], updateEnabled: true, attributes: { VORNAME: 'Sebi' } });
   assert.deepEqual(kontaktDaten('a@b.de', 8), { email: 'a@b.de', listIds: [5].map(() => 8), updateEnabled: true });
   assert.equal('attributes' in kontaktDaten('a@b.de', 5, '  '), false);
+});
+test('Anrede: Vorname HTML-sicher, sonst der Standard der Vorlage', () => {
+  assert.equal(anrede('Sebi', 'du'), 'Sebi');
+  assert.equal(anrede("D'Angelo", 'du'), 'D&#39;Angelo');
+  assert.equal(anrede('<script>', 'there'), 'script');
+  for (const w of ['', undefined, '  ', '<>']) assert.equal(anrede(w, 'du'), 'du');
 });
