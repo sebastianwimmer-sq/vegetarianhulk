@@ -888,6 +888,13 @@
 "ort": "Vilsbiburg",
 "plz": "84137"
 },
+"48.45498,10.27883": {
+"bezirk": "",
+"kreis": "Landkreis Günzburg",
+"land": "Bayern",
+"ort": "Günzburg",
+"plz": "89312"
+},
 "48.4584,10.98291": {
 "bezirk": "",
 "kreis": "Landkreis Aichach-Friedberg",
@@ -1013,6 +1020,13 @@
 "land": "Bayern",
 "ort": "Schrobenhausen",
 "plz": "86529"
+},
+"48.56118,10.91129": {
+"bezirk": "",
+"kreis": "Landkreis Augsburg",
+"land": "Bayern",
+"ort": "Thierhaupten",
+"plz": "86672"
 },
 "48.56144,11.26524": {
 "bezirk": "",
@@ -1524,6 +1538,13 @@
 "land": "Baden-Württemberg",
 "ort": "Schozach",
 "plz": "74360"
+},
+"49.06846,11.45417": {
+"bezirk": "",
+"kreis": "Landkreis Neumarkt in der Oberpfalz",
+"land": "Bayern",
+"ort": "Berching",
+"plz": "92334"
 },
 "49.07015,9.29198": {
 "bezirk": "",
@@ -2484,6 +2505,13 @@
 "ort": "Neuhaus am Rennweg",
 "plz": "98724"
 },
+"50.53767,12.78374": {
+"bezirk": "",
+"kreis": "Erzgebirgskreis",
+"land": "Sachsen",
+"ort": "Schwarzenberg/Erzgebirge",
+"plz": ""
+},
 "50.54685,8.53769": {
 "bezirk": "",
 "kreis": "Lahn-Dill-Kreis",
@@ -2764,6 +2792,13 @@
 "ort": "Elgersburg",
 "plz": "98716"
 },
+"50.70814,12.77829": {
+"bezirk": "",
+"kreis": "Erzgebirgskreis",
+"land": "Sachsen",
+"ort": "Stollberg/Erzgebirge",
+"plz": "09366"
+},
 "50.7109,12.05342": {
 "bezirk": "",
 "kreis": "Greiz",
@@ -3016,6 +3051,13 @@
 "ort": "Ronneburg",
 "plz": "07580"
 },
+"50.86172,13.17403": {
+"bezirk": "",
+"kreis": "Mittelsachsen",
+"land": "Sachsen",
+"ort": "Oederan",
+"plz": "09569"
+},
 "50.86174,13.16737": {
 "bezirk": "",
 "kreis": "Mittelsachsen",
@@ -3246,6 +3288,13 @@
 "land": "Sachsen",
 "ort": "Pirna",
 "plz": ""
+},
+"50.96314,13.64177": {
+"bezirk": "",
+"kreis": "Sächsische Schweiz-Osterzgebirge",
+"land": "Sachsen",
+"ort": "Rabenau",
+"plz": "01734"
 },
 "50.96553,11.34392": {
 "bezirk": "",
@@ -3940,6 +3989,13 @@
 "ort": "Willich",
 "plz": "47877"
 },
+"51.28185,7.03272": {
+"bezirk": "",
+"kreis": "Kreis Mettmann",
+"land": "Nordrhein-Westfalen",
+"ort": "Wülfrath",
+"plz": "42489"
+},
 "51.28546,6.3712": {
 "bezirk": "",
 "kreis": "Kreis Viersen",
@@ -4086,6 +4142,13 @@
 "land": "Nordrhein-Westfalen",
 "ort": "Hagen",
 "plz": "58119"
+},
+"51.36191,6.9167": {
+"bezirk": "",
+"kreis": "Essen",
+"land": "Nordrhein-Westfalen",
+"ort": "Essen",
+"plz": "45219"
 },
 "51.36288,6.93758": {
 "bezirk": "",
@@ -4416,6 +4479,13 @@
 "ort": "Recklinghausen",
 "plz": ""
 },
+"51.61722,11.21876": {
+"bezirk": "",
+"kreis": "Landkreis Harz",
+"land": "Sachsen-Anhalt",
+"ort": "Harzgerode",
+"plz": "06493"
+},
 "51.62233,10.41255": {
 "bezirk": "",
 "kreis": "Landkreis Göttingen",
@@ -4457,6 +4527,13 @@
 "land": "Nordrhein-Westfalen",
 "ort": "Alfen",
 "plz": ""
+},
+"51.67591,8.34641": {
+"bezirk": "",
+"kreis": "Kreis Soest",
+"land": "Nordrhein-Westfalen",
+"ort": "Lippstadt",
+"plz": "59556"
 },
 "51.6812,7.81916": {
 "bezirk": "",
@@ -4710,6 +4787,13 @@
 "ort": "Lübbenau/Spreewald",
 "plz": "03222"
 },
+"51.86832,10.0327": {
+"bezirk": "",
+"kreis": "Landkreis Northeim",
+"land": "Niedersachsen",
+"ort": "Bad Gandersheim",
+"plz": ""
+},
 "51.88918,10.17647": {
 "bezirk": "",
 "kreis": "Landkreis Goslar",
@@ -4871,12 +4955,26 @@
 "ort": "Magdeburg",
 "plz": "39104"
 },
+"52.10947,11.59832": {
+"bezirk": "",
+"kreis": "Magdeburg",
+"land": "Sachsen-Anhalt",
+"ort": "Magdeburg",
+"plz": ""
+},
 "52.11872,11.64225": {
 "bezirk": "",
 "kreis": "Magdeburg",
 "land": "Sachsen-Anhalt",
 "ort": "Magdeburg",
 "plz": "39104"
+},
+"52.12308,11.63499": {
+"bezirk": "",
+"kreis": "Magdeburg",
+"land": "Sachsen-Anhalt",
+"ort": "Magdeburg",
+"plz": ""
 },
 "52.12488,11.6366": {
 "bezirk": "",
@@ -4885,7 +4983,35 @@
 "ort": "Magdeburg",
 "plz": ""
 },
+"52.12514,11.67083": {
+"bezirk": "",
+"kreis": "Magdeburg",
+"land": "Sachsen-Anhalt",
+"ort": "Magdeburg",
+"plz": ""
+},
 "52.12541,11.63296": {
+"bezirk": "",
+"kreis": "Magdeburg",
+"land": "Sachsen-Anhalt",
+"ort": "Magdeburg",
+"plz": ""
+},
+"52.12672,11.61245": {
+"bezirk": "",
+"kreis": "Magdeburg",
+"land": "Sachsen-Anhalt",
+"ort": "Magdeburg",
+"plz": "39108"
+},
+"52.12705,11.63655": {
+"bezirk": "",
+"kreis": "Magdeburg",
+"land": "Sachsen-Anhalt",
+"ort": "Magdeburg",
+"plz": ""
+},
+"52.12748,11.63456": {
 "bezirk": "",
 "kreis": "Magdeburg",
 "land": "Sachsen-Anhalt",
@@ -4961,6 +5087,13 @@
 "land": "Sachsen-Anhalt",
 "ort": "Burg",
 "plz": "39288"
+},
+"52.2775,8.04399": {
+"bezirk": "",
+"kreis": "Osnabrück",
+"land": "Niedersachsen",
+"ort": "Osnabrück",
+"plz": ""
 },
 "52.29141,11.41216": {
 "bezirk": "",
@@ -5138,6 +5271,13 @@
 "plz": ""
 },
 "52.49937,13.3547": {
+"bezirk": "",
+"kreis": "Berlin",
+"land": "Berlin",
+"ort": "Berlin",
+"plz": ""
+},
+"52.49971,13.35297": {
 "bezirk": "",
 "kreis": "Berlin",
 "land": "Berlin",
@@ -5326,6 +5466,13 @@
 "ort": "Stendal",
 "plz": ""
 },
+"52.60722,8.36885": {
+"bezirk": "",
+"kreis": "Landkreis Diepholz",
+"land": "Niedersachsen",
+"ort": "Diepholz",
+"plz": "49356"
+},
 "52.60954,8.48232": {
 "bezirk": "",
 "kreis": "Landkreis Diepholz",
@@ -5402,6 +5549,13 @@
 "land": "Sachsen-Anhalt",
 "ort": "Arneburg",
 "plz": "39596"
+},
+"52.70696,11.74433": {
+"bezirk": "",
+"kreis": "Stendal",
+"land": "Sachsen-Anhalt",
+"ort": "Rochau",
+"plz": "39579"
 },
 "52.74527,10.88388": {
 "bezirk": "",
@@ -5920,6 +6074,13 @@
 "land": "Schleswig-Holstein",
 "ort": "Fehmarn",
 "plz": "23769"
+},
+"54.47214,9.83648": {
+"bezirk": "",
+"kreis": "Kreis Rendsburg-Eckernförde",
+"land": "Schleswig-Holstein",
+"ort": "Eckernförde",
+"plz": "24340"
 },
 "54.51351,9.56922": {
 "bezirk": "",
