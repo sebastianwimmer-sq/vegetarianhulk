@@ -1,7 +1,7 @@
 {
   "zone": "vegetarianhulk.de",
-  "stand": "2026-12-05",
-  "quelle": "dig gegen ns.udag.de und ns.udag.net (autoritativ) und 1.1.1.1, SOA 2026050765; kein Wildcard, kein AAAA/CAA/HTTPS am Apex, AXFR verweigert",
+  "stand": "2026-12-06",
+  "quelle": "06.12.2026 nach Cloudflare Email Routing: MX, SPF und DKIM cf2024-1 per dig gegen fiona.ns.cloudflare.com abgelesen (udag-MX gelöscht, nimmt hinter fremden NS nicht mehr an). Übrige Einträge ursprünglich: dig gegen ns.udag.de und ns.udag.net (autoritativ) und 1.1.1.1, SOA 2026050765; kein Wildcard, kein AAAA/CAA/HTTPS am Apex, AXFR verweigert",
   "hinweis": "Von außen gefunden heißt nicht vollständig: vor der Umstellung einmal gegen die Liste in der united-domains-Oberfläche halten. Alles grau (DNS only), auch nach dem Umzug: GitHub Pages stellt sein Zertifikat nur ohne Proxy aus.",
   "records": [
     { "type": "A", "name": "@", "content": "185.199.108.153", "ttl": 600 },
@@ -9,13 +9,15 @@
     { "type": "A", "name": "@", "content": "185.199.110.153", "ttl": 600 },
     { "type": "A", "name": "@", "content": "185.199.111.153", "ttl": 600 },
     { "type": "CNAME", "name": "www", "content": "sebastianwimmer-sq.github.io" },
-    { "type": "MX", "name": "@", "content": "mx00.udag.de", "priority": 10, "ttl": 3600 },
-    { "type": "MX", "name": "@", "content": "mx01.udag.de", "priority": 20, "ttl": 3600 },
-    { "type": "TXT", "name": "@", "content": "v=spf1 include:_smtp.udag.de include:spf.brevo.com ~all" },
+    { "type": "MX", "name": "@", "content": "route1.mx.cloudflare.net", "priority": 54 },
+    { "type": "MX", "name": "@", "content": "route2.mx.cloudflare.net", "priority": 62 },
+    { "type": "MX", "name": "@", "content": "route3.mx.cloudflare.net", "priority": 26 },
+    { "type": "TXT", "name": "@", "content": "v=spf1 include:_spf.mx.cloudflare.net include:_smtp.udag.de include:spf.brevo.com ~all" },
     { "type": "TXT", "name": "@", "content": "brevo-code:c8c774c16dc73361f76297cb33c7ca37" },
     { "type": "TXT", "name": "_dmarc", "content": "v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com" },
     { "type": "CNAME", "name": "brevo1._domainkey", "content": "b1.vegetarianhulk-de.dkim.brevo.com" },
     { "type": "CNAME", "name": "brevo2._domainkey", "content": "b2.vegetarianhulk-de.dkim.brevo.com" },
+    { "type": "TXT", "name": "cf2024-1._domainkey", "content": "v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAiweykoi+o48IOGuP7GR3X0MOExCUDY/BCRHoWBnh3rChl7WhdyCxW3jgq1daEjPPqoi7sJvdg5hEQVsgVRQP4DcnQDVjGMbASQtrY4WmB1VebF+RPJB2ECPsEDTpeiI5ZyUAwJaVX7r6bznU67g7LvFq35yIo4sdlmtZGV+i0H4cpYH9+3JJ78km4KXwaf9xUJCWF6nxeD+qG6Fyruw1Qlbds2r85U9dkNDVAS3gioCvELryh1TxKGiVTkg4wqHTyHfWsp7KD3WQHYJn0RyfJJu6YEmL77zonn7p2SRMvTMP3ZEXibnC9gz3nnhR6wcYL8Q7zXypKTMD58bTixDSJwIDAQAB" },
     { "type": "A", "name": "autoconfig", "content": "89.31.143.90" },
     { "type": "A", "name": "autodiscover", "content": "89.31.143.90" }
   ]
