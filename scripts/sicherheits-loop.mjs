@@ -169,10 +169,8 @@ async function seitePruefen(browser, basis, datei) {
      verschiedenen Quellen. Am 18.09.2026 standen vier direkte Amazon-Links auf
      partner-picks, die Formel aber nur auf der Weiterleitungsseite /go/amazon/,
      an der diese Links vorbeigehen. */
-  const amazonDirekt = [...quelle.matchAll(/href\s*=\s*["'](https?:\/\/[^"']*amazon\.[^"']*tag=[^"']*)["']/gi)];
-  if (amazonDirekt.length && !/als amazon[- ]partner/i.test(quelle))
-    rot.push(`${amazonDirekt.length} direkte Amazon-Partnerlink(s), aber der von Amazon `
-      + `vorgeschriebene Satz „Als Amazon-Partner verdiene ich an qualifizierten Käufen" fehlt`);
+  const amazonGrund = amazonHinweisFehlt(quelle);
+  if (amazonGrund) rot.push(amazonGrund);
 
   if (/(?:src|href)\s*=\s*["']http:\/\//i.test(quelle))
     rot.push('Mixed Content: Ressource über http:// eingebunden');
@@ -262,6 +260,25 @@ async function rechtstexteDoppelt() {
   return funde;
 }
 
+/* Amazon.de Teilnahmebedingungen Ziffer 5 (Stand 15.10.2025), Quelle in docs/partnerhinweis-evidenz.json:
+   Pflichtsatz wörtlich, als Erlaubnisliste. DE-Seite: nur der deutsche Satz. EN-Seite: die offizielle englische
+   Fassung (affiliate-program.amazon.co.uk, Section 5) oder der deutsche Originalsatz. 09.12.2026: das alte Tor
+   suchte nur „als amazon-partner“, ließ „Käufen“ statt „Verkäufen“ durch und kannte die EN-Seite nicht. */
+export const AMAZON_HINWEIS = {
+  de: ['Als Amazon-Partner verdiene ich an qualifizierten Verkäufen'],
+  en: ['As an Amazon Associate I earn from qualifying purchases', 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen'],
+};
+export function amazonHinweisFehlt(quelle) {
+  const direkt = [...quelle.matchAll(/href\s*=\s*["'](https?:\/\/[^"']*amazon\.[^"']*tag=[^"']*)["']/gi)];
+  if (!direkt.length) return null;
+  const sprache = (quelle.match(/<html[^>]*\blang\s*=\s*["']([a-z]{2})/i) || [])[1]?.toLowerCase() === 'en' ? 'en' : 'de';
+  const text = quelle.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, ' ')
+    .replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\s+/g, ' ');
+  if (AMAZON_HINWEIS[sprache].some((s) => text.includes(s))) return null;
+  return `${direkt.length} direkte Amazon-Partnerlink(s), aber der Pflichtsatz nach Ziffer 5 fehlt `
+    + `(${sprache}: „${AMAZON_HINWEIS[sprache][0]}.“)`;
+}
+
 /* ---------- Lauf ---------- */
 
 if (SELBSTTEST) {
@@ -276,7 +293,21 @@ if (SELBSTTEST) {
       || istBestaetigung('<html><body>google-site-verification: google1.html</body></html>')) {
     console.error('✗ SELBSTTEST: Bestaetigungsdatei falsch erkannt.'); process.exit(1);
   }
-  console.log('✓ Selbsttest: Partnerlink ohne Kennzeichnung wird erkannt, saubere Seite nicht, Bestaetigungsdatei nur am Inhalt.');
+  const amz = (lang, satz) => `<html lang="${lang}"><body><a href="https://www.amazon.de/dp/X?tag=y">Kauf</a><p>${satz}</p></body></html>`;
+  const faelle = [
+    ['DE richtig', amz('de', 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.'), false],
+    ['DE „Käufen“ (alter Wortlaut)', amz('de', 'Als Amazon-Partner verdiene ich an qualifizierten Käufen.'), true],
+    ['DE englischer Satz', amz('de', 'As an Amazon Associate I earn from qualifying purchases.'), true],
+    ['EN englischer Satz', amz('en', 'As an Amazon Associate I earn from qualifying purchases.'), false],
+    ['EN deutscher Originalsatz', amz('en', 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.'), false],
+    ['EN ohne Satz', amz('en', 'Affiliate links.'), true],
+    ['Satz nur im Kommentar', amz('de', '<!-- Als Amazon-Partner verdiene ich an qualifizierten Verkäufen -->'), true],
+    ['keine Amazon-Links', '<html lang="de"><body></body></html>', false],
+  ];
+  for (const [name, q, rotSoll] of faelle) {
+    if (Boolean(amazonHinweisFehlt(q)) !== rotSoll) { console.error(`✗ SELBSTTEST Amazon-Hinweis: ${name}`); process.exit(1); }
+  }
+  console.log('✓ Selbsttest: Partnerlink ohne Kennzeichnung wird erkannt, saubere Seite nicht, Bestaetigungsdatei nur am Inhalt, Amazon-Pflichtsatz je Sprache (8 Fälle).');
   process.exit(0);
 }
 

@@ -1,0 +1,35 @@
+{
+  "thema": "Amazon-Partnerhinweis auf Seiten mit direkten Amazon-Partnerlinks (partner-picks DE/EN, go/amazon)",
+  "stand": "2026-12-09",
+  "gilt_bis": "2027-06-30",
+  "regeln": [
+    {
+      "id": "amazon-pflichtsatz-de",
+      "regel": "Auf jeder Seite mit Amazon-Partnerlinks steht klar und deutlich der Satz „Als Amazon-Partner verdiene ich an qualifizierten Verkäufen“ (oder ein im Wesentlichen ähnlicher, nach der Vereinbarung zulässiger Hinweis). Wortlaut ist „Verkäufen“, nicht „Käufen“.",
+      "sicherheit": "hart",
+      "quelle": "https://partnernet.amazon.de/help/operating/agreement (Teilnahmebedingungen, Ziffer 5 „Angabe Ihres Partner-Status“, zuletzt aktualisiert 15. Oktober 2025)",
+      "datum": "2026-12-09",
+      "wirkung": "Erlaubnisliste AMAZON_HINWEIS.de in scripts/sicherheits-loop.mjs; partner-picks und go/amazon auf den exakten Wortlaut gebracht (vorher „Käufen“).",
+      "einschraenkung": "„Im Wesentlichen ähnlich“ ist nicht definiert; wir nehmen den Wortlaut exakt, damit keine Auslegung nötig ist. Ein Verstoß gegen Ziffer 5 gilt laut Ziffer 6 als erheblicher Verstoß."
+    },
+    {
+      "id": "amazon-pflichtsatz-en",
+      "regel": "Auf der englischen Schwesterseite gilt die offizielle englische Fassung derselben Vereinbarung: „As an Amazon Associate I earn from qualifying purchases.“ Der deutsche Originalsatz ist dort ebenfalls zulässig.",
+      "sicherheit": "hart",
+      "quelle": "https://affiliate-program.amazon.co.uk/help/operating/agreement (Section 5 „Identifying Yourself as an Associate“, Updated October 15, 2025); die deutsche Fassung verweist auf diese Übersetzung und nennt die englische Fassung bei Widersprüchen maßgeblich",
+      "datum": "2026-12-09",
+      "wirkung": "Erlaubnisliste AMAZON_HINWEIS.en; en/partner-picks trug den Satz schon, das alte Tor suchte aber nur den deutschen Wortanfang und meldete die Seite rot.",
+      "einschraenkung": "Gelesen über partnernet.amazon.de ohne Anmeldung; die Seite mit ?language=en_DE lieferte die deutsche Fassung, die englische steht nur auf dem .co.uk-Host."
+    },
+    {
+      "id": "werbekennzeichnung-getrennt",
+      "regel": "Der Amazon-Satz ersetzt nicht die Werbekennzeichnung nach § 5a Abs. 4 UWG und umgekehrt; beide stehen auf der Seite.",
+      "sicherheit": "belegt",
+      "quelle": "Kommentar im Tor sicherheits-loop.mjs (18.09.2026) und Programmrichtlinien https://partnernet.amazon.de/help/operating/policies (Teilnahmevoraussetzungen 3(b): Partnerlinks klar, präzise und unmissverständlich offenlegen; zuletzt aktualisiert 14. April 2026)",
+      "datum": "2026-12-09",
+      "wirkung": "Zwei getrennte Prüfungen im Tor (KENNZEICHEN und amazonHinweisFehlt).",
+      "einschraenkung": "Programmrichtlinien nur teilweise wörtlich gelesen (erste ~40 % der Seite), Rest als Zusammenfassung."
+    }
+  ],
+  "offene_belege": []
+}
