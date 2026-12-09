@@ -1,7 +1,7 @@
 /* pruefserver.mjs — EIN Prueferver fuer alle Browser-Tore (28.09.2026).
  *
  * WARUM
- * Vier Tore starteten `python3 -m http.server` auf einem FESTEN Port und
+ * Vier Tore starteten den Python-Einzeiler-Server auf einem FESTEN Port und
  * warteten STARR 700–1200 ms, bis er „bestimmt" laeuft. Zwei davon teilten
  * sich sogar denselben Port (8247) und liefen direkt hintereinander. Unter
  * Last reichte die Wartezeit nicht, oder der Port war noch vom Vorgaenger
@@ -28,6 +28,7 @@ export async function pruefserver(wurzel, { ersetzen } = {}) {
   const server = await new Promise((fertig) => {
     const s = createServer(async (anf, ant) => {
       let pfad = join(wurzel, decodeURIComponent(anf.url.split('?')[0]));
+      if (!pfad.startsWith(wurzel + '/')) { ant.writeHead(404); ant.end('weg'); return; }   // kein /../ aus dem Baum (server-lokal-check)
       if (pfad.endsWith('/')) pfad += 'index.html';
       try {
         let inhalt = await readFile(pfad);
@@ -39,7 +40,7 @@ export async function pruefserver(wurzel, { ersetzen } = {}) {
     s.listen(0, '127.0.0.1', () => fertig(s));
   });
   return {
-    basis: `http://localhost:${server.address().port}`,
+    basis: `http://127.0.0.1:${server.address().port}`,
     port: server.address().port,
     schliessen: () => new Promise((r) => server.close(() => r())),
   };

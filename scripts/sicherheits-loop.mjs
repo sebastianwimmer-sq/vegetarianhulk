@@ -120,7 +120,7 @@ function server() {
         r.end(inhalt);
       } catch { r.writeHead(404); r.end('weg'); }
     });
-    s.listen(0, () => fertig({ s, port: s.address().port }));
+    s.listen(0, '127.0.0.1', () => fertig({ s, port: s.address().port }));
   });
 }
 
@@ -283,7 +283,7 @@ if (SELBSTTEST) {
 const { s, port } = LIVE ? { s: null, port: null } : await server();
 const basis = LIVE
   ? { praefix: 'https://vegetarianhulk.de', host: 'vegetarianhulk.de' }
-  : { praefix: `http://localhost:${port}`, host: `localhost:${port}` };
+  : { praefix: `http://127.0.0.1:${port}`, host: `127.0.0.1:${port}` };
 
 const browser = await chromium.launch();
 const rotGesamt = [];

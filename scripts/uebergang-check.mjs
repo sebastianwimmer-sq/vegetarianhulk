@@ -36,9 +36,9 @@ const server = await new Promise((fertig) => {
       ant.end(inhalt);
     } catch { ant.writeHead(404); ant.end('weg'); }
   });
-  s.listen(0, () => fertig(s));
+  s.listen(0, '127.0.0.1', () => fertig(s));
 });
-const BASIS = `http://localhost:${server.address().port}`;
+const BASIS = `http://127.0.0.1:${server.address().port}`;
 
 /* Beim Aufdecken der neuen Seite mitschreiben, was der Browser animiert. */
 const SONDE = `addEventListener('pagereveal', (e) => {

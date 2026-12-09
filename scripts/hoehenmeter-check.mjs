@@ -31,6 +31,7 @@ const TYPEN = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascrip
 const server = await new Promise((fertig) => {
   const s = createServer(async (anf, ant) => {
     let pfad = join(WURZEL, decodeURIComponent(anf.url.split('?')[0]));
+    if (!pfad.startsWith(WURZEL + '/')) { ant.writeHead(404); ant.end('weg'); return; }   // kein /../ aus dem Baum (server-lokal-check)
     if (pfad.endsWith('/')) pfad += 'index.html';
     try {
       let inhalt = await readFile(pfad);
@@ -40,9 +41,9 @@ const server = await new Promise((fertig) => {
       ant.end(inhalt);
     } catch { ant.writeHead(404); ant.end('weg'); }
   });
-  s.listen(0, () => fertig(s));
+  s.listen(0, '127.0.0.1', () => fertig(s));
 });
-const BASIS = `http://localhost:${server.address().port}`;
+const BASIS = `http://127.0.0.1:${server.address().port}`;
 
 const SEITEN = ['/', '/kooperationen.html', '/anfrage.html', '/newsletter/', '/partner-picks/', '/touren/',
   '/touren/hoerndlwand/', '/touren/fellhorn/', '/impressum.html'];

@@ -43,6 +43,7 @@ function server() {
   return new Promise((fertig) => {
     const s = createServer(async (anfrage, antwort) => {
       let pfad = join(WURZEL, decodeURIComponent(anfrage.url.split('?')[0]));
+      if (!pfad.startsWith(WURZEL + '/')) { antwort.writeHead(404); antwort.end('weg'); return; }   // kein /../ aus dem Baum (server-lokal-check)
       if (pfad.endsWith('/')) pfad += 'index.html';
       // Erst lesen, DANN Kopfzeilen schreiben. Andersherum steht bei einer
       // fehlenden Datei schon ein 200 in der Leitung und der 404 wirft
@@ -53,7 +54,7 @@ function server() {
         antwort.end(inhalt);
       } catch { antwort.writeHead(404); antwort.end('weg'); }
     });
-    s.listen(0, () => fertig({ s, port: s.address().port }));
+    s.listen(0, '127.0.0.1', () => fertig({ s, port: s.address().port }));
   });
 }
 
@@ -120,7 +121,7 @@ if (SELBSTTEST) {
   const slugs = await touren();
   const kontext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const seite = await kontext.newPage();
-  await laden(seite, `http://localhost:${port}/touren/${slugs[0]}/`);
+  await laden(seite, `http://127.0.0.1:${port}/touren/${slugs[0]}/`);
   const vorher = (await messen(seite)).map((f) => f.weg);
   await seite.addStyleTag({ content:
     '.tour-shot{aspect-ratio:auto !important;align-self:stretch !important;min-height:260px}' });
@@ -149,7 +150,7 @@ for (const slug of await touren()) {
   for (const [breite, hoehe, name] of BREITEN) {
     const kontext = await browser.newContext({ viewport: { width: breite, height: hoehe } });
     const seite = await kontext.newPage();
-    await laden(seite, `http://localhost:${port}/touren/${slug}/`);
+    await laden(seite, `http://127.0.0.1:${port}/touren/${slug}/`);
     for (const f of await messen(seite)) {
       gemessen++;
       const grenze = f.gebunden ? GRENZE_GEBUNDEN : GRENZE;

@@ -66,6 +66,7 @@ function server() {
   return new Promise((fertig) => {
     const s = createServer(async (anfrage, antwort) => {
       let pfad = join(WURZEL, decodeURIComponent(anfrage.url.split('?')[0]));
+      if (!pfad.startsWith(WURZEL + '/')) { antwort.writeHead(404); antwort.end('weg'); return; }   // kein /../ aus dem Baum (server-lokal-check)
       if (pfad.endsWith('/')) pfad += 'index.html';
       try {
         let inhalt = await readFile(pfad);
@@ -75,7 +76,7 @@ function server() {
         antwort.end(inhalt);
       } catch { antwort.writeHead(404); antwort.end('weg'); }
     });
-    s.listen(0, () => fertig({ s, port: s.address().port }));
+    s.listen(0, '127.0.0.1', () => fertig({ s, port: s.address().port }));
   });
 }
 
@@ -92,7 +93,7 @@ async function messen(engine, port, breite, hoehe) {
   const kontext = await browser.newContext({ viewport: { width: breite, height: hoehe } });
   await kontext.addInitScript(PROBE);
   const seite = await kontext.newPage();
-  await seite.goto(`http://localhost:${port}/touren/fellhorn/`, { waitUntil: 'load' });
+  await seite.goto(`http://127.0.0.1:${port}/touren/fellhorn/`, { waitUntil: 'load' });
   await seite.waitForTimeout(1200);
   await seite.mouse.move(breite / 2, hoehe / 2);
   for (const weite of [WACKELN, GROSS]) {
