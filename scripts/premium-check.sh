@@ -47,21 +47,23 @@ SCHNELL=0
 [ "${1:-}" = "--schnell" ] && SCHNELL=1
 FEHLER=0
 START=$(date +%s)
+ZEITEN=""
 
 titel() { printf "\n\033[1m── %s\033[0m\n" "$1"; }
 lauf() {
   local name="$1"; shift
   printf "  %-38s " "$name"
-  local ausgabe
+  local ausgabe t0=$SECONDS
   if ausgabe=$("$@" 2>&1); then
-    printf "\033[32mgrün\033[0m\n"
+    printf "\033[32mgrün\033[0m %ss\n" "$((SECONDS - t0))"
   else
-    printf "\033[31mROT\033[0m\n"
+    printf "\033[31mROT\033[0m %ss\n" "$((SECONDS - t0))"
     # Die Befunde stehen oft in den Zeilen UNTER der ✗-Kopfzeile (je Seite
     # eingerueckt) — nur die Kopfzeile zu zeigen, verschwieg WELCHE Seite.
     echo "$ausgabe" | grep -E -A6 "✗|FEHLER|🔴" | head -12 | sed 's/^/      /'
     FEHLER=$((FEHLER + 1))
   fi
+  ZEITEN="$ZEITEN$((SECONDS - t0))s  $name"$'\n'
 }
 
 # Rueckweg zuerst. Sebi am 22.09.2026: "bitte davor aber immer sicherstellen
@@ -130,6 +132,25 @@ lauf "Radar: Rueckmeldung (Worker)"  node --test workers/vh-forms/radar.test.mjs
 lauf "Strecke: wer schickt den Starter" node --test workers/vh-forms/strecke.test.mjs
 lauf "Motion-Loop (Fixtures)"        node "$HOME/kit-build/motion-loop/mess.mjs" --selbsttest
 
+# Browser-Sperre nur um diesen Block (09.12.2026: ein leerer Halter von aussen hielt sie 33 min, gebraucht wurden ~8 min,
+# eine Kundenlieferung wartete). Eine aufrufende Kette, die sie schon haelt, vererbt S2S_BROWSER_SPERRE (dann kein zweites Nehmen).
+BS="$HOME/.s2s-wachen/kit-build/browser-sperre.py"; [ -f "$BS" ] || BS="$HOME/kit-build/browser-sperre.py"
+sperre_frei() { [ -n "${BROWSER_GENOMMEN:-}" ] && python3 "$BS" frei --pid $$ >/dev/null 2>&1; BROWSER_GENOMMEN=""; }
+trap 'sperre_frei; rm -f "$SPERRE"; [ -x "${SCHWER:-}" ] && S2S_SCHWER_PID=$$ "$SCHWER" frei' EXIT INT TERM
+if [ "$SCHNELL" -eq 0 ]; then
+  if [ ! -f "$BS" ]; then
+    printf "  %-38s \033[31mROT\033[0m\n      ✗ browser-sperre.py nicht gefunden, Browser-Block nicht gelaufen\n" "Browser-Sperre"
+    FEHLER=$((FEHLER + 1)); SCHNELL=2
+  elif [ -z "${S2S_BROWSER_SPERRE:-}" ]; then
+    if python3 "$BS" nehmen --pid $$ --name "premium-check (VH)" --klasse pruefen --warten 1800; then
+      BROWSER_GENOMMEN=1; export S2S_BROWSER_SPERRE=$$
+    else
+      printf "  %-38s \033[31mROT\033[0m\n      ✗ Browser-Sperre nicht bekommen, Browser-Block nicht gelaufen\n" "Browser-Sperre"
+      FEHLER=$((FEHLER + 1)); SCHNELL=2
+    fi
+  fi
+fi
+
 if [ "$SCHNELL" -eq 0 ]; then
   titel "Im Browser (Minuten)"
   lauf "Seitenwechsel-Kette"             node scripts/vt-check.mjs
@@ -151,10 +172,12 @@ if [ "$SCHNELL" -eq 0 ]; then
   lauf "Bildbeschnitt der Kacheln"     node scripts/foto-check.mjs
   lauf "Nav beim Scrollen"             node scripts/nav-check.mjs
 fi
+sperre_frei   # sofort nach dem Browser-Block, nicht erst am Skriptende
 
 DAUER=$(( $(date +%s) - START ))
 
 titel "Ergebnis"
+printf "  Langsamste Schritte:\n%s" "$(printf '%s' "$ZEITEN" | sort -rn | head -5 | sed 's/^/    /')"; echo
 if [ "$FEHLER" -eq 0 ]; then
   printf "  \033[32mAlle Tore grün\033[0m (%s s)\n" "$DAUER"
 else
