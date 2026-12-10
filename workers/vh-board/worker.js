@@ -17,7 +17,7 @@
    Ein Board läuft 400 Tage nach der letzten Änderung ab (über das Jahr 2027 hinaus, dann ist es weg). */
 
 export const GRENZEN = Object.freeze({
-  MAX_BYTES: 4 * 1024 * 1024,     // 6 Fotos à ~1000 px als JPEG plus Text, verschlüsselt und base64
+  MAX_BYTES: 2 * 1024 * 1024,     // 6 Fotos à höchstens 220 KB (vb.js LINK_FOTO_MAX) + Text, verschlüsselt und base64: gemessen 1,8 MB im schlimmsten Fall
   TTL_S: 400 * 24 * 3600,
   SCHREIBEN_JE_STUNDE: 30         // je IP. Lesen zählt nicht: jeder Zähler ist ein KV-Schreibvorgang (Freitarif 1.000/Tag), IDs sind 128 bit
 });

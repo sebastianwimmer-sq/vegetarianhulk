@@ -132,3 +132,10 @@ test('Gefälschte Anfragen kosten kein Schreibkontingent: falscher Schlüssel, f
   for (let i = 0; i < 40; i++) await rufe(e, 'POST', '/board', { body: nutz, ip: '192.0.2.2' });
   assert.equal(schreib, 60, '30 Boards + 30 Zählerstände, danach nichts mehr');
 });
+
+test('Größe: höchstens 2 MB, ein volles Board im schlimmsten Fall (gemessen 1,8 MB) passt', () => {
+  assert.equal(GRENZEN.MAX_BYTES, 2 * 1024 * 1024);
+  const voll = JSON.stringify({ v: 1, iv: 'AAAAAAAAAAAAAAAA', ct: 'Q'.repeat(1.85 * 1024 * 1024) });
+  assert.ok(pruefeNutzlast(voll).wert);
+  assert.equal(pruefeNutzlast(JSON.stringify({ v: 1, iv: 'AAAAAAAAAAAAAAAA', ct: 'Q'.repeat(GRENZEN.MAX_BYTES) })).fehler, 'zu_gross');
+});
