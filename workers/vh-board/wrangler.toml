@@ -8,6 +8,8 @@ preview_urls = false   # Vorschau-Adressen umgehen Schutz/Register (cloudflare-c
 
 [vars]
 ERLAUBTE_HERKUNFT = "https://vegetarianhulk.de,https://www.vegetarianhulk.de"
+# Erst nach Sebis Freigabe auf "1" (cc 10.12.): bis dahin antwortet der Worker überall 503
+OFFEN = "0"
 
 # Tabellen-Blöcke stehen nach allen [vars] (kern.md, 16.10.)
 [[kv_namespaces]]

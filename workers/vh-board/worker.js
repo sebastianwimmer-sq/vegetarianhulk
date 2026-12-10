@@ -68,6 +68,8 @@ async function gebremst(env, art, ip) {
 
 export default {
   async fetch(request, env) {
+    // Schalter (10.12.: bis Sebis Ja zu): geschlossen antwortet alles 503, ohne KV zu berühren
+    if (env.OFFEN !== '1') return new Response(JSON.stringify({ fehler: 'zu' }), { status: 503, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
     const url = new URL(request.url), origin = request.headers.get('Origin') || '';
     const { h, erlaubt } = kopf(origin, env);
     if (request.method === 'OPTIONS') return new Response(null, { status: erlaubt ? 204 : 403, headers: h });

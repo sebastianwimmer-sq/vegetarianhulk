@@ -8,7 +8,7 @@ function kv() {
   return { m, async get(k, art) { const v = m.get(k); return v === undefined ? null : art === 'json' ? JSON.parse(v) : v; },
     async put(k, v) { m.set(k, v); }, async delete(k) { m.delete(k); } };
 }
-const env = () => ({ BOARDS: kv() });
+const env = () => ({ BOARDS: kv(), OFFEN: '1' });
 const HIER = 'https://vegetarianhulk.de';
 const nutz = { v: 1, iv: 'AAAAAAAAAAAAAAAA', ct: 'Q'.repeat(64) };
 const req = (method, pfad, { body, origin = HIER, loesch, ip = '203.0.113.9' } = {}) => new Request('https://board.example' + pfad, {
@@ -71,4 +71,12 @@ test('ungültige ID und fremde Pfade', async () => {
   assert.equal((await rufe(e, 'GET', '/board/../../x')).s, 404);
   assert.equal((await rufe(e, 'GET', '/board/kurz')).s, 400);
   assert.equal((await rufe(e, 'GET', '/admin')).s, 404);
+});
+
+test('geschlossen (OFFEN fehlt oder 0): alles 503, KV bleibt unberührt', async () => {
+  for (const zu of [{}, { OFFEN: '0' }]) {
+    let schreib = 0; const e = { BOARDS: { get: async () => null, put: async () => { schreib++; }, delete: async () => {} }, ...zu };
+    const r = await worker.fetch(new Request('https://board.vegetarianhulk.de/board', { method: 'POST', headers: { Origin: 'https://vegetarianhulk.de' }, body: '{}' }), e);
+    assert.equal(r.status, 503); assert.equal(schreib, 0);
+  }
 });
