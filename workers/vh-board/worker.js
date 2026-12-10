@@ -15,8 +15,7 @@
 export const GRENZEN = Object.freeze({
   MAX_BYTES: 4 * 1024 * 1024,     // 6 Fotos à ~1000 px als JPEG plus Text, verschlüsselt und base64
   TTL_S: 400 * 24 * 3600,
-  SCHREIBEN_JE_STUNDE: 30,        // je IP; Lesen ist billig und durch 128-bit-IDs nicht erratbar
-  LESEN_JE_STUNDE: 300
+  SCHREIBEN_JE_STUNDE: 30         // je IP. Lesen zählt nicht: jeder Zähler ist ein KV-Schreibvorgang (Freitarif 1.000/Tag), IDs sind 128 bit
 });
 const ID = /^[A-Za-z0-9_-]{22}$/;
 const B64 = /^[A-Za-z0-9+/=_-]+$/;
@@ -63,7 +62,7 @@ async function gebremst(env, art, ip) {
   const stunde = Math.floor(Date.now() / 3600000), k = `rl:${art}:${ip}:${stunde}`;
   const n = parseInt(await env.BOARDS.get(k) || '0', 10) + 1;
   await env.BOARDS.put(k, String(n), { expirationTtl: 3700 });
-  return n > (art === 'w' ? GRENZEN.SCHREIBEN_JE_STUNDE : GRENZEN.LESEN_JE_STUNDE);
+  return n > GRENZEN.SCHREIBEN_JE_STUNDE;
 }
 
 export default {
@@ -80,7 +79,6 @@ export default {
     if (id !== undefined && !ID.test(id)) return antwort({ fehler: 'id' }, 400, h);
     try {
       if (request.method === 'GET' && id) {
-        if (await gebremst(env, 'r', ip)) return antwort({ fehler: 'zu_oft' }, 429, h);
         const z = await env.BOARDS.get('b:' + id, 'json');
         return z ? antwort({ v: z.v, iv: z.iv, ct: z.ct }, 200, h) : antwort({ fehler: 'weg' }, 404, h);
       }

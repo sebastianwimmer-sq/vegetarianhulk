@@ -80,3 +80,11 @@ test('geschlossen (OFFEN fehlt oder 0): alles 503, KV bleibt unberührt', async 
     assert.equal(r.status, 503); assert.equal(schreib, 0);
   }
 });
+
+test('Lesen schreibt nie in KV (Freitarif: 1.000 Schreibvorgänge am Tag)', async () => {
+  const e = env(); let schreib = 0; const put = e.BOARDS.put; e.BOARDS.put = async (...a) => { schreib++; return put(...a); };
+  const r = await worker.fetch(new Request('https://board.vegetarianhulk.de/board', { method: 'POST', headers: { Origin: 'https://vegetarianhulk.de' }, body: JSON.stringify({ v: 1, iv: 'AAAAAAAAAAAAAAAA', ct: 'A'.repeat(40) }) }), e);
+  const { id } = await r.json(); const vor = schreib;
+  for (let i = 0; i < 50; i++) assert.equal((await worker.fetch(new Request('https://board.vegetarianhulk.de/board/' + id), e)).status, 200);
+  assert.equal(schreib, vor);
+});
