@@ -8,12 +8,21 @@ function kv() {
   return { m, async get(k, art) { const v = m.get(k); return v === undefined ? null : art === 'json' ? JSON.parse(v) : v; },
     async put(k, v) { m.set(k, v); }, async delete(k) { m.delete(k); } };
 }
-const env = () => ({ BOARDS: kv(), OFFEN: '1' });
+const env = () => ({ BOARDS: kv(), OFFEN: '1', TURNSTILE_SECRET: 'test-geheim' });
+// Siteverify nachgestellt: „gut“ besteht; „fremde-aktion“/„fremde-seite“ bestehen, passen aber nicht; „netz“ wirft; alles andere fällt durch
+const siteverify = []; let netzWeg = false;
+globalThis.fetch = async (url, o) => {
+  assert.equal(url, 'https://challenges.cloudflare.com/turnstile/v0/siteverify');
+  const f = new URLSearchParams(o.body); siteverify.push(Object.fromEntries(f));
+  if (netzWeg || f.get('response') === 'netz') throw new Error('netz');
+  const r = f.get('response'), ok = f.get('secret') === 'test-geheim' && ['gut', 'fremde-aktion', 'fremde-seite'].includes(r);
+  return new Response(JSON.stringify({ success: ok, action: r === 'fremde-aktion' ? 'login' : 'vb-teilen', hostname: r === 'fremde-seite' ? 'boese.example' : 'vegetarianhulk.de' }));
+};
 const HIER = 'https://vegetarianhulk.de';
 const nutz = { v: 1, iv: 'AAAAAAAAAAAAAAAA', ct: 'Q'.repeat(64) };
-const req = (method, pfad, { body, origin = HIER, loesch, ip = '203.0.113.9' } = {}) => new Request('https://board.example' + pfad, {
+const req = (method, pfad, { body, origin = HIER, loesch, ip = '203.0.113.9', probe = 'gut' } = {}) => new Request('https://board.example' + pfad, {
   method, body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body),
-  headers: { 'Content-Type': 'application/json', ...(origin ? { Origin: origin } : {}), ...(loesch ? { 'X-Loesch': loesch } : {}), 'CF-Connecting-IP': ip } });
+  headers: { 'Content-Type': 'application/json', ...(origin ? { Origin: origin } : {}), ...(loesch ? { 'X-Loesch': loesch } : {}), ...(probe ? { 'X-Turnstile': probe } : {}), 'CF-Connecting-IP': ip } });
 const rufe = async (e, ...a) => { const r = await worker.fetch(req(...a), e); return { s: r.status, j: await r.json().catch(() => null), h: r.headers }; };
 
 test('anlegen, lesen, aktualisieren, löschen: der Link bleibt gleich', async () => {
@@ -83,8 +92,43 @@ test('geschlossen (OFFEN fehlt oder 0): alles 503, KV bleibt unberührt', async 
 
 test('Lesen schreibt nie in KV (Freitarif: 1.000 Schreibvorgänge am Tag)', async () => {
   const e = env(); let schreib = 0; const put = e.BOARDS.put; e.BOARDS.put = async (...a) => { schreib++; return put(...a); };
-  const r = await worker.fetch(new Request('https://board.vegetarianhulk.de/board', { method: 'POST', headers: { Origin: 'https://vegetarianhulk.de' }, body: JSON.stringify({ v: 1, iv: 'AAAAAAAAAAAAAAAA', ct: 'A'.repeat(40) }) }), e);
+  const r = await worker.fetch(new Request('https://board.vegetarianhulk.de/board', { method: 'POST', headers: { Origin: 'https://vegetarianhulk.de', 'X-Turnstile': 'gut' }, body: JSON.stringify({ v: 1, iv: 'AAAAAAAAAAAAAAAA', ct: 'A'.repeat(40) }) }), e);
   const { id } = await r.json(); const vor = schreib;
   for (let i = 0; i < 50; i++) assert.equal((await worker.fetch(new Request('https://board.vegetarianhulk.de/board/' + id), e)).status, 200);
   assert.equal(schreib, vor);
+});
+
+test('Turnstile: neu anlegen nur mit bestandener Probe für vb-teilen auf vegetarianhulk.de, sonst kein KV-Schreibvorgang', async () => {
+  for (const probe of [null, 'falsch', 'fremde-aktion', 'fremde-seite', 'netz', 'x'.repeat(3000)]) {
+    const e = env(); const r = await rufe(e, 'POST', '/board', { body: nutz, probe });
+    assert.equal(r.s, 403, String(probe).slice(0, 20)); assert.equal(r.j.fehler, 'probe'); assert.equal(e.BOARDS.m.size, 0, 'kein Zähler, kein Board');
+  }
+  const ohne = { ...env(), TURNSTILE_SECRET: undefined };
+  assert.equal((await rufe(ohne, 'POST', '/board', { body: nutz })).s, 403, 'ohne Secret legt der Worker nichts an');
+  siteverify.length = 0;
+  assert.equal((await rufe(env(), 'POST', '/board', { body: nutz, ip: '198.51.100.7' })).s, 201);
+  assert.equal(siteverify[0].remoteip, '198.51.100.7'); assert.equal(siteverify[0].secret, 'test-geheim');
+});
+
+test('Turnstile: Erneuern und Löschen brauchen keine Probe, nur den Löschschlüssel', async () => {
+  const e = env(); const a = await rufe(e, 'POST', '/board', { body: nutz });
+  siteverify.length = 0;
+  assert.equal((await rufe(e, 'PUT', '/board/' + a.j.id, { body: nutz, loesch: a.j.loesch, probe: null })).s, 200);
+  assert.equal((await rufe(e, 'DELETE', '/board/' + a.j.id, { loesch: a.j.loesch, probe: null })).s, 200);
+  assert.equal(siteverify.length, 0);
+});
+
+test('CORS erlaubt den Kopf X-Turnstile', async () => {
+  const r = await worker.fetch(new Request('https://board.example/board', { method: 'OPTIONS', headers: { Origin: HIER } }), env());
+  assert.match(r.headers.get('Access-Control-Allow-Headers'), /X-Turnstile/);
+});
+
+test('Gefälschte Anfragen kosten kein Schreibkontingent: falscher Schlüssel, fehlende Probe, über der Grenze', async () => {
+  const e = env(); const a = await rufe(e, 'POST', '/board', { body: nutz });
+  let schreib = 0; const put = e.BOARDS.put; e.BOARDS.put = async (...x) => { schreib++; return put(...x); };
+  for (let i = 0; i < 50; i++) await rufe(e, 'PUT', '/board/' + a.j.id, { body: nutz, loesch: 'x'.repeat(43), ip: '192.0.2.1' });
+  for (let i = 0; i < 50; i++) await rufe(e, 'POST', '/board', { body: nutz, probe: null, ip: '192.0.2.1' });
+  assert.equal(schreib, 0, 'ohne Schlüssel und ohne Probe: kein KV-Schreibvorgang');
+  for (let i = 0; i < 40; i++) await rufe(e, 'POST', '/board', { body: nutz, ip: '192.0.2.2' });
+  assert.equal(schreib, 60, '30 Boards + 30 Zählerstände, danach nichts mehr');
 });

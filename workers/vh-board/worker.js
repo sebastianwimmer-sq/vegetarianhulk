@@ -9,6 +9,10 @@
    GET    /board/<id>                            → {v, iv, ct}
    DELETE /board/<id>     X-Loesch               → {ok}           Link sofort ungültig
 
+   Neu anlegen nur mit gelöster Turnstile-Probe (Kopf X-Turnstile, Aktion vb-teilen, Seite vegetarianhulk.de):
+   jedes neue Board kostet einen Bot also eine eigene Probe. Ohne TURNSTILE_SECRET legt der Worker nichts an.
+   Erneuern und Löschen brauchen keine Probe, dafür den Löschschlüssel, den nur der Besitzer hat.
+
    Nur der Besitzer kennt „loesch“ (32 Zufallsbytes); gespeichert wird davon nur der SHA-256.
    Ein Board läuft 400 Tage nach der letzten Änderung ab (über das Jahr 2027 hinaus, dann ist es weg). */
 
@@ -17,6 +21,7 @@ export const GRENZEN = Object.freeze({
   TTL_S: 400 * 24 * 3600,
   SCHREIBEN_JE_STUNDE: 30         // je IP. Lesen zählt nicht: jeder Zähler ist ein KV-Schreibvorgang (Freitarif 1.000/Tag), IDs sind 128 bit
 });
+const TS_AKTION = 'vb-teilen';
 const ID = /^[A-Za-z0-9_-]{22}$/;
 const B64 = /^[A-Za-z0-9+/=_-]+$/;
 
@@ -37,7 +42,7 @@ function kopf(origin, env) {
   if (origin && erlaubt.includes(origin)) {
     h['Access-Control-Allow-Origin'] = origin;
     h['Access-Control-Allow-Methods'] = 'GET, POST, PUT, DELETE, OPTIONS';
-    h['Access-Control-Allow-Headers'] = 'Content-Type, X-Loesch';
+    h['Access-Control-Allow-Headers'] = 'Content-Type, X-Loesch, X-Turnstile';
     h['Access-Control-Max-Age'] = '600';
   }
   return { h, erlaubt: !!(origin && erlaubt.includes(origin)) };
@@ -58,11 +63,28 @@ export function pruefeNutzlast(text) {
   return { wert: { v: 1, iv: o.iv, ct: o.ct } };
 }
 
+/** Turnstile-Probe beim Siteverify prüfen. Fail closed: fehlt das Secret oder antwortet Cloudflare nicht, gilt sie als nicht bestanden. */
+export async function probeBestanden(token, ip, env) {
+  if (!env.TURNSTILE_SECRET || typeof token !== 'string' || !token || token.length > 2048) return false;
+  const erlaubt = (env.ERLAUBTE_HERKUNFT || 'https://vegetarianhulk.de,https://www.vegetarianhulk.de').split(',').map((o) => { try { return new URL(o).hostname; } catch (e) { return ''; } }).filter(Boolean);
+  try {
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: ip })
+    });
+    const e = await r.json();
+    return e.success === true && e.action === TS_AKTION && erlaubt.includes(e.hostname);
+  } catch (err) { return false; }
+}
+
+/** Bremse je IP und Stunde. Gezählt wird erst nach bestandener Probe bzw. richtigem Löschschlüssel, und über der
+    Grenze wird nicht mehr geschrieben: gefälschte Anfragen kosten nur Lesevorgänge, nie das Schreibkontingent (1.000/Tag). */
 async function gebremst(env, art, ip) {
   const stunde = Math.floor(Date.now() / 3600000), k = `rl:${art}:${ip}:${stunde}`;
-  const n = parseInt(await env.BOARDS.get(k) || '0', 10) + 1;
-  await env.BOARDS.put(k, String(n), { expirationTtl: 3700 });
-  return n > GRENZEN.SCHREIBEN_JE_STUNDE;
+  const n = parseInt(await env.BOARDS.get(k) || '0', 10);
+  if (n >= GRENZEN.SCHREIBEN_JE_STUNDE) return true;
+  await env.BOARDS.put(k, String(n + 1), { expirationTtl: 3700 });
+  return false;
 }
 
 export default {
@@ -84,9 +106,11 @@ export default {
       }
       // Schreiben nur von unserer Seite: ein Origin ist keine Anmeldung, hält aber fremde Seiten aus dem Browser fern
       if (!erlaubt) return antwort({ fehler: 'herkunft' }, 403, h);
-      if (await gebremst(env, 'w', ip)) return antwort({ fehler: 'zu_oft' }, 429, h);
+      // Probe vor dem Zähler: wer sie nicht besteht, verursacht keinen KV-Schreibvorgang
+      if (request.method === 'POST' && !id && !(await probeBestanden(request.headers.get('X-Turnstile'), ip, env))) return antwort({ fehler: 'probe' }, 403, h);
       if (request.method === 'POST' && !id) {
         const p = pruefeNutzlast(await request.text()); if (p.fehler) return antwort({ fehler: p.fehler }, 400, h);
+        if (await gebremst(env, 'w', ip)) return antwort({ fehler: 'zu_oft' }, 429, h);
         const neu = zufall(16), loesch = zufall(32);
         await env.BOARDS.put('b:' + neu, JSON.stringify({ ...p.wert, l: await hash(loesch), t: Date.now() }), { expirationTtl: GRENZEN.TTL_S });
         return antwort({ id: neu, loesch }, 201, h);
@@ -94,6 +118,7 @@ export default {
       if ((request.method === 'PUT' || request.method === 'DELETE') && id) {
         const z = await env.BOARDS.get('b:' + id, 'json'); if (!z) return antwort({ fehler: 'weg' }, 404, h);
         if (!gleich(await hash(request.headers.get('X-Loesch') || ''), z.l)) return antwort({ fehler: 'schluessel' }, 403, h);
+        if (await gebremst(env, 'w', ip)) return antwort({ fehler: 'zu_oft' }, 429, h);
         if (request.method === 'DELETE') { await env.BOARDS.delete('b:' + id); return antwort({ ok: true }, 200, h); }
         const p = pruefeNutzlast(await request.text()); if (p.fehler) return antwort({ fehler: p.fehler }, 400, h);
         await env.BOARDS.put('b:' + id, JSON.stringify({ ...p.wert, l: z.l, t: Date.now() }), { expirationTtl: GRENZEN.TTL_S });
