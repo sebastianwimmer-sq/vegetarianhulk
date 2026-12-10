@@ -1,0 +1,19 @@
+# vh-board: eigener Link fürs Vision Board 2027 (nur Geheimtext, Schlüssel bleibt im Browser). Ausliefern nur über
+#   cd workers/vh-board && ~/kit-build/worker-liefern.sh
+name = "vh-board"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+workers_dev = false
+preview_urls = false   # Vorschau-Adressen umgehen Schutz/Register (cloudflare-check 28.09.2026)
+
+[vars]
+ERLAUBTE_HERKUNFT = "https://vegetarianhulk.de,https://www.vegetarianhulk.de"
+
+# Tabellen-Blöcke stehen nach allen [vars] (kern.md, 16.10.)
+[[kv_namespaces]]
+binding = "BOARDS"
+id = "0a47fe81e3a44c24822617a55b950112"
+
+[[routes]]
+pattern = "board.vegetarianhulk.de"
+custom_domain = true

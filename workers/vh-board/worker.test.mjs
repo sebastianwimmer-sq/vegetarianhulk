@@ -1,0 +1,74 @@
+/* Tests für vh-board:  node --test workers/vh-board/worker.test.mjs */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker, { pruefeNutzlast, GRENZEN } from './worker.js';
+
+function kv() {
+  const m = new Map();
+  return { m, async get(k, art) { const v = m.get(k); return v === undefined ? null : art === 'json' ? JSON.parse(v) : v; },
+    async put(k, v) { m.set(k, v); }, async delete(k) { m.delete(k); } };
+}
+const env = () => ({ BOARDS: kv() });
+const HIER = 'https://vegetarianhulk.de';
+const nutz = { v: 1, iv: 'AAAAAAAAAAAAAAAA', ct: 'Q'.repeat(64) };
+const req = (method, pfad, { body, origin = HIER, loesch, ip = '203.0.113.9' } = {}) => new Request('https://board.example' + pfad, {
+  method, body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body),
+  headers: { 'Content-Type': 'application/json', ...(origin ? { Origin: origin } : {}), ...(loesch ? { 'X-Loesch': loesch } : {}), 'CF-Connecting-IP': ip } });
+const rufe = async (e, ...a) => { const r = await worker.fetch(req(...a), e); return { s: r.status, j: await r.json().catch(() => null), h: r.headers }; };
+
+test('anlegen, lesen, aktualisieren, löschen: der Link bleibt gleich', async () => {
+  const e = env();
+  const a = await rufe(e, 'POST', '/board', { body: nutz });
+  assert.equal(a.s, 201); assert.match(a.j.id, /^[A-Za-z0-9_-]{22}$/); assert.ok(a.j.loesch.length >= 40);
+  assert.deepEqual((await rufe(e, 'GET', '/board/' + a.j.id)).j, nutz);
+  const neu = { ...nutz, ct: 'R'.repeat(80) };
+  assert.equal((await rufe(e, 'PUT', '/board/' + a.j.id, { body: neu, loesch: a.j.loesch })).s, 200);
+  assert.equal((await rufe(e, 'GET', '/board/' + a.j.id)).j.ct, neu.ct);
+  assert.equal((await rufe(e, 'DELETE', '/board/' + a.j.id, { loesch: a.j.loesch })).s, 200);
+  assert.equal((await rufe(e, 'GET', '/board/' + a.j.id)).s, 404);
+});
+
+test('nur Geheimtext und ein Hash liegen in der Datenbank, nie der Löschschlüssel', async () => {
+  const e = env(); const a = await rufe(e, 'POST', '/board', { body: nutz });
+  const roh = e.BOARDS.m.get('b:' + a.j.id);
+  assert.ok(!roh.includes(a.j.loesch)); assert.deepEqual(Object.keys(JSON.parse(roh)).sort(), ['ct', 'iv', 'l', 't', 'v']);
+});
+
+test('falscher Löschschlüssel: weder ändern noch löschen', async () => {
+  const e = env(); const a = await rufe(e, 'POST', '/board', { body: nutz });
+  assert.equal((await rufe(e, 'PUT', '/board/' + a.j.id, { body: nutz, loesch: 'x'.repeat(43) })).s, 403);
+  assert.equal((await rufe(e, 'DELETE', '/board/' + a.j.id)).s, 403);
+  assert.equal((await rufe(e, 'GET', '/board/' + a.j.id)).s, 200);
+});
+
+test('fremde Herkunft darf nicht schreiben, Lesen geht ohne CORS-Freigabe', async () => {
+  const e = env();
+  assert.equal((await rufe(e, 'POST', '/board', { body: nutz, origin: 'https://boese.example' })).s, 403);
+  assert.equal((await rufe(e, 'POST', '/board', { body: nutz, origin: '' })).s, 403);
+  const a = await rufe(e, 'POST', '/board', { body: nutz });
+  const g = await rufe(e, 'GET', '/board/' + a.j.id, { origin: 'https://boese.example' });
+  assert.equal(g.h.get('Access-Control-Allow-Origin'), null);
+});
+
+test('Nutzlast: nur v/iv/ct, base64, Größe begrenzt', () => {
+  assert.ok(pruefeNutzlast(JSON.stringify(nutz)).wert);
+  assert.equal(pruefeNutzlast(JSON.stringify({ ...nutz, klartext: 'Hallo' })).fehler, 'form');
+  assert.equal(pruefeNutzlast(JSON.stringify({ ...nutz, v: 2 })).fehler, 'version');
+  assert.equal(pruefeNutzlast(JSON.stringify({ ...nutz, ct: '<script>alert(1)</script>xxxxxxxxx' })).fehler, 'ct');
+  assert.equal(pruefeNutzlast('x'.repeat(GRENZEN.MAX_BYTES + 1)).fehler, 'zu_gross');
+  assert.equal(pruefeNutzlast('[1]').fehler, 'form');
+});
+
+test('Bremse: nach 30 Schreibversuchen je Stunde 429', async () => {
+  const e = env(); let letzte;
+  for (let i = 0; i <= GRENZEN.SCHREIBEN_JE_STUNDE; i++) letzte = await rufe(e, 'POST', '/board', { body: nutz });
+  assert.equal(letzte.s, 429);
+  assert.equal((await rufe(e, 'POST', '/board', { body: nutz, ip: '198.51.100.4' })).s, 201);
+});
+
+test('ungültige ID und fremde Pfade', async () => {
+  const e = env();
+  assert.equal((await rufe(e, 'GET', '/board/../../x')).s, 404);
+  assert.equal((await rufe(e, 'GET', '/board/kurz')).s, 400);
+  assert.equal((await rufe(e, 'GET', '/admin')).s, 404);
+});
