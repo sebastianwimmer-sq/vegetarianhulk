@@ -1,7 +1,7 @@
 {
   "zone": "vegetarianhulk.de",
-  "stand": "2026-12-06",
-  "quelle": "06.12.2026 nach Cloudflare Email Routing: MX, SPF und DKIM cf2024-1 per dig gegen fiona.ns.cloudflare.com abgelesen (udag-MX gelöscht, nimmt hinter fremden NS nicht mehr an). Übrige Einträge ursprünglich: dig gegen ns.udag.de und ns.udag.net (autoritativ) und 1.1.1.1, SOA 2026050765; kein Wildcard, kein AAAA/CAA/HTTPS am Apex, AXFR verweigert",
+  "stand": "2026-12-10",
+  "quelle": "10.12.2026 20:34 zurück zu united-domains (cc/Sebi): Email Routing aus, MX mx00/mx01.udag.de, SPF ohne _spf.mx.cloudflare.net; udag nimmt hinter Cloudflare-NS an (RCPT info@ 250 am 10.12. 16:06). DKIM cf2024-1 steht noch live, alt und ungenutzt, löschen nur auf Wort. Davor: 06.12.2026 nach Cloudflare Email Routing: MX, SPF und DKIM cf2024-1 per dig gegen fiona.ns.cloudflare.com abgelesen (udag-MX gelöscht, nimmt hinter fremden NS nicht mehr an). Übrige Einträge ursprünglich: dig gegen ns.udag.de und ns.udag.net (autoritativ) und 1.1.1.1, SOA 2026050765; kein Wildcard, kein AAAA/CAA/HTTPS am Apex, AXFR verweigert",
   "hinweis": "Von außen gefunden heißt nicht vollständig: vor der Umstellung einmal gegen die Liste in der united-domains-Oberfläche halten. Alles grau (DNS only), auch nach dem Umzug: GitHub Pages stellt sein Zertifikat nur ohne Proxy aus.",
   "records": [
     { "type": "A", "name": "@", "content": "185.199.108.153", "ttl": 600 },
@@ -9,10 +9,9 @@
     { "type": "A", "name": "@", "content": "185.199.110.153", "ttl": 600 },
     { "type": "A", "name": "@", "content": "185.199.111.153", "ttl": 600 },
     { "type": "CNAME", "name": "www", "content": "sebastianwimmer-sq.github.io" },
-    { "type": "MX", "name": "@", "content": "route1.mx.cloudflare.net", "priority": 54 },
-    { "type": "MX", "name": "@", "content": "route2.mx.cloudflare.net", "priority": 62 },
-    { "type": "MX", "name": "@", "content": "route3.mx.cloudflare.net", "priority": 26 },
-    { "type": "TXT", "name": "@", "content": "v=spf1 include:_spf.mx.cloudflare.net include:_smtp.udag.de include:spf.brevo.com ~all" },
+    { "type": "MX", "name": "@", "content": "mx00.udag.de", "priority": 10 },
+    { "type": "MX", "name": "@", "content": "mx01.udag.de", "priority": 20 },
+    { "type": "TXT", "name": "@", "content": "v=spf1 include:_smtp.udag.de include:spf.brevo.com ~all" },
     { "type": "TXT", "name": "@", "content": "brevo-code:c8c774c16dc73361f76297cb33c7ca37" },
     { "type": "TXT", "name": "_dmarc", "content": "v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com" },
     { "type": "CNAME", "name": "brevo1._domainkey", "content": "b1.vegetarianhulk-de.dkim.brevo.com" },
