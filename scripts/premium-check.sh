@@ -170,6 +170,7 @@ if [ "$SCHNELL" -eq 0 ]; then
   rm -rf "${MOTION_TOR:?}"
   lauf "Barrierefreiheit, alle v3-Seiten" node scripts/a11y-check.mjs
   lauf "Darstellung, 4 Engines"        node scripts/tour-visual.mjs --site
+  lauf "Vision Board: ganzer Weg (5 Profile + Randfälle, gefilmt)" node scripts/vision-board-e2e.mjs
   lauf "Bildbeschnitt der Kacheln"     node scripts/foto-check.mjs
   lauf "Nav beim Scrollen"             node scripts/nav-check.mjs
 fi

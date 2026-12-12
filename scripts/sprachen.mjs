@@ -32,6 +32,7 @@ export const PAARE = [
   { de: '/touren/', en: '/en/hikes/' },
   { de: '/newsletter/', en: '/en/newsletter/' },
   { de: '/weihnachtsmarkt/', en: '/en/christmas-markets/' },
+  { de: '/vision-board/', en: '/en/vision-board/' },
   ...TOUREN.map((t) => ({ de: `/touren/${t}/`, en: `/en/hikes/${t}/` })),
 ];
 
