@@ -20,6 +20,13 @@
 "ort": "Lindau (Bodensee)",
 "plz": "88131"
 },
+"47.56672,10.69974": {
+"bezirk": "",
+"kreis": "Landkreis Ostallgäu",
+"land": "Bayern",
+"ort": "Füssen",
+"plz": "87629"
+},
 "47.59734,11.06407": {
 "bezirk": "",
 "kreis": "Landkreis Garmisch-Partenkirchen",
@@ -482,6 +489,13 @@
 "ort": "München",
 "plz": "81369"
 },
+"48.11824,11.57481": {
+"bezirk": "",
+"kreis": "München",
+"land": "Bayern",
+"ort": "München",
+"plz": "81547"
+},
 "48.12035,11.42745": {
 "bezirk": "",
 "kreis": "Landkreis München",
@@ -775,6 +789,13 @@
 "land": "Bayern",
 "ort": "Kissing",
 "plz": "86438"
+},
+"48.32574,10.04734": {
+"bezirk": "",
+"kreis": "Landkreis Neu-Ulm",
+"land": "Bayern",
+"ort": "Senden",
+"plz": "89250"
 },
 "48.33203,11.44575": {
 "bezirk": "",
@@ -1168,6 +1189,13 @@
 "ort": "Dischingen",
 "plz": "89561"
 },
+"48.73746,11.1786": {
+"bezirk": "",
+"kreis": "Landkreis Neuburg-Schrobenhausen",
+"land": "Bayern",
+"ort": "Neuburg an der Donau",
+"plz": "86633"
+},
 "48.74272,9.30764": {
 "bezirk": "",
 "kreis": "Landkreis Esslingen",
@@ -1364,6 +1392,13 @@
 "ort": "Bogen",
 "plz": "94327"
 },
+"48.91823,11.87315": {
+"bezirk": "",
+"kreis": "Landkreis Kelheim",
+"land": "Bayern",
+"ort": "Kelheim",
+"plz": "93309"
+},
 "48.94148,8.40735": {
 "bezirk": "",
 "kreis": "Landkreis Karlsruhe",
@@ -1377,6 +1412,13 @@
 "land": "Baden-Württemberg",
 "ort": "Mühlacker",
 "plz": "75417"
+},
+"48.95583,10.91151": {
+"bezirk": "",
+"kreis": "Landkreis Weißenburg-Gunzenhausen",
+"land": "Bayern",
+"ort": "Treuchtlingen",
+"plz": "91757"
 },
 "48.96105,10.13065": {
 "bezirk": "",
@@ -1587,6 +1629,13 @@
 "land": "Baden-Württemberg",
 "ort": "Schwäbisch Hall",
 "plz": ""
+},
+"49.11583,10.75561": {
+"bezirk": "",
+"kreis": "Landkreis Weißenburg-Gunzenhausen",
+"land": "Bayern",
+"ort": "Gunzenhausen",
+"plz": "91710"
 },
 "49.12292,8.5999": {
 "bezirk": "",
@@ -2071,6 +2120,13 @@
 "ort": "Erlangen",
 "plz": "91054"
 },
+"49.60812,6.55017": {
+"bezirk": "",
+"kreis": "Landkreis Trier-Saarburg",
+"land": "Rheinland-Pfalz",
+"ort": "Saarburg",
+"plz": "54441"
+},
 "49.62036,10.82127": {
 "bezirk": "",
 "kreis": "Landkreis Erlangen-Höchstadt",
@@ -2511,6 +2567,13 @@
 "land": "Sachsen",
 "ort": "Schwarzenberg/Erzgebirge",
 "plz": ""
+},
+"50.54294,8.99137": {
+"bezirk": "",
+"kreis": "Landkreis Gießen",
+"land": "Hessen",
+"ort": "Laubach",
+"plz": "35321"
 },
 "50.54685,8.53769": {
 "bezirk": "",
@@ -3310,6 +3373,13 @@
 "ort": "Eisenach",
 "plz": "99817"
 },
+"50.96677,7.16078": {
+"bezirk": "",
+"kreis": "Rheinisch-Bergischer Kreis",
+"land": "Nordrhein-Westfalen",
+"ort": "Bergisch Gladbach",
+"plz": "51465"
+},
 "50.96818,11.90587": {
 "bezirk": "",
 "kreis": "Saale-Holzland-Kreis",
@@ -3569,6 +3639,13 @@
 "ort": "Grevenbroich",
 "plz": "41515"
 },
+"51.09093,6.88128": {
+"bezirk": "",
+"kreis": "Kreis Mettmann",
+"land": "Nordrhein-Westfalen",
+"ort": "Monheim am Rhein",
+"plz": "40789"
+},
 "51.09404,7.19535": {
 "bezirk": "",
 "kreis": "Rheinisch-Bergischer Kreis",
@@ -3596,6 +3673,13 @@
 "land": "Nordrhein-Westfalen",
 "ort": "Jüchen",
 "plz": "41363"
+},
+"51.1047,13.63124": {
+"bezirk": "",
+"kreis": "Meißen",
+"land": "Sachsen",
+"ort": "Radebeul",
+"plz": ""
 },
 "51.10499,13.62871": {
 "bezirk": "",
@@ -3715,6 +3799,13 @@
 "land": "Nordrhein-Westfalen",
 "ort": "Düsseldorf",
 "plz": "40597"
+},
+"51.16357,13.67828": {
+"bezirk": "",
+"kreis": "Meißen",
+"land": "Sachsen",
+"ort": "Dippelsdorf",
+"plz": "01468"
 },
 "51.16373,13.67623": {
 "bezirk": "",
@@ -3940,6 +4031,13 @@
 "ort": "Meerbusch",
 "plz": "40667"
 },
+"51.25009,6.47744": {
+"bezirk": "",
+"kreis": "Kreis Viersen",
+"land": "Nordrhein-Westfalen",
+"ort": "Willich",
+"plz": "47877"
+},
 "51.25138,6.3339": {
 "bezirk": "",
 "kreis": "Kreis Viersen",
@@ -4003,6 +4101,13 @@
 "ort": "Süchteln",
 "plz": "41749"
 },
+"51.2917,13.53108": {
+"bezirk": "",
+"kreis": "Meißen",
+"land": "Sachsen",
+"ort": "Großenhain",
+"plz": "01558"
+},
 "51.30389,7.52921": {
 "bezirk": "",
 "kreis": "Hagen",
@@ -4044,6 +4149,13 @@
 "land": "Nordrhein-Westfalen",
 "ort": "Hagen",
 "plz": "58091"
+},
+"51.32661,6.97097": {
+"bezirk": "",
+"kreis": "Kreis Mettmann",
+"land": "Nordrhein-Westfalen",
+"ort": "Heiligenhaus",
+"plz": "42579"
 },
 "51.33116,13.95667": {
 "bezirk": "",
@@ -4190,6 +4302,13 @@
 "kreis": "Ennepe-Ruhr-Kreis",
 "land": "Nordrhein-Westfalen",
 "ort": "Wetter (Ruhr)",
+"plz": ""
+},
+"51.38787,7.4149": {
+"bezirk": "",
+"kreis": "Hagen",
+"land": "Nordrhein-Westfalen",
+"ort": "Hagen",
 "plz": ""
 },
 "51.38864,10.3279": {
@@ -4660,6 +4779,13 @@
 "land": "Sachsen-Anhalt",
 "ort": "Thale",
 "plz": "06502"
+},
+"51.75467,6.23756": {
+"bezirk": "",
+"kreis": "Kreis Kleve",
+"land": "Nordrhein-Westfalen",
+"ort": "Bedburg-Hau",
+"plz": "47551"
 },
 "51.76067,14.33402": {
 "bezirk": "",
@@ -5759,6 +5885,13 @@
 "land": "Hamburg",
 "ort": "Hamburg",
 "plz": "20095"
+},
+"53.55178,9.94057": {
+"bezirk": "",
+"kreis": "Hamburg",
+"land": "Hamburg",
+"ort": "Hamburg",
+"plz": "22767"
 },
 "53.55212,10.00327": {
 "bezirk": "",
