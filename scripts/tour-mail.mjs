@@ -119,8 +119,13 @@ const km   = fakten.find(f => /km/.test(f.label))?.wert;
    jede neue Tour ab, ohne dass es jemand merkte. */
 const zeit = finde('gehzeit', 'bewegung', 'moving', 'walking');
 const grad = finde('skala', 'scale') || fakten.find(f => /^(T[1-6]|[A-F])(\s*[–-]\s*(T[1-6]|[A-F]))?$/.test(f.wert))?.wert;
+/* Ohne belegte Schwierigkeit (Hochalm 15.12.2026: Winterwanderung, umgekehrt) wird keine Stufe erfunden:
+   das Feld zeigt den vierten Fakt der Seite mit dessen eigener Beschriftung. */
+const vierter = fakten[3];
+const feld4 = grad ? { wert: grad, label: EN ? 'Difficulty' : 'Schwierigkeit' }
+  : vierter ? { wert: vierter.wert, label: vierter.label } : null;
 
-const fehlend = Object.entries({ name, hoehe, region, datum, lead, notizV, foto, hm, km, zeit, grad })
+const fehlend = Object.entries({ name, hoehe, region, datum, lead, notizV, foto, hm, km, zeit, grad: feld4 })
   .filter(([, v]) => !v).map(([k]) => k);
 if (fehlend.length) {
   console.error('Aus der Tour-Seite nicht lesbar: ' + fehlend.join(', '));
@@ -213,7 +218,7 @@ const versStelle = EN ? vers.stelle_en : vers.stelle;
 if (!versText || !versStelle) { console.error(`Vers ${vers.id}: Fassung ${EN ? 'text_en/stelle_en' : 'text/stelle'} fehlt in verse.json`); process.exit(1); }
 const werte = {
   NAME: name, HOEHE: hoehe, REGION: region, DATUM: datum,
-  LEAD: lead, NOTIZ: notiz, HM: zahl, KM: km, ZEIT: zeit, GRAD: grad,
+  LEAD: lead, NOTIZ: notiz, HM: zahl, KM: km, ZEIT: zeit, GRAD: feld4?.wert, GRAD_LABEL: feld4?.label,
   URL: EN ? `https://vegetarianhulk.de/en/hikes/${slug}/` : `https://vegetarianhulk.de/touren/${slug}/`,
   FOTO: `https://vegetarianhulk.de${foto}`,
   FOTO_ALT: EN ? `${name} — view from the hike` : `${name} — Blick von der Tour`,
@@ -277,7 +282,7 @@ const vorschau = `${lead.slice(0, 110)}${lead.length > 110 ? '…' : ''}`;
 
 console.log(`\n  Tour       ${name} · ${hoehe} · ${region}`);
 console.log(`  Gegangen   ${datum}`);
-console.log(`  Zahlen     ${zahl} hm · ${km} km · ${zeit} · ${grad}`);
+console.log(`  Zahlen     ${zahl} hm · ${km} km · ${zeit} · ${feld4.wert}`);
 console.log(`  Überschrift ${h1Size}px (längstes Wort: ${laengstesWort} Zeichen)`);
 console.log(`  Palette     ${alsPapier ? 'Papier (hell)' : 'Wald (dunkel)'}`);
 console.log(`  Farben      ${Object.keys(farben).length} Rollen, davon ${Object.values(farbDatei).filter(d => d.aus_site).length} aus v3.css`);
