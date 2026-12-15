@@ -8,8 +8,8 @@
       "sicherheit": "belegt",
       "aussage": "Zu Fuss geht man im Winter vom Heutal (P1 Talbrücke/Heutalbauer) entlang der Rodelbahn rund 3,5 km und ca. 400 hm zur Hochalm, zurück auf demselben Weg (gesamt 6,9 km, 420 hm, ca. 2,5 h).",
       "quelle": "https://www.wanderdoerfer.at/salzburg/wanderweg/winterwanderung-hochalm/",
-      "wirkung": "Zeile 'Winterweg' auf der Tourseite",
-      "einschraenkung": "Ob die Rodelbahn geräumt oder präpariert ist, sagt die Quelle nicht. 'Dort war geräumt' steht nur als Sebis eigene Beobachtung (O-Ton)."
+      "wirkung": "Zeile 'Zu Fuß' und Kasten 'Zu Fuß empfohlen' neben der Karte, als 'laut wanderdoerfer.at'",
+      "einschraenkung": "Ob die Rodelbahn geräumt oder präpariert ist, sagt die Quelle nicht. 'Dort war geräumt' steht nur als Sebis eigene Beobachtung (O-Ton). OpenStreetMap führt zur Hochalm keinen als Rodelbahn markierten Weg (Overpass 15.12.2026, piste:type=sled nur weiter südwestlich), daher keine zweite Linie auf der Karte. Ob die Rodelbahn der geräumte Weg ist, den Sebi beim Heimfahren sah, ist nicht belegt und steht so auf der Seite."
     },
     {
       "id": "einkehr-winter",
@@ -59,6 +59,15 @@
       "datum": "2026-12-15",
       "wirkung": "Fakt 'km hin und zurück', Profil, Karte",
       "einschraenkung": "gpx-einlesen.py rechnet räumlich über alle 9.328 Rohpunkte und kam so auf 4,71 km (Höhenrauschen); route.json km von Hand auf 4,36 gesetzt"
+    },
+    {
+      "id": "gegangen-tourenski-weg",
+      "sicherheit": "belegt",
+      "aussage": "Gegangen wurde der Tourenski-Weg (Sebis eigene Angabe 15.12.2026), nicht der Winterweg zu Fuß.",
+      "quelle": "Sebi über cc, 15.12.2026",
+      "datum": "2026-12-15",
+      "wirkung": "Zeile 'Gegangen'",
+      "einschraenkung": "Verlauf nur aus seiner GPS-Spur"
     }
   ],
   "offene_belege": [
