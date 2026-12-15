@@ -134,6 +134,12 @@ if ! node "$(dirname "$0")/tour-check.mjs" --selbsttest; then
   FEHLGESCHLAGEN=1
 fi
 
+# Hub-Zeile jeder Tour mit Spur hat ihr Mini-Profil (15.12.2026, Hochalm fehlte)
+if ! python3 "$(dirname "$0")/hub-profil.py" --selbsttest; then
+  echo "✗ hub-profil.py --selbsttest rot"
+  FEHLGESCHLAGEN=1
+fi
+
 if [ "$FEHLGESCHLAGEN" -eq 0 ]; then
   echo "Alle Fixtures bestanden."
 else

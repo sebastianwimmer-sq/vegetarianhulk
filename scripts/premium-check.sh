@@ -121,6 +121,7 @@ lauf "Marken-Signale fuer die Suche" python3 scripts/seo-check.py
 lauf "Marken-Signale (Fixtures)"      python3 scripts/seo-check.py --selbsttest
 lauf "Produktliste & Affiliate-Tags" node scripts/produkte-sync.mjs --pruefen
 lauf "Touren gegen die Spec"         node scripts/tour-check.mjs --alle
+lauf "Hub-Zeilen mit Profil"        python3 scripts/hub-profil.py --pruefen
 lauf "Tore selbst (Fixtures)"        ./scripts/tour-check-fixtures.sh
 lauf "E-Mail-Vorlagen"               node scripts/mail-check.mjs --selbsttest
 lauf "Sicherungs-Werkzeug"           ./scripts/sicherung.sh --selbsttest
