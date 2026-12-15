@@ -45,6 +45,10 @@ ASSETS=(
   weihnachtsmarkt/radar.css
   weihnachtsmarkt/radar.js
   weihnachtsmarkt/schirm.js
+  # Porträt: am 28.11.2026 unter gleichem Namen getauscht, ohne ?v sah Sebi am 15.12. noch das April-Foto
+  hero.jpg
+  hero-cutout.webp
+  links/img/sebi-freigestellt.webp
 )
 
 # Interne Verzeichnisse, deren HTML nicht angefasst wird
