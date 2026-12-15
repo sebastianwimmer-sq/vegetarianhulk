@@ -105,9 +105,10 @@
       <p class="tour-lead st st3">Geplant war eine entspannte Winterwanderung. Geworden ist es Spurarbeit
       bis zur Hüfte im Neuschnee und eine Umkehr, bevor die Kraft ganz weg war.</p>
 
-      <!-- Strecke und Umkehrhöhe fehlen mit Absicht: Strava zeigt 5,60 km in der Übersicht, die Zwischenzeiten
-           und das Profil enden bei 4,3 km. Erst die GPX-Datei klärt das (14.12.2026). -->
+      <!-- Strecke = Strava-Zwischenzeiten und GPX-Spur (4,36 / 4,37 km). Die 5,60 km der Strava-Übersicht
+           passen nicht zur Spur (15.12.2026), deshalb nicht verwendet. -->
       <div class="tour-fakten st st4" data-live data-lat="47.67242" data-lon="12.68828" data-hoehe="1400">
+        <div class="tour-fakt"><b>4,36</b><span>km hin und zurück</span></div>
         <div class="tour-fakt"><b data-count="331">331</b><span>Höhenmeter</span></div>
         <div class="tour-fakt"><b>1:57 h</b><span>in Bewegung</span></div>
         <div class="tour-fakt"><b>2/3</b><span>des Wegs, dann zurück</span></div>
@@ -157,25 +158,148 @@
         </div>
       </div>
 
-      <!-- HÖHENPROFIL und WEGVERLAUF folgen mit der GPX-Datei (route-einbauen.py), nicht vorher:
-           lieber keine Kurve als eine abgelesene. -->
+      <section class="tour-profil flaeche-wald" style="--span: 12">
+    <div class="tour-kopf">
+      <span class="tour-kopf__label">Höhenprofil<span class="hsep" aria-hidden="true"></span>Hin und zurück</span>
+      <span class="tour-kopf__meta">Start 1.009 m → Umkehr 1.290 m → zurück</span>
+    </div>
+    <div class="tour-profil__flaeche">
+    <span class="tour-profil__zeiger" aria-hidden="true"></span>
+    <span class="tour-profil__wert" aria-hidden="true"></span>
+    <span class="tour-profil__achse" aria-hidden="true"></span>
+    <svg class="tour-svg" viewBox="0 0 900 270" preserveAspectRatio="none" fill="none" aria-label="Höhenprofil Hochalm: von 1.009 m auf 1.290 m und zurück"
+         data-punkte="0.00,1009 0.15,1024 0.29,1038 0.44,1050 0.58,1066 0.73,1081 0.87,1100 1.02,1125 1.16,1141 1.31,1157 1.45,1175 1.60,1198 1.74,1210 1.89,1222 2.03,1248 2.18,1279 2.33,1288 2.47,1290 2.62,1255 2.76,1227 2.91,1180 3.05,1152 3.20,1129 3.34,1114 3.49,1090 3.63,1075 3.78,1058 3.92,1041 4.07,1029 4.22,1017 4.36,1003">
+      <defs><linearGradient id="tourVerlauf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(80,200,120,0.34)"/><stop offset="100%" stop-color="rgba(80,200,120,0.03)"/></linearGradient></defs>
+      <line class="tour-profil__gridline" x1="0" y1="70" x2="900" y2="70"/>
+      <line class="tour-profil__gridline" x1="0" y1="140" x2="900" y2="140"/>
+      <line class="tour-profil__gridline" x1="0" y1="210" x2="900" y2="210"/>
+      <path class="fill" d="M0,249 L30,237 L60,225 L90,216 L120,202 L150,190 L180,174 L210,154 L240,141 L270,127 L300,112 L330,94 L360,84 L390,74 L420,53 L450,27 L480,19 L510,18 L540,47 L570,70 L600,109 L630,131 L660,150 L690,163 L720,182 L750,195 L780,209 L810,222 L840,233 L870,242 L900,254 L900,270 L0,270 Z"/>
+      <path class="line" d="M0,249 L30,237 L60,225 L90,216 L120,202 L150,190 L180,174 L210,154 L240,141 L270,127 L300,112 L330,94 L360,84 L390,74 L420,53 L450,27 L480,19 L510,18 L540,47 L570,70 L600,109 L630,131 L660,150 L690,163 L720,182 L750,195 L780,209 L810,222 L840,233 L870,242 L900,254"/>
+      <path class="peak-x" style="display:none" d="M510,18 V4 M504,9 h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle class="peak-dot" cx="0" cy="249" r="4"/>
+    </svg>
+    <span class="tour-profil__marke tour-profil__marke--gipfel"
+          style="left: calc(57% + 12px); --gipfel: 0.567;">Umkehr · 1.290 m</span>
+    </div>
+    <p class="tour-profil__hint">Zum Ablesen drüberfahren</p>
+      </section>
+      <!-- WEGVERLAUF (erzeugt: scripts/route-einbauen.py) -->
+      <section class="tour-route flaeche-wald" style="--span: 8">
+        <div class="tour-kopf">
+          <span class="tour-kopf__label">Wegverlauf<span class="hsep" aria-hidden="true"></span>Gegangene Spur</span>
+          <span class="tour-kopf__meta">Start → Umkehr · 1.290 m</span>
+        </div>
+        <div class="tour-route__flaeche">
+          <svg class="tour-route__svg" viewBox="0 0 900 601" fill="none"
+               role="img"
+               aria-label="Wegverlauf Hochalm: 4,36 Kilometer hin und zurück bis zur Umkehr auf 1.290 m, aufgezeichnete GPS-Spur"
+               data-route="47.66316,12.66468 47.66339,12.66484 47.66363,12.66497 47.66388,12.66512 47.66413,12.66525 47.66437,12.66539 47.66463,12.66549 47.66488,12.66561 47.66512,12.66577 47.66536,12.66594 47.66561,12.66605 47.66582,12.66628 47.66602,12.66649 47.66624,12.66669 47.66649,12.66683 47.66667,12.6671 47.66682,12.66742 47.66701,12.66767 47.66714,12.66795 47.66714,12.66833 47.66722,12.6687 47.66736,12.66904 47.66749,12.66937 47.66759,12.66973 47.66756,12.67011 47.66734,12.67025 47.66721,12.67039 47.66709,12.67071 47.66711,12.6711 47.6671,12.67148 47.66708,12.67186 47.6671,12.67217 47.66714,12.67254 47.66715,12.67293 47.66723,12.6733 47.6673,12.67368 47.66739,12.67404 47.66751,12.67438 47.66763,12.67473 47.66772,12.67504 47.66784,12.67539 47.66798,12.67573 47.66809,12.67607 47.66815,12.67645 47.66823,12.67682 47.66831,12.67719 47.66833,12.67741 47.66837,12.67777 47.66841,12.67812 47.6684,12.67843 47.66842,12.67877 47.66847,12.67911 47.6685,12.6793 47.66851,12.6796 47.66857,12.67982 47.66863,12.67993 47.66867,12.67985 47.66869,12.67993 47.66873,12.67995 47.66879,12.67993 47.66882,12.67983 47.66892,12.68001 47.66902,12.68004 47.66906,12.68004 47.66904,12.6801 47.66906,12.68001 47.66906,12.68034 47.66907,12.68067 47.66915,12.68102 47.66927,12.68129 47.6694,12.68151 47.66949,12.68181 47.66962,12.68205 47.66973,12.68225 47.66988,12.68239 47.67004,12.68254 47.67006,12.68284 47.66994,12.68299 47.66993,12.68302 47.67006,12.68292 47.67025,12.68303 47.67036,12.68322 47.67034,12.68316 47.67039,12.68322 47.67024,12.68301 47.67007,12.68283 47.67007,12.68263 47.6699,12.68235 47.66968,12.68215 47.66952,12.68184 47.66941,12.68149 47.66924,12.68119 47.66912,12.68085 47.6691,12.68047 47.66913,12.68008 47.66914,12.67969 47.66912,12.67931 47.66902,12.67895 47.6689,12.67861 47.66888,12.67826 47.66876,12.67802 47.66867,12.67775 47.6686,12.67739 47.66855,12.67701 47.6685,12.67662 47.6685,12.67623 47.66851,12.67585 47.66847,12.67545 47.66835,12.67511 47.66822,12.67478 47.66812,12.67441 47.66804,12.67414 47.66795,12.67379 47.66786,12.67342 47.66777,12.67306 47.6677,12.67268 47.66762,12.67246 47.66768,12.6721 47.66765,12.6718 47.66763,12.67144 47.66759,12.67104 47.6676,12.67066 47.66755,12.6703 47.66762,12.66999 47.66761,12.66961 47.66748,12.66927 47.66736,12.66893 47.66721,12.66859 47.66717,12.66822 47.66717,12.66783 47.66701,12.66756 47.66684,12.66726 47.66668,12.66695 47.66648,12.6667 47.66624,12.66657 47.66601,12.66637 47.6658,12.66613 47.66557,12.66595 47.66532,12.6658 47.66507,12.66568 47.66484,12.66551 47.66459,12.66538 47.66433,12.66528 47.66409,12.66514 47.66384,12.66498 47.6636,12.66484 47.66335,12.66471 47.66309,12.66461 47.66284,12.66451 47.66267,12.66436"
+               data-gipfel="47.670388,12.683224"
+               data-km="4.36">
+            <!-- Hoehenlinien aus EU-DEM, zur Bauzeit gerechnet. Sie liegen
+                 unter dem Weg, damit er darueber liest. -->
+            <g class="tour-route__relief" aria-hidden="true">
+            <path class="tour-route__hoehenlinie tour-route__hoehenlinie--betont" d="M0,510 L7,515 L0,529 L43,551 L57,553 L71,544 L79,572 L86,587 L100,601"/>
+            <path class="tour-route__hoehenlinie" d="M0,380 L57,374 L71,370 L100,354 L114,348 L129,354 L143,372 L174,429 L186,458 L195,515 L204,544 L232,601"/>
+            <path class="tour-route__hoehenlinie" d="M0,303 L29,295 L129,251 L171,225 L200,210 L214,205 L243,199 L271,202 L348,229 L371,243 L386,258 L371,262 L337,300 L286,338 L266,358 L257,372 L254,386 L252,401 L259,458 L267,486 L289,544 L302,601"/>
+            <path class="tour-route__hoehenlinie" d="M0,242 L29,231 L62,215 L114,198 L143,187 L200,146 L214,139 L229,136 L243,135 L271,141 L343,169 L357,173 L386,174 L457,168 L471,170 L514,186 L531,200 L533,215 L526,229 L480,286 L457,308 L414,339 L374,372 L350,401 L343,415 L341,429 L345,444 L364,472 L373,501 L370,515 L353,558 L351,587 L353,601"/>
+            <path class="tour-route__hoehenlinie" d="M0,181 L29,179 L57,172 L71,166 L129,132 L171,95 L200,80 L229,70 L243,68 L257,70 L271,74 L314,92 L371,112 L386,114 L400,116 L414,114 L457,107 L486,107 L500,111 L557,135 L586,144 L629,154 L674,172 L701,186 L676,200 L643,234 L614,252 L586,265 L578,272 L557,292 L540,315 L514,343 L457,386 L446,401 L434,429 L433,444 L433,458 L440,486 L446,529 L443,572 L446,587 L463,601"/>
+            <path class="tour-route__hoehenlinie tour-route__hoehenlinie--betont" d="M224,0 L171,17 L143,30 L114,54 L86,86 L33,129 L14,135 L0,136"/>
+            <path class="tour-route__hoehenlinie tour-route__hoehenlinie--betont" d="M289,0 L314,10 L343,26 L371,36 L386,39 L414,41 L429,39 L471,29 L500,24 L524,29 L543,39 L571,70 L600,86 L629,94 L657,99 L729,126 L757,132 L786,141 L803,157 L802,172 L790,186 L774,200 L700,256 L650,286 L629,302 L571,366 L521,415 L512,429 L506,444 L505,458 L513,501 L517,558 L521,572 L535,601"/>
+            <path class="tour-route__hoehenlinie" d="M80,0 L64,14 L43,30 L29,38 L14,41 L0,41"/>
+            <path class="tour-route__hoehenlinie" d="M590,0 L600,9 L629,24 L643,27 L686,26 L700,29 L714,36 L757,65 L771,72 L857,99 L900,121"/>
+            <path class="tour-route__hoehenlinie" d="M900,161 L876,186 L859,200 L797,243 L757,279 L729,300 L686,323 L657,342 L629,371 L604,401 L586,432 L575,458 L568,515 L553,558 L557,575 L564,587 L576,601"/>
+            <path class="tour-route__hoehenlinie" d="M797,0 L814,10 L871,33 L900,40"/>
+            <path class="tour-route__hoehenlinie" d="M900,228 L878,258 L865,286 L848,315 L831,329 L806,343 L786,351 L714,365 L700,370 L671,385 L634,415 L622,429 L614,444 L599,515 L599,529 L604,544 L614,560 L629,568 L643,570 L657,568 L714,548 L743,546 L757,548 L786,558 L800,566 L814,576 L844,601"/>
+            <path class="tour-route__hoehenlinie" d="M900,375 L876,386 L843,394 L800,397 L743,396 L714,402 L664,429 L650,444 L646,458 L647,472 L652,486 L657,491 L681,501 L743,512 L800,535 L843,564 L889,601"/>
+            <path class="tour-route__hoehenlinie" d="M900,433 L886,439 L871,442 L800,441 L743,444 L729,458 L740,472 L786,494 L814,510 L862,544 L900,568"/>
+            </g>
+            <!-- Statische Pfade = Fallback ohne JS. tour.js rechnet sie aus
+                 data-route neu; ohne sie bliebe die Karte leer. -->
+            <path class="tour-route__schatten" d="M81.6,502.9 Q88.1,489.1 90.7,481.9 Q93.3,474.7 96.3,467.1 Q99.4,459.6 102.0,452.1 Q104.6,444.6 107.4,437.4 Q110.3,430.2 112.3,422.4 Q114.3,414.6 116.8,407.1 Q119.2,399.6 122.5,392.4 Q125.7,385.2 129.1,378.0 Q132.5,370.8 134.8,363.2 Q137.0,355.7 141.7,349.4 Q146.3,343.1 150.6,337.1 Q154.8,331.1 158.9,324.5 Q162.9,317.9 165.7,310.4 Q168.5,302.9 174.0,297.5 Q179.5,292.1 185.9,287.6 Q192.4,283.1 197.4,277.4 Q202.5,271.7 208.2,267.8 Q213.8,263.9 221.5,263.9 Q229.2,263.9 236.7,261.5 Q244.2,259.1 251.0,254.9 Q257.9,250.7 264.6,246.8 Q271.3,242.9 278.6,239.9 Q285.8,236.8 293.5,237.7 Q301.2,238.6 304.0,245.2 Q306.8,251.9 309.6,255.8 Q312.5,259.7 318.9,263.3 Q325.4,266.9 333.3,266.3 Q341.2,265.7 348.9,266.0 Q356.6,266.3 364.2,266.9 Q371.9,267.5 378.2,266.9 Q384.5,266.3 391.9,265.1 Q399.4,263.9 407.3,263.6 Q415.2,263.3 422.7,260.9 Q430.2,258.5 437.9,256.4 Q445.6,254.3 452.9,251.6 Q460.1,248.9 467.0,245.2 Q473.9,241.6 480.9,238.0 Q488.0,234.4 494.3,231.7 Q500.6,229.0 507.7,225.4 Q514.7,221.8 521.6,217.6 Q528.5,213.4 535.4,210.1 Q542.2,206.8 549.9,205.0 Q557.6,203.2 565.0,200.8 Q572.5,198.4 580.0,196.0 Q587.5,193.6 592.0,193.0 Q596.4,192.4 603.7,191.2 Q611.0,190.0 618.0,188.8 Q625.1,187.6 631.4,187.9 Q637.6,188.2 644.5,187.6 Q651.4,187.0 658.2,185.5 Q665.1,184.0 669.0,183.1 Q672.8,182.2 678.9,181.9 Q685.0,181.6 689.5,179.8 Q693.9,178.0 696.1,176.2 Q698.3,174.4 696.7,173.2 Q695.1,172.0 696.7,171.4 Q698.3,170.8 698.7,169.6 Q699.1,168.4 698.7,166.6 Q698.3,164.8 696.3,163.9 Q694.3,163.0 697.9,160.0 Q701.5,157.0 702.1,154.0 Q702.8,151.0 702.8,149.8 Q702.8,148.6 704.0,149.2 Q705.2,149.8 703.4,149.2 Q701.5,148.6 708.2,148.6 Q714.9,148.6 721.5,148.3 Q728.2,148.0 735.3,145.6 Q742.4,143.2 747.8,139.6 Q753.3,136.0 757.8,132.1 Q762.2,128.2 768.2,125.4 Q774.3,122.7 779.1,118.8 Q784.0,114.9 788.0,111.6 Q792.1,108.3 795.0,103.8 Q797.8,99.3 800.8,94.5 Q803.9,89.7 810.0,89.1 Q816.0,88.5 819.0,92.1 Q822.1,95.7 822.7,96.0 Q823.3,96.3 821.2,92.4 Q819.2,88.5 821.5,82.8 Q823.7,77.1 827.5,73.8 Q831.4,70.5 830.1,71.1 Q828.9,71.7 830.1,70.2 Q831.4,68.7 827.1,73.2 Q822.9,77.7 819.2,82.8 Q815.6,87.9 811.5,87.9 Q807.5,87.9 801.9,93.0 Q796.2,98.1 792.2,104.7 Q788.1,111.3 781.8,116.1 Q775.5,120.9 768.5,124.2 Q761.4,127.6 755.3,132.7 Q749.3,137.8 742.4,141.4 Q735.5,145.0 727.8,145.6 Q720.1,146.2 712.2,145.3 Q704.4,144.4 696.5,144.1 Q688.6,143.8 680.9,144.4 Q673.2,145.0 666.0,148.0 Q658.7,151.0 651.8,154.6 Q644.9,158.2 637.8,158.8 Q630.8,159.4 626.0,163.0 Q621.1,166.6 615.6,169.3 Q610.1,172.0 602.9,174.1 Q595.6,176.2 587.9,177.7 Q580.2,179.2 572.3,180.7 Q564.4,182.2 556.5,182.2 Q548.7,182.2 541.0,181.9 Q533.3,181.6 525.2,182.8 Q517.1,184.0 510.2,187.6 Q503.4,191.2 496.7,195.1 Q490.0,199.0 482.6,202.0 Q475.1,205.0 469.6,207.4 Q464.2,209.8 457.1,212.5 Q450.0,215.2 442.5,217.9 Q435.0,220.6 427.8,223.3 Q420.5,226.0 412.8,228.1 Q405.1,230.2 400.6,232.6 Q396.2,235.0 388.9,233.2 Q381.7,231.4 375.6,232.3 Q369.5,233.2 362.2,233.8 Q355.0,234.4 346.9,235.6 Q338.8,236.8 331.1,236.5 Q323.4,236.2 316.1,237.7 Q308.9,239.2 302.6,237.1 Q296.3,235.0 288.6,235.3 Q281.0,235.6 274.1,239.6 Q267.2,243.5 260.4,247.1 Q253.5,250.7 246.6,255.2 Q239.7,259.7 232.2,260.9 Q224.7,262.1 216.8,262.1 Q209.0,262.1 203.6,266.9 Q198.1,271.7 192.0,276.8 Q185.9,281.9 179.7,286.7 Q173.4,291.5 168.4,297.5 Q163.3,303.5 160.7,310.7 Q158.0,317.9 153.9,324.8 Q149.9,331.7 145.1,338.0 Q140.2,344.3 136.6,351.2 Q132.9,358.1 129.9,365.6 Q126.9,373.2 124.5,380.7 Q122.0,388.2 118.6,395.1 Q115.2,402.0 112.6,409.5 Q109.9,417.0 107.8,424.8 Q105.8,432.6 103.0,439.8 Q100.2,447.0 97.0,454.5 Q93.7,462.0 90.9,469.2 Q88.1,476.5 85.4,484.0 Q82.8,491.5 80.8,499.3 Q78.8,507.1 76.8,514.6 Q74.7,522.1 71.7,527.2 L68.6,532.3"/>
+            <path class="tour-route__weg" pathLength="1" d="M81.6,502.9 Q88.1,489.1 90.7,481.9 Q93.3,474.7 96.3,467.1 Q99.4,459.6 102.0,452.1 Q104.6,444.6 107.4,437.4 Q110.3,430.2 112.3,422.4 Q114.3,414.6 116.8,407.1 Q119.2,399.6 122.5,392.4 Q125.7,385.2 129.1,378.0 Q132.5,370.8 134.8,363.2 Q137.0,355.7 141.7,349.4 Q146.3,343.1 150.6,337.1 Q154.8,331.1 158.9,324.5 Q162.9,317.9 165.7,310.4 Q168.5,302.9 174.0,297.5 Q179.5,292.1 185.9,287.6 Q192.4,283.1 197.4,277.4 Q202.5,271.7 208.2,267.8 Q213.8,263.9 221.5,263.9 Q229.2,263.9 236.7,261.5 Q244.2,259.1 251.0,254.9 Q257.9,250.7 264.6,246.8 Q271.3,242.9 278.6,239.9 Q285.8,236.8 293.5,237.7 Q301.2,238.6 304.0,245.2 Q306.8,251.9 309.6,255.8 Q312.5,259.7 318.9,263.3 Q325.4,266.9 333.3,266.3 Q341.2,265.7 348.9,266.0 Q356.6,266.3 364.2,266.9 Q371.9,267.5 378.2,266.9 Q384.5,266.3 391.9,265.1 Q399.4,263.9 407.3,263.6 Q415.2,263.3 422.7,260.9 Q430.2,258.5 437.9,256.4 Q445.6,254.3 452.9,251.6 Q460.1,248.9 467.0,245.2 Q473.9,241.6 480.9,238.0 Q488.0,234.4 494.3,231.7 Q500.6,229.0 507.7,225.4 Q514.7,221.8 521.6,217.6 Q528.5,213.4 535.4,210.1 Q542.2,206.8 549.9,205.0 Q557.6,203.2 565.0,200.8 Q572.5,198.4 580.0,196.0 Q587.5,193.6 592.0,193.0 Q596.4,192.4 603.7,191.2 Q611.0,190.0 618.0,188.8 Q625.1,187.6 631.4,187.9 Q637.6,188.2 644.5,187.6 Q651.4,187.0 658.2,185.5 Q665.1,184.0 669.0,183.1 Q672.8,182.2 678.9,181.9 Q685.0,181.6 689.5,179.8 Q693.9,178.0 696.1,176.2 Q698.3,174.4 696.7,173.2 Q695.1,172.0 696.7,171.4 Q698.3,170.8 698.7,169.6 Q699.1,168.4 698.7,166.6 Q698.3,164.8 696.3,163.9 Q694.3,163.0 697.9,160.0 Q701.5,157.0 702.1,154.0 Q702.8,151.0 702.8,149.8 Q702.8,148.6 704.0,149.2 Q705.2,149.8 703.4,149.2 Q701.5,148.6 708.2,148.6 Q714.9,148.6 721.5,148.3 Q728.2,148.0 735.3,145.6 Q742.4,143.2 747.8,139.6 Q753.3,136.0 757.8,132.1 Q762.2,128.2 768.2,125.4 Q774.3,122.7 779.1,118.8 Q784.0,114.9 788.0,111.6 Q792.1,108.3 795.0,103.8 Q797.8,99.3 800.8,94.5 Q803.9,89.7 810.0,89.1 Q816.0,88.5 819.0,92.1 Q822.1,95.7 822.7,96.0 Q823.3,96.3 821.2,92.4 Q819.2,88.5 821.5,82.8 Q823.7,77.1 827.5,73.8 Q831.4,70.5 830.1,71.1 Q828.9,71.7 830.1,70.2 Q831.4,68.7 827.1,73.2 Q822.9,77.7 819.2,82.8 Q815.6,87.9 811.5,87.9 Q807.5,87.9 801.9,93.0 Q796.2,98.1 792.2,104.7 Q788.1,111.3 781.8,116.1 Q775.5,120.9 768.5,124.2 Q761.4,127.6 755.3,132.7 Q749.3,137.8 742.4,141.4 Q735.5,145.0 727.8,145.6 Q720.1,146.2 712.2,145.3 Q704.4,144.4 696.5,144.1 Q688.6,143.8 680.9,144.4 Q673.2,145.0 666.0,148.0 Q658.7,151.0 651.8,154.6 Q644.9,158.2 637.8,158.8 Q630.8,159.4 626.0,163.0 Q621.1,166.6 615.6,169.3 Q610.1,172.0 602.9,174.1 Q595.6,176.2 587.9,177.7 Q580.2,179.2 572.3,180.7 Q564.4,182.2 556.5,182.2 Q548.7,182.2 541.0,181.9 Q533.3,181.6 525.2,182.8 Q517.1,184.0 510.2,187.6 Q503.4,191.2 496.7,195.1 Q490.0,199.0 482.6,202.0 Q475.1,205.0 469.6,207.4 Q464.2,209.8 457.1,212.5 Q450.0,215.2 442.5,217.9 Q435.0,220.6 427.8,223.3 Q420.5,226.0 412.8,228.1 Q405.1,230.2 400.6,232.6 Q396.2,235.0 388.9,233.2 Q381.7,231.4 375.6,232.3 Q369.5,233.2 362.2,233.8 Q355.0,234.4 346.9,235.6 Q338.8,236.8 331.1,236.5 Q323.4,236.2 316.1,237.7 Q308.9,239.2 302.6,237.1 Q296.3,235.0 288.6,235.3 Q281.0,235.6 274.1,239.6 Q267.2,243.5 260.4,247.1 Q253.5,250.7 246.6,255.2 Q239.7,259.7 232.2,260.9 Q224.7,262.1 216.8,262.1 Q209.0,262.1 203.6,266.9 Q198.1,271.7 192.0,276.8 Q185.9,281.9 179.7,286.7 Q173.4,291.5 168.4,297.5 Q163.3,303.5 160.7,310.7 Q158.0,317.9 153.9,324.8 Q149.9,331.7 145.1,338.0 Q140.2,344.3 136.6,351.2 Q132.9,358.1 129.9,365.6 Q126.9,373.2 124.5,380.7 Q122.0,388.2 118.6,395.1 Q115.2,402.0 112.6,409.5 Q109.9,417.0 107.8,424.8 Q105.8,432.6 103.0,439.8 Q100.2,447.0 97.0,454.5 Q93.7,462.0 90.9,469.2 Q88.1,476.5 85.4,484.0 Q82.8,491.5 80.8,499.3 Q78.8,507.1 76.8,514.6 Q74.7,522.1 71.7,527.2 L68.6,532.3"/>
+            <g class="tour-route__kms" aria-hidden="true">
+            <circle class="tour-route__km" cx="450.6" cy="252.4" r="4.5"/><text class="tour-route__kmtext" x="450.6" y="241.4">1</text>
+            <circle class="tour-route__km" cx="796.5" cy="97.8" r="4.5"/><text class="tour-route__kmtext" x="796.5" y="86.8">2</text>
+            <circle class="tour-route__km" cx="295.5" cy="235.0" r="4.5"/><text class="tour-route__kmtext" x="295.5" y="224.0">3</text>
+            </g>
+            <circle class="tour-route__start" cx="81.6" cy="502.9" r="7"/>
+            <path class="tour-route__gipfel" style="display:none" d="M831.4,77.7 V55.7 M824.4,62.7 H838.4"/>
+          </svg>
 
-      <figure class="tour-shot" style="--shot-ar: 3 / 4;">
+          <span class="tour-route__wert" aria-hidden="true"></span>
+          <span class="tour-route__schild tour-route__schild--start"
+                style="left: 9.1%; top: 83.7%; transform: translate(0, -190%)">Start</span>
+          <span class="tour-route__schild tour-route__schild--gipfel"
+                style="left: 92.4%; top: 11.4%; transform: translate(-100%, 120%)">Umkehr</span>
+
+          <!-- Kartenrand: Norden, Zahlen, Massstab — ALLES in einem Kasten
+               in der freiesten Ecke. Vorher stand der Nordpfeil fest oben
+               rechts und lag dort im Wort "START". Und der Kasten hat eine
+               feste Breite (30 % der Karte), damit der Massstabsbalken darin
+               ein exaktes Prozent haben kann: `%` bezieht sich auf den Kasten,
+               nicht auf die Karte. -->
+          <div class="tour-route__kartenrand tour-route__kartenrand--rechts tour-route__kartenrand--unten">
+            <div class="tour-route__fakten">
+              <div class="tour-route__fakt">
+                <span class="tour-route__fakt-label">Strecke</span>
+                <span class="tour-route__fakt-wert">4,36 km</span>
+              </div>
+              <div class="tour-route__fakt">
+                <span class="tour-route__fakt-label">Höhe</span>
+                <span class="tour-route__fakt-wert">1.009 → 1.290 m</span>
+              </div>
+            </div>
+            <span class="tour-route__massstab" aria-hidden="true"
+                  style="--balken: 50.0%">
+              <i></i><em>0,25 km</em>
+            </span>
+            <span class="tour-route__norden" aria-hidden="true">
+              <svg viewBox="0 0 12 22" fill="none" aria-hidden="true">
+                <path d="M6,1 L10,9 L6,7 L2,9 Z" fill="currentColor"/>
+              </svg>N
+            </span>
+          </div>
+        </div>
+        <p class="tour-route__hint">
+          <span class="tour-route__hint-satz">Aufgezeichnete Spur</span>
+        </p>
+      </section>
+      <!-- /WEGVERLAUF -->
+
+      <!-- BILDSTRECKE (erzeugt: scripts/galerie-einbauen.py) -->
+      <section class="tour-strecke" aria-label="Bilder von der Tour">
+        <div class="tour-kopf tour-strecke__kopf">
+          <span class="tour-kopf__label">Bilder<span class="hsep" aria-hidden="true"></span>Hochalm</span>
+        </div>
+        <figure class="tour-blatt tour-blatt--paar">
+          <div class="tour-blatt__halb">
+            <figure class="tour-shot" style="--shot-ar: 3 / 4;">
         <img srcset="/touren/hochalm-heutal/spur-640.jpg 394w, /touren/hochalm-heutal/spur.jpg 844w"
-             sizes="(max-width: 860px) 92vw, 30vw"
+             sizes="(max-width: 860px) 46vw, 42vw"
              src="/touren/hochalm-heutal/spur.jpg" width="844" height="1125"
              alt="Eine einzelne Fußspur im tiefen Neuschnee zwischen verschneiten Fichten, der Himmel grau."
-             loading="lazy" decoding="async">
-        <figcaption>Fast bis zur Hüfte im Schnee gestanden.</figcaption>
+             loading="eager" decoding="async">
       </figure>
-      <figure class="tour-shot" style="--shot-ar: 3 / 4;">
+            <figcaption class="tour-blatt__text">
+              <span>Fast bis zur Hüfte im Schnee gestanden.</span>
+            </figcaption>
+          </div>
+          <div class="tour-blatt__halb">
+            <figure class="tour-shot" style="--shot-ar: 3 / 4;">
         <img srcset="/touren/hochalm-heutal/alm-640.jpg 360w, /touren/hochalm-heutal/alm.jpg 787w"
-             sizes="(max-width: 860px) 92vw, 30vw"
+             sizes="(max-width: 860px) 46vw, 42vw"
              src="/touren/hochalm-heutal/alm.jpg" width="787" height="1050"
              alt="Verschneite Almwiese mit Zaunpfosten, links eine Almhütte, dahinter Wald im Schneefall."
              loading="lazy" decoding="async">
-        <figcaption>Dann hat es angefangen zu schneien.</figcaption>
       </figure>
+            <figcaption class="tour-blatt__text">
+              <span>Dann hat es angefangen zu schneien.</span>
+            </figcaption>
+          </div>
+        </figure>
+      </section>
+      <!-- /BILDSTRECKE -->
 
   </div>
 
@@ -192,7 +316,7 @@
 <!-- QUELLEN (erzeugt: scripts/quellen-einbauen.py) -->
   <aside class="tour-quellen" aria-label="Quellen">
     <span class="tour-quellen__label">Quellen</span>
-    <p class="tour-quellen__liste"><span class="tour-quellen__punkt">Zahlen und Spur selbst aufgezeichnet (Apple Watch + Strava)</span><span class="tour-quellen__punkt">Live-Wetter von Open-Meteo (CC BY 4.0)</span></p>
+    <p class="tour-quellen__liste"><span class="tour-quellen__punkt">Zahlen und Spur selbst aufgezeichnet (Apple Watch + Strava)</span><span class="tour-quellen__punkt">Höhenlinien aus EU-DEM (Copernicus)</span><span class="tour-quellen__punkt">Live-Wetter von Open-Meteo (CC BY 4.0)</span></p>
   </aside>
   <!-- /QUELLEN -->
 
