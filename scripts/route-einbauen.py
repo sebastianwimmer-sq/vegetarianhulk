@@ -444,7 +444,7 @@ def abschnitt_bauen(slug, route, html):
         <div class="tour-route__flaeche">
           <svg class="tour-route__svg" viewBox="0 0 {BREITE} {hoehe_px}" fill="none"
                role="img"
-               aria-label="Wegverlauf {name}: {km_text} Kilometer vom Start zum Gipfel, nach OpenStreetMap"
+               aria-label="Wegverlauf {name}: {km_text} Kilometer, {'aufgezeichnete GPS-Spur' if route.get('art') == 'spur' else 'vom Start zum Gipfel, nach OpenStreetMap'}"
                data-route="{' '.join(f'{a},{b}' for a, b in punkte)}"
                data-gipfel="{route['gipfel'][0]},{route['gipfel'][1]}"
                data-km="{route['km']}">

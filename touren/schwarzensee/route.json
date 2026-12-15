@@ -613,13 +613,13 @@
   47.506031,
   12.966258
  ],
- "km": 12.15,
+ "km": 11.58,
  "erwartet_km": 13.5,
- "abweichung": 0.1,
+ "abweichung": 0.142,
  "hoehe_min": 601,
  "hoehe_max": 1583,
  "start_herkunft": "GPX (schwarzensee-2026-10-03.gpx)",
  "osm_wege": [],
- "geholt_am": "2026-10-05",
+ "geholt_am": "2026-12-15",
  "quelle": "GPS-Aufzeichnung (GPX)"
 }

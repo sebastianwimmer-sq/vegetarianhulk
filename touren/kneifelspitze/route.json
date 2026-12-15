@@ -613,13 +613,13 @@
   47.65815,
   13.0179
  ],
- "km": 2.95,
+ "km": 2.88,
  "erwartet_km": 2.98,
- "abweichung": 0.01,
+ "abweichung": 0.035,
  "hoehe_min": 734,
  "hoehe_max": 1191,
  "start_herkunft": "GPX (Nachtwanderung.gpx)",
  "osm_wege": [],
- "geholt_am": "2026-09-16",
+ "geholt_am": "2026-12-15",
  "quelle": "GPS-Aufzeichnung (GPX)"
 }

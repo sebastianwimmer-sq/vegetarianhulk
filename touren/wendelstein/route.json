@@ -613,13 +613,13 @@
   47.703596,
   12.012259
  ],
- "km": 12.79,
+ "km": 12.38,
  "erwartet_km": 13.3,
- "abweichung": 0.038,
+ "abweichung": 0.069,
  "hoehe_min": 1114,
  "hoehe_max": 1835,
  "start_herkunft": "GPX (wendelstein-2026-10-04.gpx)",
  "osm_wege": [],
- "geholt_am": "2026-10-05",
+ "geholt_am": "2026-12-15",
  "quelle": "GPS-Aufzeichnung (GPX)"
 }

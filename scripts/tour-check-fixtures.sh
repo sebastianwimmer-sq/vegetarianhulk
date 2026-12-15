@@ -128,6 +128,12 @@ else
 fi
 
 echo
+# Strecke oben = Zahl an der Karte (15.12.2026): Fixtures an der Schwelle 0,01 km
+if ! node "$(dirname "$0")/tour-check.mjs" --selbsttest; then
+  echo "✗ tour-check --selbsttest (Strecke) rot"
+  FEHLGESCHLAGEN=1
+fi
+
 if [ "$FEHLGESCHLAGEN" -eq 0 ]; then
   echo "Alle Fixtures bestanden."
 else

@@ -613,13 +613,13 @@
   47.70523,
   12.577689
  ],
- "km": 13.46,
+ "km": 12.78,
  "erwartet_km": 15.1,
- "abweichung": 0.109,
+ "abweichung": 0.154,
  "hoehe_min": 762,
  "hoehe_max": 1694,
  "start_herkunft": "GPX (hoerndlwand-2026-09-20.gpx)",
  "osm_wege": [],
- "geholt_am": "2026-09-20",
+ "geholt_am": "2026-12-15",
  "quelle": "GPS-Aufzeichnung (GPX)"
 }

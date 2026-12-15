@@ -69,11 +69,13 @@ def punkte_lesen(datei):
     return punkte
 
 
-def strecke_km(punkte, raeumlich=True):
-    """Standardmaessig RAEUMLICH, also mit dem Anstieg. Die flache Summe liegt
-    systematisch zu niedrig — beim Fellhorn 17,51 statt 17,84 km, bei einer
-    Klettersteig-Tour noch deutlicher. Uhr und Strava rechnen raeumlich, und
-    gegen deren Zahl wird verglichen."""
+def strecke_km(punkte, raeumlich=False):
+    """Standardmaessig FLACH, wie Strava selbst die Spur misst. Gemessen 15.12.2026:
+    Stravas Distanz-Strom (/activities/<id>/streams) endet bei allen 8 Touren auf der
+    flachen GPX-Summe (Fellhorn 17,49 gegen flach 17,51, raeumlich 17,84; Drachenwand
+    7,00 gegen 7,05, raeumlich 7,59). Die groessere Zahl in Stravas Uebersicht kommt
+    nicht aus der Spur. Sebi 15.12.: alle Tourseiten zeigen die gemessene Spur.
+    raeumlich=True bleibt fuer Vergleiche."""
     gesamt = 0.0
     for a, b in zip(punkte, punkte[1:]):
         flach = meter(a[:2], b[:2])
