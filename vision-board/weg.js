@@ -232,18 +232,19 @@
     return fertigSchirm();
   }
   function zeigen() {
-    var alt = buehne.firstElementChild, neu = bauen();
+    // alle Schirme, die noch da sind, gehen: bei schnellem Zurück/Weiter liegt der gehende noch vorn, der sichtbare dahinter
+    var alte = [].slice.call(buehne.children), alt = alte[alte.length - 1], neu = bauen();
     neu.classList.add('schirm');
     document.body.dataset.schritt = schritt <= BEREICHE ? 'bereich' : schritt === LISTE ? 'liste' : schritt === WELT ? 'welt' : 'fertig';
     if (alt && !ruhig()) {
-      alt.classList.add('geht'); neu.classList.add('kommt');
-      setTimeout(function () { if (alt.parentNode) alt.remove(); }, 440);
-    } else { if (alt) alt.remove(); neu.classList.add('kommt'); }
+      alte.forEach(function (a) { a.classList.add('geht'); setTimeout(function () { if (a.parentNode) a.remove(); }, 440); });
+      neu.classList.add('kommt');
+    } else { alte.forEach(function (a) { a.remove(); }); neu.classList.add('kommt'); }
     buehne.appendChild(neu);
     stufeZeigen();
     vor.hidden = schritt >= WELT; rueck.hidden = schritt === 1 || schritt === FERTIG;
     vor.textContent = T.weiter; knopfText();
-    var t = document.getElementById('titel'); if (t && alt) { t.tabIndex = -1; t.focus({ preventScroll: true }); }
+    var t = neu.querySelector('#titel') || document.getElementById('titel'); if (t && alt) { t.tabIndex = -1; t.focus({ preventScroll: true }); }
     window.scrollTo(0, 0);
   }
   function gehe(n) {

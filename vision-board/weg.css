@@ -406,3 +406,5 @@ html[data-welt="buch"] .eintraege li{border-bottom:0}
 html[data-welt="buch"] .eintraege .kasten{border:1.4px solid #1d1a14;border-radius:0;box-shadow:2px 2px 0 rgba(4,89,39,.25)}
 @media (max-width:899px){html[data-welt="buch"] .buchseite{margin-right:30px;width:auto}}
 html[data-welt="buch"] .buchseite{margin-bottom:56px}
+.vh-fuss{position:relative;margin:34px 0 0;text-align:center;font-size:13px;color:rgba(242,236,224,.62)}.vh-fuss a{color:inherit;text-underline-offset:3px;display:inline-block;padding:6px 2px}.vh-fuss a:focus-visible{outline:2px solid #fff3df;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-property:opacity,color,background-color,border-color,box-shadow!important}}

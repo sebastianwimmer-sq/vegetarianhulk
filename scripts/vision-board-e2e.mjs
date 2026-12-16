@@ -4,6 +4,7 @@
  * voll alle optionen getestet“). Läuft in premium-check.sh bei jeder Auslieferung.
  *
  *   node scripts/vision-board-e2e.mjs [--aus=<ordner>] [--nur=chromium]     Exit 1 bei Rot
+ *   [--welt=huette|nebel|buch] [--teil=weg|board]   ein Ausschnitt je Lauf (Gesamt = alle Ausschnitte grün auf demselben Commit)
  *
  * Profile: Chromium 1440 (DE + EN + Randfälle + Tastatur + reduced-motion + Sperrbild-Ecken),
  *          WebKit iPhone SE (DE), WebKit iPhone 15 Pro (EN), Firefox 1280 (DE).
@@ -13,10 +14,12 @@
  *   öffnen (nur ansehen, alles da) → falscher Schlüssel → löschen → danach weg.
  * Der echte Worker (workers/vh-board/worker.js) läuft im Test hinter einer Route, sein Speicher ist eine Map.
  * Jede Seite wird gefilmt (Video je Profil), jeder rote Schritt bekommt ein Bild. Testserver nur auf 127.0.0.1.
+ * Geführter Weg je Profil und Welt: Start (Türen über dem Falz) → Tür → 6 Bereiche (Zurück, Neuladen, Foto) → Bucket List →
+ *   Angekommen (Sperrbild 1179×2556) → Tür sagt „dein Board“ → Board mit allem → Abhaken übersteht Neuladen; dazu Weg-Randfälle.
  * Nicht geprüft (steht am Ende): Rückblick im Dezember (Plan Schritt 7, noch nicht gebaut), echtes iPhone.
  */
 import { createServer } from 'node:http';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, unlinkSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -28,6 +31,7 @@ const WURZEL = resolve(import.meta.dirname, '..');
 const arg = (n, d) => (process.argv.find((a) => a.startsWith(`--${n}=`)) || '').split('=')[1] || d;
 const AUS = resolve(arg('aus', join(tmpdir(), 'vision-board-e2e'))); mkdirSync(AUS, { recursive: true });
 const NUR = arg('nur', '');
+const WELT = arg('welt', ''), TEIL = arg('teil', '');   // je Welt bzw. Teil ein eigener Lauf, damit die schwere Reihe zwischendurch frei wird
 const worker = (await import(pathToFileURL(join(WURZEL, 'workers/vh-board/worker.js')).href)).default;
 
 /* ---------- Server (nur lokal, nur im Baum) ---------- */
@@ -59,7 +63,14 @@ globalThis.fetch = async (url, o) => {
   return new Response(JSON.stringify({ success: ok, action: 'vb-teilen', hostname: '127.0.0.1' }));
 };
 const TS_ERSATZ = "window.turnstile={render:function(el,o){if(o.sitekey!=='0x4AAAAAAGpJdwIvvxFbbgx-'||o.action!=='vb-teilen')throw new Error('falsch');setTimeout(function(){o.callback('e2e-gut')},60);return 'w1'},remove:function(){}};";
+// Filme nur bei Rot (cc 16.12.: Platte knapp) plus je Welt ein Beweisfilm (Profil BEWEIS): grüne Kontexte verlieren ihren Film beim Schließen
+const FILM = { width: 360, height: 640 }, BEWEIS = 'webkit-iphone-se-de', filmeAufraeumen = [];
+let behaltenWeil = '';
+function filmRegel(ctx) { const rotVorher = rot.length, pages = [], weil = behaltenWeil; ctx.on('page', (q) => pages.push(q));
+  ctx.on('close', () => { if (rot.length > rotVorher || (weil && profil === BEWEIS)) return;
+    for (const q of pages) { const v = q.video(); if (v) filmeAufraeumen.push(v); } }); }
 async function verdrahten(ctx) {
+  filmRegel(ctx);
   await ctx.route('https://challenges.cloudflare.com/turnstile/v0/api.js*', (route) => tsWeg ? route.abort('blockedbyclient') : route.fulfill({ status: 200, contentType: 'text/javascript', body: TS_ERSATZ }));
   await ctx.route('https://board.vegetarianhulk.de/**', async (route) => {
     if (netzWeg) return route.abort('internetdisconnected');
@@ -178,12 +189,12 @@ async function sperrbildLaden(p, welt) {
 async function ganzerWeg(engine, opts, en) {
   const pfad = en ? '/en/vision-board/' : '/vision-board/';
   const b = await engine.launch(); const fehler = [];
-  const ctx = await b.newContext({ ...opts, acceptDownloads: true, recordVideo: { dir: join(AUS, 'film-' + profil) } }); await verdrahten(ctx);
+  const ctx = await b.newContext({ ...opts, acceptDownloads: true, recordVideo: { size: FILM, dir: join(AUS, 'film-' + profil) } }); await verdrahten(ctx);
   const p = await ctx.newPage(); p.on('pageerror', (e) => fehler.push(e.message));
 
-  await schritt(p, 'Start: Überschrift und drei Welten', async () => { await p.goto(BASIS + pfad); await wartenVB(p);
-    return (await p.locator('h1').isVisible()) && (await p.locator('.welt').count()) === 3; });
-  await schritt(p, 'Welt „Hütte“ wählen', async () => { await p.locator('.welt[data-welt="huette"]').click(); await p.waitForURL(/huette\.html/); await wartenVB(p); return true; });
+  await schritt(p, 'Start: Überschrift und drei Türen in den Weg', async () => { await p.goto(BASIS + pfad); await p.waitForLoadState('load');
+    return (await p.locator('h1').isVisible()) && (await p.locator('.zimmer').count()) === 3; });
+  await schritt(p, 'Board „Hütte“ direkt öffnen', async () => { await p.goto(BASIS + pfad + 'huette.html'); await wartenVB(p); return true; });
   await schritt(p, 'Beispiel laden, in der Sprache der Seite', async () => { await p.locator('#beispiel').click();
     return p.evaluate((en) => VB.istBeispiel() && (en ? /^Walk/ : /^Im August/).test(VB.bereich('berg').wunsch), en); });
   await schritt(p, 'Eigenes Board beginnen: leer', async () => { await p.locator('#leeren').click();
@@ -243,7 +254,7 @@ async function ganzerWeg(engine, opts, en) {
   await schritt(p, 'Neuer Link ging mit gelöster Bot-Probe raus', () => letzteProbe === 'e2e-gut');
   await schritt(p, 'Server sieht nur Geheimtext', () => { const roh = boards().map((k) => speicher.get(k)).join(''); return roh.length > 100 && !roh.includes('Hindernis') && !roh.includes('Obstacle'); });
   await schritt(p, 'Escape schließt den Dialog', async () => { await p.keyboard.press('Escape'); return p.evaluate(() => document.querySelector('.vb-dlg').hidden); });
-  const gast = await b.newContext({ ...opts, recordVideo: { dir: join(AUS, 'film-' + profil + '-gast') } }); await verdrahten(gast);
+  const gast = await b.newContext({ ...opts, recordVideo: { size: FILM, dir: join(AUS, 'film-' + profil + '-gast') } }); await verdrahten(gast);
   const g = await gast.newPage(); g.on('pageerror', (e) => fehler.push(e.message));
   await schritt(g, 'Frisches Profil öffnet den Link: nur ansehen, alles da', async () => { await g.goto(link); await g.waitForFunction(() => window.VB && VB.nurLesen(), null, { timeout: 15000 });
     return bis(g, (w) => VB.bereiche().map((x) => x.wunsch).join('|') === w && VB.bereiche().every((x) => x.eigenesFoto), IDS.map((id) => WOOP(id, en).wunsch).join('|')); });
@@ -389,9 +400,9 @@ async function randfaelle() {
     await p.reload(); await wartenVB(p); return bis(p, () => VB.bereich('orte').eigenesFoto); });
 
   // Zurück-Taste: verlässt die Welt, Daten bleiben
-  p = await neu(); await p.goto(BASIS + '/vision-board/'); await wartenVB(p); await p.locator('.welt[data-welt="nebel"]').click(); await wartenVB(p);
+  p = await neu(); await p.goto(BASIS + '/vision-board/'); await p.locator('.zimmer[data-welt="nebel"]').click(); await p.waitForURL(/weg\.html/); await wartenVB(p);
   await p.evaluate(() => VB.setze('glaube', 'wunsch', 'zurueck-test'));
-  await schritt(p, 'Zurück-Taste: Start, vorwärts: alles noch da', async () => { await p.goBack(); await p.waitForURL(/\/vision-board\/$/); await wartenVB(p);
+  await schritt(p, 'Zurück-Taste: Start, vorwärts: alles noch da', async () => { await p.goBack(); await p.waitForURL(/\/vision-board\/$/);
     await p.goForward(); await wartenVB(p); return p.evaluate(() => VB.bereich('glaube').wunsch === 'zurueck-test'); });
 
   // Sperrbild: Uhr oben und die Ecken für Taschenlampe und Kamera bleiben frei (gemessen am Bild, magenta Fotos)
@@ -410,10 +421,8 @@ async function randfaelle() {
 
   // Tastatur allein
   p = await neu();
-  await schritt(p, 'Tastatur: Welt wählen, Abzug öffnen, schreiben, Escape, Fokus zurück', async () => {
-    await p.goto(BASIS + '/vision-board/'); await wartenVB(p);
-    for (let i = 0; i < 20 && !(await p.evaluate(() => document.activeElement && document.activeElement.matches('.welt[data-welt="huette"]'))); i++) await p.keyboard.press('Tab');
-    await p.keyboard.press('Enter'); await p.waitForURL(/huette\.html/); await wartenVB(p); await p.locator('#leeren').focus(); await p.keyboard.press('Enter');
+  await schritt(p, 'Tastatur im Board: Abzug öffnen, schreiben, Escape, Fokus zurück', async () => {
+    await p.goto(BASIS + '/vision-board/huette.html'); await wartenVB(p); await p.locator('#leeren').focus(); await p.keyboard.press('Enter');
     for (let i = 0; i < 25 && !(await p.evaluate(() => document.activeElement && document.activeElement.matches('.abzug'))); i++) await p.keyboard.press('Tab');
     const id = await p.evaluate(() => document.activeElement.dataset.id); await p.keyboard.press('Enter');
     await p.waitForFunction(() => document.activeElement && document.activeElement.tagName === 'TEXTAREA', null, { timeout: 5000 });
@@ -465,6 +474,127 @@ async function randfaelle() {
   await b.close();
 }
 
+
+/* ---------- Der geführte Weg (seit Runde 1–4): Start → Tür → 6 Bereiche → Bucket List → Angekommen → zurück ins Board ---------- */
+const WELTEN = ['huette', 'nebel', 'buch'];
+const WEG_WELTEN = WELT ? WELTEN.filter((w) => w === WELT) : WELTEN;
+if (WELT && !WEG_WELTEN.length) { console.log('unbekannte Welt: ' + WELT); process.exit(2); }
+const pngMasse = (buf) => buf.subarray(0, 4).toString('hex') === '89504e47' ? buf.readUInt32BE(16) + 'x' + buf.readUInt32BE(20) : 'kein PNG';
+const ueberlauf = (p) => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+const vorFrei = (p) => p.evaluate(() => { const v = document.getElementById('vor'); if (!v || v.hidden) return 'kein Weiter'; v.scrollIntoView({ block: 'nearest' });
+  const r = v.getBoundingClientRect(); const o = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  return r.bottom <= innerHeight + 1 && o && v.contains(o) ? '' : 'Weiter verdeckt von ' + (o ? o.id || o.className || o.tagName : 'nichts'); });
+const stufe = (p) => p.evaluate(() => document.getElementById('stufe').textContent);
+const schirm = '#buehne .schirm:last-child';
+async function wegSchritt(p, i, en, text) {
+  await p.waitForFunction((n) => document.getElementById('stufe') && document.querySelectorAll('#buehne .schirm').length === 1 && document.body.dataset.schritt === 'bereich' && (VB.weg().schritt || 1) === n, i, { timeout: 8000 });   // frischer Weg steht auf 1, gespeichert wird erst beim ersten Weiter
+  for (const f of ['wunsch', 'hindernis', 'plan']) await p.fill(`${schirm} #f-${f}`, text(i, f));
+}
+async function wegDurch(engine, opts, en) {
+  const pfad = en ? '/en/vision-board/' : '/vision-board/'; const b = await engine.launch(); const fehler = [];
+  const text = (i, f) => (en ? 'My ' : 'Mein ') + f + ' ' + i;
+  for (const welt of WEG_WELTEN) {
+    behaltenWeil = 'beweis-' + welt;
+    const ctx = await b.newContext({ ...opts, acceptDownloads: true, recordVideo: { size: FILM, dir: join(AUS, 'film-weg-' + profil) } }); await verdrahten(ctx);
+    behaltenWeil = '';
+    const p = await ctx.newPage(); p.on('pageerror', (e) => fehler.push(welt + ': ' + e.message));
+    let weiter = true, offen = 0;   // früh abbrechen: nach dem ersten Rot dieser Welt keine Folgeschritte mit Timeouts, der Rest zählt als nicht gemessen
+    const ws = async (name, fn) => { if (!weiter) { offen++; return false; } const ok = await schritt(p, name, fn); if (ok === false) weiter = false; return ok; };
+    await ws(`Weg ${welt}: Start zeigt drei Türen über dem Falz, nichts läuft über`, async () => { await p.goto(BASIS + pfad); await p.waitForLoadState('load');
+      const r = await p.evaluate(() => [...document.querySelectorAll('.zimmer')].map((z) => Math.round(z.getBoundingClientRect().top)));
+      const h = await p.evaluate(() => innerHeight); if (r.length !== 3 || r.some((y) => y > h - 56) || (await ueberlauf(p)) > 0) throw new Error(JSON.stringify({ r, h })); });
+    await ws(`Weg ${welt}: Tür führt in den Weg dieser Welt und Sprache`, async () => { await p.locator(`.zimmer[data-welt="${welt}"]`).click(); await p.waitForURL(/weg\.html/); await wartenVB(p);
+      return p.evaluate(([w, en]) => document.documentElement.dataset.welt === w && document.documentElement.lang === (en ? 'en' : 'de') && location.pathname.startsWith(en ? '/en/' : '/vision-board/'), [welt, en]); });
+    for (let i = 1; i <= 6; i++) {
+      await ws(`Weg ${welt}: Bereich ${i} ausfüllen, Weiter frei, kein Überlauf`, async () => { await wegSchritt(p, i, en, text);
+        if (i === 2) await foto(p, schirm, BILD.quer);
+        const v = await vorFrei(p), u = await ueberlauf(p); if (v || u > 0) throw new Error(v + ' überlauf ' + u); await p.locator('#vor').click(); });
+      if (i === 2) await ws(`Weg ${welt}: Zurück zu Bereich 2, alles noch da`, async () => { await p.locator('#rueck').click();
+        await p.waitForFunction(() => VB.weg().schritt === 2); await p.waitForTimeout(300);
+        const ok = await p.evaluate((s) => document.querySelector(s + ' #f-wunsch').value, schirm) === text(2, 'wunsch'); await p.locator('#vor').click(); return ok; });
+      if (i === 3) await ws(`Weg ${welt}: Neu laden mitten im Weg, steht auf Bereich 4`, async () => { await p.reload(); await wartenVB(p);
+        return bis(p, (soll) => VB.weg().schritt === 4 && VB.bereiche()[2].wunsch === soll, text(3, 'wunsch')); });
+    }
+    const LISTE = en ? ['Swim in a lake in October', 'Hut night in winter'] : ['Im Oktober im Bergsee baden', 'Hüttennacht im Winter'];
+    await ws(`Weg ${welt}: Bucket List in der Form der Welt, zwei Einträge`, async () => { await p.waitForSelector('input.eintrag');
+      for (let k = 0; k < 2; k++) await p.fill(`input.eintrag >> nth=${k}`, LISTE[k]);
+      const form = await p.evaluate(() => getComputedStyle(document.querySelector('.buchseite')).borderTopWidth + '/' + getComputedStyle(document.querySelector('.buchseite'), '::before').content);
+      await p.locator('#vor').click(); return bis(p, (l) => VB.liste().map((e) => e.t).slice(0, 2).join('|') === l, LISTE.join('|')).then((ok) => ok || Promise.reject(new Error(form))); });
+    await ws(`Weg ${welt}: Angekommen, Sperrbild als PNG 1179×2556`, async () => {
+      await p.waitForSelector('#speichern'); await p.waitForFunction(() => !document.querySelector('.handy.malt'), null, { timeout: 30000 });
+      const [dl] = await Promise.all([p.waitForEvent('download'), p.locator('#speichern').click()]);
+      const m = pngMasse(readFileSync(await dl.path())); if (m !== '1179x2556') throw new Error(m);
+      return p.evaluate(() => VB.weg().fertig === true || VB.weg().schritt === 9); });
+    await ws(`Weg ${welt}: wieder am Start, die Tür sagt „dein Board“`, async () => { await p.goto(BASIS + pfad); await p.waitForLoadState('load');
+      return p.evaluate((w) => !!document.querySelector(`.zimmer[data-welt="${w}"] .zweiter`), welt); });
+    await ws(`Weg ${welt}: Tür führt ins Board, alle 6 Wünsche, Foto und Liste da`, async () => { await p.locator(`.zimmer[data-welt="${welt}"]`).click(); await wartenVB(p);
+      return bis(p, (soll) => VB.bereiche().map((x) => x.wunsch).join('|') === soll && VB.bereiche()[1].eigenesFoto && VB.liste().length >= 2, [1, 2, 3, 4, 5, 6].map((i) => text(i, 'wunsch')).join('|')); });
+    await ws(`Weg ${welt}: Abhaken übersteht Neuladen`, async () => { await p.locator('.vb-abhaken').click(); await p.waitForSelector('#vb-abhaken[open]');
+      await p.locator('#vb-abhaken li >> nth=0 >> .vbl-haken').click(); await p.keyboard.press('Escape'); await p.reload(); await wartenVB(p);
+      return bis(p, () => VB.bereiche().filter((x) => x.geschafft).length === 1); });
+    if (offen) await pruefe(null, `Weg ${welt}: ${offen} Folgeschritte nicht gemessen (erster Rot oben)`, false, 'nicht gemessen');
+    await ctx.close();
+  }
+  await pruefe(null, `Weg ${profil}: keine Skriptfehler`, fehler.length === 0, fehler.join(' | ')); await b.close();
+}
+
+async function wegRandfaelle() {
+  const b = await chromium.launch(); const fehler = [];
+  const neu = async (o = {}) => { const c = await b.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true, recordVideo: { size: FILM, dir: join(AUS, 'film-weg-randfaelle') }, ...o }); await verdrahten(c);
+    const q = await c.newPage(); q.on('pageerror', (e) => fehler.push(e.message)); return q; };
+  const bisFertig = async (p) => { for (let i = 0; i < 7; i++) { await p.locator('#vor').click(); await p.waitForTimeout(120); } await p.waitForSelector('#speichern', { timeout: 15000 });
+    await p.waitForFunction(() => !document.querySelector('.handy.malt'), null, { timeout: 30000 });
+    const [dl] = await Promise.all([p.waitForEvent('download'), p.locator('#speichern').click()]); return pngMasse(readFileSync(await dl.path())); };
+  let p = await neu();
+  await schritt(p, 'Weg: unbekannte Welt im Link fällt auf eine echte Welt zurück', async () => { await p.goto(BASIS + '/vision-board/weg.html?welt=quatsch'); await wartenVB(p);
+    return p.evaluate((ids) => ids.includes(document.documentElement.dataset.welt), WELTEN); });
+  p = await neu();
+  await schritt(p, 'Weg: alles überspringen kommt an, Sperrbild trotzdem PNG', async () => { await p.goto(BASIS + '/vision-board/weg.html?welt=nebel'); await wartenVB(p);
+    const m = await bisFertig(p); if (m !== '1179x2556') throw new Error(m); });
+  p = await neu();
+  await schritt(p, 'Weg: sehr langer Text und Emoji, kein Überlauf, Sperrbild PNG', async () => { await p.goto(BASIS + '/vision-board/weg.html?welt=huette'); await wartenVB(p);
+    await p.fill(`${schirm} #f-wunsch`, '🏔️🔥 ' + 'Gipfelkreuz'.repeat(60)); const u = await ueberlauf(p); const v = await vorFrei(p); if (u > 0 || v) throw new Error(u + ' ' + v);
+    const m = await bisFertig(p); if (m !== '1179x2556') throw new Error(m); });
+  p = await neu();
+  await schritt(p, 'Weg: alter Stand auf Schritt 8 (vor der Wahl am Start) öffnet bei Angekommen', async () => { await p.goto(BASIS + '/vision-board/weg.html?welt=buch'); await wartenVB(p);
+    await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('vb2027')); s.weg = { schritt: 8, fertig: false }; localStorage.setItem('vb2027', JSON.stringify(s)); });
+    await p.reload(); await wartenVB(p); return bis(p, () => document.body.dataset.schritt === 'fertig' && !!document.getElementById('speichern')); });
+  p = await neu();
+  await schritt(p, 'Weg: Board von vor dem Update (ohne Weg-Stand) bleibt ganz, Weg startet bei 1 mit den alten Wünschen', async () => {
+    await p.goto(BASIS + '/vision-board/huette.html'); await wartenVB(p); await p.locator('#leeren').click().catch(() => {});
+    await p.evaluate(() => { VB.setze('berg', 'wunsch', 'alter-wunsch'); const s = JSON.parse(localStorage.getItem('vb2027')); delete s.weg; s.version = 1; localStorage.setItem('vb2027', JSON.stringify(s)); });
+    await p.goto(BASIS + '/vision-board/weg.html?welt=huette'); await wartenVB(p);
+    return bis(p, () => VB.weg().schritt <= 1 && document.querySelector('#buehne .schirm:last-child #f-wunsch').value === 'alter-wunsch' && VB.bereich('berg').wunsch === 'alter-wunsch'); });
+  p = await neu();
+  await p.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('aus', 'SecurityError'); } }); Object.defineProperty(window, 'indexedDB', { get() { return undefined; } }); });
+  await schritt(p, 'Weg ohne Speicher (privates Fenster): läuft bis Angekommen', async () => { await p.goto(BASIS + '/vision-board/weg.html?welt=buch'); await wartenVB(p);
+    await p.fill(`${schirm} #f-wunsch`, 'ohne Speicher'); const m = await bisFertig(p); if (m !== '1179x2556') throw new Error(m); });
+  p = await neu();
+  await schritt(p, 'Weg: Zurück-Taste des Browsers zum Start, vorwärts steht derselbe Schritt', async () => { await p.goto(BASIS + '/vision-board/'); await p.locator('.zimmer[data-welt="nebel"]').click();
+    await wartenVB(p); await p.fill(`${schirm} #f-wunsch`, 'eins'); await p.locator('#vor').click(); await p.waitForFunction(() => VB.weg().schritt === 2);
+    await p.goBack(); await p.waitForURL(/\/vision-board\/$/); await p.goForward(); await wartenVB(p);
+    return bis(p, () => VB.weg().schritt === 2 && VB.bereiche()[0].wunsch === 'eins'); });
+  p = await neu({ viewport: { width: 1440, height: 900 } });
+  await schritt(p, 'Weg nur mit Tastatur: Tür, schreiben, Weiter', async () => { await p.goto(BASIS + '/vision-board/');
+    for (let i = 0; i < 25 && !(await p.evaluate(() => document.activeElement && document.activeElement.matches('.zimmer[data-welt="buch"]'))); i++) await p.keyboard.press('Tab');
+    await p.keyboard.press('Enter'); await p.waitForURL(/weg\.html/); await wartenVB(p);
+    for (let i = 0; i < 25 && !(await p.evaluate(() => document.activeElement && document.activeElement.id === 'f-wunsch')); i++) await p.keyboard.press('Tab');
+    await p.keyboard.type('per Tastatur');
+    for (let i = 0; i < 25 && !(await p.evaluate(() => document.activeElement && document.activeElement.id === 'vor')); i++) await p.keyboard.press('Tab');
+    await p.keyboard.press('Enter'); return bis(p, () => VB.weg().schritt === 2 && VB.bereiche()[0].wunsch === 'per Tastatur'); });
+  p = await neu({ reducedMotion: 'reduce' });
+  await schritt(p, 'Weg mit reduzierter Bewegung: beim Schrittwechsel höchstens Überblenden, keine Bewegung', async () => { await p.goto(BASIS + '/vision-board/weg.html?welt=huette'); await wartenVB(p);
+    await p.locator('#vor').click(); await p.waitForTimeout(80);
+    const r = await p.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect.getComputedTiming().iterations !== Infinity)
+      .filter((a) => a.effect.getKeyframes().some((k) => Object.keys(k).some((x) => !['offset', 'easing', 'composite', 'computedOffset', 'opacity', 'color', 'backgroundColor', 'borderColor', 'boxShadow', 'filter'].includes(x)))).map((a) => a.animationName || a.id));
+    if (r.length) throw new Error('bewegt sich: ' + r.join(', ')); });
+  for (const w of WELTEN) { p = await neu();
+    await schritt(p, `Weg ${w}: Impressum und Datenschutz erreichbar`, async () => { await p.goto(BASIS + `/vision-board/weg.html?welt=${w}`); await wartenVB(p);
+      const l = await p.evaluate(() => [...document.querySelectorAll('a')].filter((a) => /impressum|datenschutz/.test(a.getAttribute('href') || '')).map((a) => { a.scrollIntoView(); const r = a.getBoundingClientRect(); return r.width > 0 && r.bottom <= innerHeight + 1 ? a.getAttribute('href') : ''; }).filter(Boolean));
+      if (!l.some((h) => h.includes('impressum')) || !l.some((h) => h.includes('datenschutz'))) throw new Error(JSON.stringify(l)); }); }
+  await pruefe(null, 'Weg-Randfälle: keine Skriptfehler', fehler.length === 0, fehler.join(' | ')); await b.close();
+}
+
 /* ---------- Ablauf ---------- */
 const PROFILE = [
   ['chromium-1440-de', chromium, { viewport: { width: 1440, height: 900 } }, false],
@@ -473,9 +603,11 @@ const PROFILE = [
   ['webkit-iphone-15-pro-en', webkit, devices['iPhone 15 Pro'], true],
   ['firefox-1280-de', firefox, { viewport: { width: 1280, height: 800 } }, false],
 ].filter(([n]) => !NUR || n.startsWith(NUR));
-for (const [name, engine, opts, en] of PROFILE) { profil = name; await ganzerWeg(engine, opts, en); }
+for (const [name, engine, opts, en] of PROFILE) { profil = name; if (TEIL !== 'board') await wegDurch(engine, opts, en); if (TEIL !== 'weg' && !WELT) await ganzerWeg(engine, opts, en); }
 if (!NUR || NUR === 'chromium' || NUR === 'randfaelle') { profil = 'randfaelle'; await randfaelle(); }
+if (!NUR || NUR === 'chromium' || NUR === 'randfaelle' || NUR === 'weg') { profil = 'weg-randfaelle'; await wegRandfaelle(); }
 server.close();
+let weg = 0; for (const v of filmeAufraeumen) { try { unlinkSync(await v.path()); weg++; } catch (e) { console.log('Film nicht entfernt: ' + e.message.slice(0, 80)); } }
 writeFileSync(join(AUS, 'ergebnis.json'), JSON.stringify({ schritte, profile: PROFILE.length, rot, zeit: new Date().toISOString() }, null, 1));
 console.log(`\n${rot.length ? '🔴' : '🟢'} Vision Board E2E: ${schritte} Schritte in ${PROFILE.length} Profilen + Randfällen, ${rot.length} rot. Filme und Bilder: ${AUS}`);
 console.log('Nicht geprüft: Rückblick im Dezember (Plan Schritt 7, noch nicht gebaut), echtes iPhone und Android-Gerät.');
