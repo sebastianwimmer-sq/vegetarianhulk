@@ -94,13 +94,16 @@
     return url.length <= LINK_FOTO_MAX ? url : null;   // nie größer als die Grenze: lieber ohne dieses Foto teilen
   }
 
-  function kopie(b) { var v = VORLAGE[b.id] || b; return { id: b.id, name: v.name, bild: v.bild, wunsch: b.wunsch || '', hindernis: b.hindernis || '', plan: b.plan || '' }; }
+  function kopie(b) { var v = VORLAGE[b.id] || b; return { id: b.id, name: v.name, bild: v.bild, wunsch: b.wunsch || '', hindernis: b.hindernis || '', plan: b.plan || '', geschafft: /^\d{4}-\d{2}-\d{2}$/.test(b.geschafft || '') ? b.geschafft : '' }; }
+  function heute() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  /* Geführter Weg (Plan 16.12., Sebis Ja): wo man steht und ob man durch ist. Fehlt bei alten Ständen, dann gilt: noch nicht gegangen. */
+  function wegSauber(w) { w = w || {}; return { schritt: Math.max(0, Math.min(9, parseInt(w.schritt, 10) || 0)), fertig: !!w.fertig }; }
   function gueltig(roh) { return roh && Array.isArray(roh.bereiche) && roh.bereiche.length === BEISPIEL.length; }
   // Ältere Stände (vb2027-entwurf ohne Version) werden übernommen, nie verworfen.
   function laden() {
     try {
       var roh = JSON.parse(localStorage.getItem(SCHLUESSEL) || 'null');
-      if (gueltig(roh)) { roh.version = VERSION; roh.liste = listeSauber(roh.liste) || (roh.beispiel ? listeVorlage() : []); return roh; }
+      if (gueltig(roh)) { roh.version = VERSION; roh.liste = listeSauber(roh.liste) || (roh.beispiel ? listeVorlage() : []); roh.weg = wegSauber(roh.weg); return roh; }
       var alt = JSON.parse(localStorage.getItem(ALT) || 'null');
       // Unverändertes Beispiel immer in der Sprache der Seite zeigen (DE und EN teilen sich den Speicher)
       if (gueltig(alt)) return { version: VERSION, beispiel: !!alt.beispiel, bereiche: (alt.beispiel ? BEISPIEL : alt.bereiche).map(kopie), liste: alt.beispiel ? listeVorlage() : [] };
@@ -320,22 +323,25 @@
       sy += z.length * 32 + 16;
     });
   }
+  /* Malt das Sperrbild und legt es ab; liefert den Text für den Knopf (gespeichert, nicht gespeichert, ging nicht). */
+  function sperrbildSpeichern(wid) {
+    var name = (EN ? 'my-year-2027-' : 'mein-jahr-2027-') + wid + '.png';
+    return sperrbild(wid).then(function (blob) {
+      // In der Claude-Vorschau speichert nur die Plattform (downloads), auf der eigenen Seite der normale Download.
+      var plattform = window.claude && typeof window.claude.use === 'function' ? window.claude.use('downloads') : Promise.resolve(null);
+      return plattform.then(function (dl) {
+        if (dl) return dl.save({ filename: name, data: blob }).then(function () { return T.gespeichert; }, function (e) { return e && e.code === 'declined' ? T.nicht : T.geht; });
+        var url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        return T.gespeichert;
+      });
+    }).catch(function () { return T.geht; });
+  }
   function sperrbildKnopf(nav) {
     var k = document.createElement('button'); k.type = 'button'; k.className = 'vb-sperr'; k.innerHTML = '<span class="l">' + T.sperr + '</span><span class="k">' + T.sperrKurz + '</span>';
     k.addEventListener('click', function () {
       var vorher = k.innerHTML; k.disabled = true; k.textContent = T.malt;
-      var name = (EN ? 'my-year-2027-' : 'mein-jahr-2027-') + welt + '.png';
-      function fertig(text) { k.textContent = text; setTimeout(function () { k.innerHTML = vorher; k.disabled = false; }, 2400); }
-      sperrbild(welt).then(function (blob) {
-        // In der Claude-Vorschau speichert nur die Plattform (downloads), auf der eigenen Seite der normale Download.
-        var plattform = window.claude && typeof window.claude.use === 'function' ? window.claude.use('downloads') : Promise.resolve(null);
-        return plattform.then(function (dl) {
-          if (dl) return dl.save({ filename: name, data: blob }).then(function () { fertig(T.gespeichert); }, function (e) { fertig(e && e.code === 'declined' ? T.nicht : T.geht); });
-          var url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name;
-          document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-          fertig(T.gespeichert);
-        });
-      }).catch(function () { fertig(T.geht); });
+      sperrbildSpeichern(welt).then(function (text) { k.textContent = text; setTimeout(function () { k.innerHTML = vorher; k.disabled = false; }, 2400); });
     });
     nav.appendChild(k);
   }
@@ -379,7 +385,7 @@
     },
     leeren: function () {
       if (nurLesen) return;
-      stand = { version: VERSION, beispiel: false, bereiche: BEISPIEL.map(function (b) { return { id: b.id, name: b.name, bild: b.bild, wunsch: '', hindernis: '', plan: '' }; }), liste: [] };
+      stand = { version: VERSION, beispiel: false, bereiche: BEISPIEL.map(function (b) { return { id: b.id, name: b.name, bild: b.bild, wunsch: '', hindernis: '', plan: '', geschafft: '' }; }), liste: [], weg: wegSauber() };
       speichern();
     },
     beispielLaden: function () {
@@ -446,10 +452,14 @@
     },
     listeErlebt: function (i, ja) {
       var e = (stand.liste || [])[i]; if (nurLesen || !e) return;
-      var d = new Date(); e.am = ja ? d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) : '';
+      e.am = ja ? heute() : '';
       stand.beispiel = false; speichern();
     },
     listeWeg: function (i) { if (nurLesen || !(stand.liste || [])[i]) return; stand.liste.splice(i, 1); stand.beispiel = false; speichern(); },
+    sperrbildSpeichern: function (w) { return sperrbildSpeichern(w || welt || 'nebel'); },
+    weg: function () { return wegSauber(stand.weg); },
+    wegSetze: function (w) { if (nurLesen) return; stand.weg = wegSauber(Object.assign(wegSauber(stand.weg), w)); speichern(); },
+    geschafft: function (id, ja) { var b = bereich(id); if (nurLesen || !b) return; b.geschafft = ja ? heute() : ''; stand.beispiel = false; speichern(); },
     voll: voll,
     fortschritt: function () { return stand.bereiche.filter(voll).length; },
     hoere: function (f) { hoerer.push(f); },

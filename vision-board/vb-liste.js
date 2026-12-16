@@ -91,7 +91,6 @@
   function hoehe(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
 
   function bauen() {
-    var css = el('style'); css.textContent = CSS; document.head.appendChild(css);
     dlg = el('dialog', 'vbl vbl-' + welt); dlg.id = 'vb-liste'; dlg.setAttribute('aria-labelledby', 'vbl-titel');
     var blatt = el('div', 'vbl-blatt');
     var h = el('h2', '', T.titel); h.id = 'vbl-titel';
@@ -129,6 +128,8 @@
     var nach = nav.querySelector('.vb-sperr'); nav.insertBefore(k, nach || null);
     return true;
   }
-  function start() { if (!knopf()) { var n = 0, t = setInterval(function () { if (knopf() || ++n > 40) clearInterval(t); }, 50); } }
+  // Material sofort laden: der Rückkehr-Modus (vb-mehr.js) baut Abhaken und Mehr aus denselben Blättern
+  function material() { if (document.getElementById('vbl-css')) return; var css = el('style'); css.id = 'vbl-css'; css.textContent = CSS; document.head.appendChild(css); }
+  function start() { material(); if (!knopf()) { var n = 0, t = setInterval(function () { if (knopf() || ++n > 40) clearInterval(t); }, 50); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

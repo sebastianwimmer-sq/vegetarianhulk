@@ -35,8 +35,9 @@ main{max-width:1280px;margin:0 auto;padding:clamp(36px,7vw,96px) clamp(18px,4vw,
 h1{font-family:var(--display);font-weight:500;font-size:clamp(48px,8vw,112px);line-height:.92;letter-spacing:-.015em}
 h1 em{font-style:normal;color:var(--akzent);font-variant-numeric:lining-nums}
 .unter{margin-top:18px;max-width:46ch;font-size:clamp(17px,1.2vw,20px);color:#e2ddd1}
-.weiter{display:none;margin-top:26px}
-.weiter.da{display:inline-flex}
+.los{margin-top:30px}
+.held{min-height:calc(100svh - 58px - clamp(36px,7vw,96px));display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}
+.los .knopf{min-height:56px;padding:0 28px;font-size:18px}
 .knopf{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:6px;background:var(--akzent);color:#17120a;font-weight:600;text-decoration:none;box-shadow:0 14px 30px -14px rgba(233,201,138,.7);transition:transform .3s var(--ease)}
 .knopf:hover{transform:translateY(-2px)}.knopf:focus-visible,.welt:focus-visible{outline:2px solid var(--akzent);outline-offset:4px}
 .welten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:clamp(40px,6vw,76px);perspective:1400px}
@@ -56,7 +57,7 @@ h1 em{font-style:normal;color:var(--akzent);font-variant-numeric:lining-nums}
   .welt img{animation:fahrt 16s ease-in-out infinite alternate}
   .welt:nth-child(2) img{animation-name:schweben;animation-duration:13s}
   .welt:nth-child(3) img{animation-name:blaettern;animation-duration:15s}
-  h1,.unter,.weiter,.welt{animation:auf 1.1s var(--ease) both}.unter{animation-delay:.12s}.weiter{animation-delay:.2s}
+  h1,.unter,.los,.welt{animation:auf 1.1s var(--ease) both}.unter{animation-delay:.12s}.los{animation-delay:.2s}
   .welt:nth-child(1){animation-delay:.25s}.welt:nth-child(2){animation-delay:.35s}.welt:nth-child(3){animation-delay:.45s}
   @keyframes fahrt{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2%,-3%,0) scale(1.05)}}
   @keyframes schweben{0%{transform:translate3d(0,1.5%,0)}50%{transform:translate3d(-1%,-2%,0) scale(1.03)}100%{transform:translate3d(1%,0,0) scale(1.02)}}
@@ -79,18 +80,12 @@ h1 em{font-style:normal;color:var(--akzent);font-variant-numeric:lining-nums}
   <!-- SPRACHE:WECHSEL --><a class="sprache" href="/en/vision-board/" hreflang="en" lang="en" data-sprache="en"><svg class="sprache-flagge" viewBox="0 0 60 30" width="20" height="12" aria-hidden="true" focusable="false"><path fill="#012169" d="M0 0v30h60V0z"/><path stroke="#fff" stroke-width="6" d="M0 0l60 30m0-30L0 30"/><path stroke="#C8102E" stroke-width="4" d="M0 0l60 30m0-30L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#C8102E" stroke-width="6" d="M30 0v30M0 15h60"/></svg><span>English</span></a><!-- /SPRACHE:WECHSEL -->
 </header>
 <main>
+  <div class="held">
   <h1>Mein Jahr <em>2027</em></h1>
-  <p class="unter">Such dir aus, wo dein Board hängt. Was du schreibst, bleibt dasselbe: du kannst die Welt jederzeit wechseln.</p>
-  <p class="weiter" id="weiter"><a class="knopf" id="weiter-a" href="#">Weiter</a></p>
-  <section class="welten" aria-label="Welten">
-    <a class="welt" href="huette.html" data-welt="huette"><span class="rahmen"><img src="vorschau/a.webp" alt="" width="800" height="1000"><span class="licht"></span>
-      <span class="marke">Zuletzt hier</span><span class="name"><h2>Hüttenwand</h2><p>Deine Abzüge an der Holzwand. Umdrehen, hinten steht der Plan.</p></span></span></a>
-    <a class="welt" href="nebel.html" data-welt="nebel"><span class="rahmen"><img src="vorschau/b.webp" alt="" width="800" height="1000"><span class="licht"></span>
-      <span class="marke">Zuletzt hier</span><span class="name"><h2>Nebelmeer</h2><p>Bilder schweben über dem Tal. Mit jedem fertigen Bereich geht die Sonne weiter auf.</p></span></span></a>
-    <a class="welt" href="buch.html" data-welt="buch"><span class="rahmen"><img src="vorschau/c.webp" alt="" width="800" height="1000"><span class="licht"></span>
-      <span class="marke">Zuletzt hier</span><span class="name"><h2>Gipfelbuch</h2><p>Ein Leinenbuch zum Blättern. Was fertig ist, bekommt einen Stempel.</p></span></span></a>
-  </section>
+  <p class="unter">Sechs Bereiche, je ein Wunsch, was dich bremst und was du dann tust. Am Ende hast du dein Sperrbild.</p>
+  <p class="los"><a class="knopf" id="los" href="weg.html">Los, dein Jahr in 10 Minuten</a></p>
   <p class="hinweis">Dein Board bleibt auf diesem Gerät. Niemand außer dir sieht es, solange du keinen eigenen Link teilst.</p>
+  </div>
   <p class="vh-fuss"><a href="/">vegetarianhulk.de</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html#vision-board">Datenschutz</a><br>Die Bildwelten der drei Welten sind mit KI erstellt (Higgsfield).</p>
 </main>
 <script src="vb.js"></script>
