@@ -37,7 +37,22 @@
     '.vbm-menue a,.vbm-menue button{display:flex;align-items:center;width:100%;min-height:52px;padding:0 6px;border:0;background:none;color:inherit;font:500 17px/1.2 Inter,system-ui,sans-serif;text-align:left;text-decoration:none;cursor:pointer}' +
     '.vbm-menue a[aria-current]{font-weight:700}.vbm-menue a[aria-current]::after{content:" ✓";margin-left:6px}' +
     '.vbm-menue .klein a{min-height:44px;font-size:14px;opacity:.75;display:inline-flex;width:auto;margin-right:16px}' +
-    '.vbm-menue a:focus-visible,.vbm-menue button:focus-visible{outline:2px solid #e9c98a;outline-offset:-2px}';
+    '.vbm-menue a:focus-visible,.vbm-menue button:focus-visible{outline:2px solid #e9c98a;outline-offset:-2px}' +
+    // Gestaltungsrunde 16.12.: Abhaken ist Stempeln. Offen ein gestrichelter Kreis, geschafft ein Tintenstempel mit Gewicht.
+    '.vbm .vbl-haken span{width:32px;height:32px;border:1.6px dashed currentColor;border-radius:50%;opacity:.55;transition:opacity .2s,transform .3s cubic-bezier(.16,1,.3,1)}' +
+    '.vbm .vbl-haken:hover span{opacity:.9}.vbm .vbl-haken svg{width:18px;height:18px}' +
+    '.vbm li.da .vbl-haken span{opacity:1;border:2.4px solid var(--vbl-stempel);color:var(--vbl-stempel);transform:rotate(-9deg);' +
+    'background:radial-gradient(circle at 30% 30%,transparent 0 40%,color-mix(in srgb,var(--vbl-stempel) 16%,transparent) 41% 100%);box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4.5px color-mix(in srgb,var(--vbl-stempel) 60%,transparent)}' +
+    '.vbm li.da .vbl-haken svg path{stroke-width:2.8}' +
+    '.vbm .vbl-stempel{font-weight:600;letter-spacing:.01em;mix-blend-mode:multiply;box-shadow:inset 0 0 0 2px transparent,inset 0 0 0 3.5px currentColor}' +
+    '.vbl-nebel.vbm .vbl-stempel{mix-blend-mode:normal}' +
+    '@media (prefers-reduced-motion:no-preference){.vbm li.da .vbl-haken span{animation:vbmDruck .42s cubic-bezier(.2,1,.3,1) both}' +
+    '@keyframes vbmDruck{0%{transform:scale(1.7) rotate(-16deg);opacity:0}55%{transform:scale(.9) rotate(-8deg);opacity:1}100%{transform:rotate(-9deg)}}}' +
+    // Die Leiste im Rückkehr-Modus ist ein Papierstreifen der Welt, keine Glas-Pille
+    'html.vb-ruhig .vb-welten{border-radius:3px!important;background:#efe5d0 url(/vision-board/material/papier-huette.webp) 0 0/420px!important;color:#1f1812!important;' +
+    '-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:0 1px 1px rgba(20,12,4,.35),0 14px 26px -12px rgba(0,0,0,.65)!important;rotate:-.5deg}' +
+    'html.vb-ruhig .vb-welten>*{color:#1f1812!important}html.vb-ruhig .vb-welten .vb-abhaken{color:#fbf3e4!important;background:#7a2e14!important;border-radius:2px!important}' +
+    'html.vb-ruhig .vb-welten>*+*{border-left:1px solid rgba(31,24,18,.18)!important}';
   document.head.appendChild(css);
 
   function blatt(id, titel, unter) {

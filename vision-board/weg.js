@@ -12,7 +12,7 @@
     welten: { huette: 'Prints on the wooden wall of a hut', nebel: 'Pictures floating above the valley', buch: 'A linen book with a stamp for each area' },
     malt: 'Painting your lock screen …',
     fertigTitel: 'Your year is set.', fertigUnter: 'Save the lock screen. On the iPhone: open the image, Share, Use as Wallpaper.',
-    speichern: 'Save lock screen', zumBoard: 'Open your board', andereWelt: 'Other world',
+    speichern: 'Save lock screen', zumBoard: 'Open your board', andereWelt: 'Other world', waehlen: 'Hang it here',
     wieder: 'Come back when you have done something. Then you tick it off on your board.',
     leer: 'still open', schritt: 'Step', liste: 'Bucket List', welt: 'World', fertig: 'Done'
   } : {
@@ -23,7 +23,7 @@
     welten: { huette: 'Abzüge an der Holzwand einer Hütte', nebel: 'Bilder schweben über dem Tal', buch: 'Ein Leinenbuch mit Stempel je Bereich' },
     malt: 'Dein Sperrbild wird gemalt …',
     fertigTitel: 'Dein Jahr steht.', fertigUnter: 'Speicher das Sperrbild. Auf dem iPhone: Bild öffnen, Teilen, Als Hintergrund.',
-    speichern: 'Sperrbild speichern', zumBoard: 'Zu deinem Board', andereWelt: 'Andere Welt',
+    speichern: 'Sperrbild speichern', zumBoard: 'Zu deinem Board', andereWelt: 'Andere Welt', waehlen: 'Hier aufhängen',
     wieder: 'Komm wieder, wenn du etwas geschafft hast. Dann hakst du es auf deinem Board ab.',
     leer: 'noch offen', schritt: 'Schritt', liste: 'Bucket List', welt: 'Welt', fertig: 'Fertig'
   };
@@ -44,67 +44,111 @@
     gefuehl: ['Ruhiger werden, wenn es eng wird.', 'Ich antworte sofort, statt durchzuatmen.', 'Wenn mein Puls steigt, zähle ich bis fünf, bevor ich etwas sage.']
   };
   var BEREICHE = 6, LISTE = 7, WELT = 8, FERTIG = 9;
-  var buehne = document.getElementById('buehne'), stufe = document.getElementById('stufe'), leiste = document.getElementById('leiste');
+  // Aufstieg zum Wendelstein (GPS-Spur 04.10.2026, touren/wendelstein): Tal bis Gipfel, x 0…120, y 34 unten … 0 oben.
+  var SPUR = [[0,30.9],[9,26.2],[14.4,25.7],[18.9,24.5],[23.5,21.5],[28,17.3],[32.5,16.3],[37.9,14.9],[42.4,12.9],[46.9,9.7],[51.4,6.9],[56.8,4.3],[60.5,3]]
+    .map(function (p) { return [p[0] * 120 / 60.5, p[1]]; });
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var buehne = document.getElementById('buehne'), stufe = document.getElementById('stufe'), aufstieg = document.getElementById('aufstieg');
   var vor = document.getElementById('vor'), rueck = document.getElementById('rueck');
   var vorschau = {};   // Sperrbild je Welt als Blob-URL, einmal gemalt je Besuch von Schritt 8
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function sv(tag, attr) { var e = document.createElementNS(SVGNS, tag); for (var k in attr) e.setAttribute(k, attr[k]); return e; }
   function ruhig() { return VB.ruhig(); }
 
   if (VB.nurLesen()) { location.replace('./'); return; }
   if (VB.istBeispiel()) VB.leeren();   // der Weg beginnt mit einem eigenen, leeren Board; das Beispiel steht nur als Platzhalter da
   var schritt = VB.weg().schritt || 1;
 
+  // Höhe auf der Spur bei x (linear zwischen den Messpunkten)
+  function hoehe(x) {
+    for (var i = 1; i < SPUR.length; i++) if (x <= SPUR[i][0]) { var a = SPUR[i - 1], b = SPUR[i], f = (x - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * f; }
+    return SPUR[SPUR.length - 1][1];
+  }
+  function pfad(bisX) {
+    var p = SPUR.filter(function (q) { return q[0] <= bisX; }).map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); });
+    p.push(bisX.toFixed(1) + ',' + hoehe(bisX).toFixed(1));
+    return 'M' + p.join(' L');
+  }
+  var haltX = []; for (var h = 0; h < FERTIG; h++) haltX.push(h * 120 / (FERTIG - 1));
+  var linieGegangen, halte = [];
+  (function aufstiegBauen() {
+    var s = sv('svg', { viewBox: '-3 -3 126 40', preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' });
+    s.appendChild(sv('path', { class: 'rest', d: pfad(120) }));
+    linieGegangen = sv('path', { class: 'gegangen', d: pfad(0) }); s.appendChild(linieGegangen);
+    haltX.forEach(function (x) { var c = sv('ellipse', { class: 'halt', cx: x, cy: hoehe(x), rx: 1.6, ry: 3.4 }); halte.push(c); s.appendChild(c); });
+    aufstieg.insertBefore(s, stufe);
+  })();
+
   function stufeZeigen() {
-    stufe.textContent = schritt <= BEREICHE ? T.bereich + ' ' + schritt + ' ' + T.von + ' ' + BEREICHE : schritt === LISTE ? T.liste : schritt === WELT ? T.welt : T.fertig;
-    leiste.style.setProperty('--teil', Math.min(schritt, FERTIG) / FERTIG);
+    var name = schritt <= BEREICHE ? VB.bereiche()[schritt - 1].name : schritt === LISTE ? T.liste : schritt === WELT ? T.welt : T.fertig;
+    stufe.textContent = '';
+    if (schritt <= BEREICHE) { var b = el('b', '', name); stufe.appendChild(b); stufe.appendChild(document.createTextNode(' · ' + T.bereich + ' ' + schritt + ' ' + T.von + ' ' + BEREICHE)); }
+    else stufe.appendChild(el('b', '', name));
+    var x = haltX[schritt - 1];
+    linieGegangen.setAttribute('d', pfad(x));
+    halte.forEach(function (c, i) { c.classList.toggle('da', i < schritt); });
+    document.documentElement.style.setProperty('--licht', ((schritt - 1) / (FERTIG - 1)).toFixed(3));
   }
 
   function bereichSchirm(b) {
-    var k = el('article', 'karte'), p = PLATZ[b.id] || ['', '', ''];
-    var abzug = el('div', 'abzug'), img = el('img'); img.src = b.bild; img.alt = ''; img.width = 900; img.height = 600; abzug.appendChild(img); k.appendChild(abzug);
-    var foto = el('div', 'foto'); foto.setAttribute('data-vb-foto', b.id); k.appendChild(foto);
-    var h = el('h1', 'name', b.name); h.id = 'titel'; k.appendChild(h);
+    var s = el('section', 'bereich'), p = PLATZ[b.id] || ['', '', ''];
+    var abzug = el('figure', 'abzug'), bild = el('div', 'bild'), img = el('img'); img.src = b.bild; img.alt = ''; img.width = 900; img.height = 900;
+    bild.appendChild(img); abzug.appendChild(bild);
+    var cap = el('figcaption'), h = el('h1', '', b.name); h.id = 'titel'; cap.appendChild(h); abzug.appendChild(cap);
+    s.appendChild(abzug);
+    var foto = el('div', 'foto'); foto.setAttribute('data-vb-foto', b.id); s.appendChild(foto);
+    var k = el('div', 'karte');
     VB.felder.forEach(function (f, i) {
-      var id = 'f-' + f.id, lab = el('label', 'feld'); lab.htmlFor = id;
-      lab.appendChild(el('span', 't', f.titel)); lab.appendChild(el('span', 'h', f.hilfe));
-      var ta = el('textarea'); ta.id = id; ta.rows = 2; ta.maxLength = 280; ta.value = b[f.id] || ''; ta.placeholder = p[i] || '';
-      ta.addEventListener('input', function () { VB.setze(b.id, f.id, ta.value); });
-      k.appendChild(lab); k.appendChild(ta);
+      var id = 'f-' + f.id, z = el('label', 'zeile'); z.htmlFor = id;
+      z.appendChild(el('span', 'frage', f.titel)); z.appendChild(el('span', 'hilfe', f.hilfe));
+      var ta = el('textarea', 'schrift'); ta.id = id; ta.rows = 2; ta.maxLength = 280; ta.value = b[f.id] || ''; ta.placeholder = p[i] || '';
+      ta.addEventListener('input', function () { VB.setze(b.id, f.id, ta.value); wachsen(ta); });
+      z.appendChild(ta); k.appendChild(z);
+      requestAnimationFrame(function () { wachsen(ta); });
     });
-    return k;
+    s.appendChild(k);
+    return s;
   }
+  // Die Linierung wächst mit dem Text, kein Scrollbalken im Feld
+  function wachsen(ta) { ta.style.height = 'auto'; ta.style.height = Math.max(ta.scrollHeight, 64) + 'px'; }
 
   function listeSchirm() {
-    var k = el('article', 'karte karte-liste');
-    var h = el('h1', 'name', T.listeTitel); h.id = 'titel'; k.appendChild(h); k.appendChild(el('p', 'unter', T.listeUnter));
-    var da = VB.liste();
-    if (da.length) {
-      k.appendChild(el('p', 'schon', T.listeSchon));
-      var ol = el('ul', 'schon-liste'); da.forEach(function (e) { ol.appendChild(el('li', '', e.t)); }); k.appendChild(ol);
-    }
+    var k = el('section', 'buchseite');
+    var h = el('h1', '', T.listeTitel); h.id = 'titel'; k.appendChild(h); k.appendChild(el('p', 'unter', T.listeUnter));
+    var ul = el('ul', 'eintraege');
+    VB.liste().forEach(function (e) { var li = el('li'); li.appendChild(el('span', 'kasten')); li.appendChild(el('span', 'schon', e.t)); ul.appendChild(li); });
     T.listePlatz.forEach(function (ph, i) {
-      var inp = el('input', 'eintrag'); inp.type = 'text'; inp.maxLength = VB.listeText; inp.placeholder = ph; inp.setAttribute('aria-label', T.liste + ' ' + (i + 1));
-      inp.addEventListener('input', knopfText); k.appendChild(inp);
+      var li = el('li'); li.appendChild(el('span', 'kasten'));
+      var inp = el('input', 'eintrag schrift'); inp.type = 'text'; inp.maxLength = VB.listeText; inp.placeholder = ph; inp.setAttribute('aria-label', T.liste + ' ' + (i + 1));
+      inp.addEventListener('input', knopfText); li.appendChild(inp); ul.appendChild(li);
     });
+    k.appendChild(ul);
     return k;
   }
   function listeUebernehmen() {
     buehne.querySelectorAll('input.eintrag').forEach(function (i) { if (i.value.trim()) VB.listeNeu(i.value); });
   }
 
+  function handy() {
+    var r = el('span', 'handy'), img = el('img'); img.alt = ''; img.width = 1179; img.height = 2556;
+    r.appendChild(img); r.appendChild(el('span', 'uhr', '7:30')); return r;
+  }
   function weltSchirm() {
-    var k = el('div', 'welten-wahl');
-    var h = el('h1', 'name hell', T.weltTitel); h.id = 'titel'; k.appendChild(h); k.appendChild(el('p', 'unter hell', T.weltUnter));
-    var reihe = el('div', 'reihe');
+    var k = el('section', 'welten-wahl');
+    var kz = el('div', 'kopfzeile'), h = el('h1', '', T.weltTitel); h.id = 'titel'; kz.appendChild(h); kz.appendChild(el('p', 'unter', T.weltUnter)); k.appendChild(kz);
+    var reihe = el('div', 'raeume');
     VB.welten.forEach(function (w) {
-      var a = el('button', 'welt'); a.type = 'button'; a.dataset.welt = w.id;
-      var rahmen = el('span', 'handy'), img = el('img'); img.alt = ''; img.width = 1179; img.height = 2556;
-      img.src = vorschau[w.id] || ''; if (!vorschau[w.id]) rahmen.classList.add('malt');
-      rahmen.appendChild(img); rahmen.appendChild(el('span', 'uhr', '7:30')); a.appendChild(rahmen);
-      a.appendChild(el('span', 'wn', w.name)); a.appendChild(el('span', 'wt', T.welten[w.id]));
-      a.addEventListener('click', function () { try { localStorage.setItem('vb2027-welt', w.id); } catch (e) {} gehe(FERTIG); });
-      reihe.appendChild(a);
+      var raum = el('article', 'raum'); raum.dataset.welt = w.id;
+      raum.appendChild(el('span', 'grund'));
+      var hy = handy(), img = hy.querySelector('img');
+      if (vorschau[w.id]) img.src = vorschau[w.id]; else hy.classList.add('malt');
+      raum.appendChild(hy);
+      var unten = el('div', 'unten'); unten.appendChild(el('h2', '', w.name)); unten.appendChild(el('p', '', T.welten[w.id]));
+      var b = el('button', 'haupt welt', T.waehlen); b.type = 'button'; b.dataset.welt = w.id; b.setAttribute('aria-label', T.waehlen + ': ' + w.name);
+      b.addEventListener('click', function () { try { localStorage.setItem('vb2027-welt', w.id); } catch (e) {} gehe(FERTIG); });
+      unten.appendChild(b); raum.appendChild(unten);
+      reihe.appendChild(raum);
     });
     k.appendChild(reihe);
     malen(reihe);
@@ -126,11 +170,11 @@
 
   function gewaehlt() { var w = VB.welt(); return VB.welten.filter(function (x) { return x.id === w; })[0] || VB.welten[0]; }
   function fertigSchirm() {
-    var w = gewaehlt(), k = el('div', 'fertig');
-    var rahmen = el('span', 'handy gross'), img = el('img'); img.alt = ''; img.width = 1179; img.height = 2556; rahmen.appendChild(img); rahmen.appendChild(el('span', 'uhr', '7:30'));
-    if (vorschau[w.id]) img.src = vorschau[w.id]; else { rahmen.classList.add('malt'); VB.sperrbild(w.id).then(function (b) { vorschau[w.id] = URL.createObjectURL(b); img.src = vorschau[w.id]; rahmen.classList.remove('malt'); }); }
+    var w = gewaehlt(), k = el('section', 'fertig');
+    var rahmen = el('div', 'rahmen'), hy = handy(), img = hy.querySelector('img'); rahmen.appendChild(hy);
+    if (vorschau[w.id]) img.src = vorschau[w.id]; else { hy.classList.add('malt'); VB.sperrbild(w.id).then(function (b) { vorschau[w.id] = URL.createObjectURL(b); img.src = vorschau[w.id]; hy.classList.remove('malt'); }); }
     var text = el('div', 'text');
-    var h = el('h1', 'name hell', T.fertigTitel); h.id = 'titel'; text.appendChild(h); text.appendChild(el('p', 'unter hell', T.fertigUnter));
+    var h = el('h1', '', T.fertigTitel); h.id = 'titel'; text.appendChild(h); text.appendChild(el('p', 'unter', T.fertigUnter));
     var sp = el('button', 'haupt', T.speichern); sp.type = 'button'; sp.id = 'speichern';
     sp.addEventListener('click', function () {
       sp.disabled = true; sp.textContent = T.malt;
@@ -138,10 +182,10 @@
     });
     text.appendChild(sp);
     var neben = el('p', 'neben');
-    var zum = el('a', '', T.zumBoard + ' · ' + w.name); zum.href = w.datei; neben.appendChild(zum);
+    var zum = el('a', '', T.zumBoard); zum.href = w.datei; neben.appendChild(zum);
     var andere = el('button', 'leise', T.andereWelt); andere.type = 'button'; andere.addEventListener('click', function () { gehe(WELT); }); neben.appendChild(andere);
     text.appendChild(neben);
-    text.appendChild(el('p', 'wieder hell', T.wieder));
+    text.appendChild(el('p', 'wieder', T.wieder));
     k.appendChild(rahmen); k.appendChild(text);
     VB.wegSetze({ fertig: true });
     return k;
@@ -159,14 +203,14 @@
     if (schritt === WELT) return weltSchirm();
     return fertigSchirm();
   }
-  function zeigen(richtung) {
+  function zeigen() {
     var alt = buehne.firstElementChild, neu = bauen();
-    neu.classList.add('schirm'); document.body.dataset.schritt = schritt <= BEREICHE ? 'bereich' : schritt === LISTE ? 'liste' : schritt === WELT ? 'welt' : 'fertig';
+    neu.classList.add('schirm');
+    document.body.dataset.schritt = schritt <= BEREICHE ? 'bereich' : schritt === LISTE ? 'liste' : schritt === WELT ? 'welt' : 'fertig';
     if (alt && !ruhig()) {
-      alt.classList.add(richtung < 0 ? 'geht-rechts' : 'geht-links');
-      neu.classList.add(richtung < 0 ? 'kommt-links' : 'kommt-rechts');
-      setTimeout(function () { if (alt.parentNode) alt.remove(); }, 520);
-    } else if (alt) alt.remove();
+      alt.classList.add('geht'); neu.classList.add('kommt');
+      setTimeout(function () { if (alt.parentNode) alt.remove(); }, 440);
+    } else { if (alt) alt.remove(); neu.classList.add('kommt'); }
     buehne.appendChild(neu);
     stufeZeigen();
     vor.hidden = schritt >= WELT; rueck.hidden = schritt === 1 || schritt === FERTIG;
@@ -175,12 +219,11 @@
     window.scrollTo(0, 0);
   }
   function gehe(n) {
-    var r = n < schritt ? -1 : 1;
     schritt = Math.max(1, Math.min(FERTIG, n));
     VB.wegSetze({ schritt: schritt });
-    zeigen(r);
+    zeigen();
   }
   vor.addEventListener('click', function () { if (schritt === LISTE) listeUebernehmen(); gehe(schritt + 1); });
   rueck.addEventListener('click', function () { gehe(schritt - 1); });
-  zeigen(1);
+  zeigen();
 })();
