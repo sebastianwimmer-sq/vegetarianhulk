@@ -14,7 +14,7 @@
     fertigTitel: 'Your year is set.', fertigUnter: 'Save the lock screen. On the iPhone: open the image, Share, Use as Wallpaper.',
     speichern: 'Save lock screen', zumBoard: 'Open your board', andereWelt: 'Other world', waehlen: 'Hang it here',
     wieder: 'Come back when you have done something. Then you tick it off on your board.',
-    leer: 'still open', schritt: 'Step', liste: 'Bucket List', welt: 'World', fertig: 'Done'
+    leer: 'still open', schritt: 'Step', liste: 'Bucket List', welt: 'World', fertig: 'Arrived'
   } : {
     bereich: 'Bereich', von: 'von', weiter: 'Weiter', zurueck: 'Zurück', ueberspringen: 'Überspringen',
     listeTitel: 'Was willst du 2027 erleben?', listeUnter: 'Dinge, die du einmal machen willst. Du hakst sie ab, wenn es passiert ist.',
@@ -25,7 +25,7 @@
     fertigTitel: 'Dein Jahr steht.', fertigUnter: 'Speicher das Sperrbild. Auf dem iPhone: Bild öffnen, Teilen, Als Hintergrund.',
     speichern: 'Sperrbild speichern', zumBoard: 'Zu deinem Board', andereWelt: 'Andere Welt', waehlen: 'Hier aufhängen',
     wieder: 'Komm wieder, wenn du etwas geschafft hast. Dann hakst du es auf deinem Board ab.',
-    leer: 'noch offen', schritt: 'Schritt', liste: 'Bucket List', welt: 'Welt', fertig: 'Fertig'
+    leer: 'noch offen', schritt: 'Schritt', liste: 'Bucket List', welt: 'Welt', fertig: 'Angekommen'
   };
   // Beispiele als graue Platzhalter (Plan: „Beispiel als grauer Platzhalter“), nie als vorausgefüllter Text
   var PLATZ = EN ? {
@@ -58,7 +58,13 @@
 
   if (VB.nurLesen()) { location.replace('./'); return; }
   if (VB.istBeispiel()) VB.leeren();   // der Weg beginnt mit einem eigenen, leeren Board; das Beispiel steht nur als Platzhalter da
+  var IDS = VB.welten.map(function (w) { return w.id; });
+  var frage = (location.search.match(/[?&]welt=([a-z]+)/) || [])[1];
+  if (frage && IDS.indexOf(frage) >= 0) { try { localStorage.setItem('vb2027-welt', frage); } catch (e) {} }
+  function weltId() { var w = VB.welt(); return IDS.indexOf(w) >= 0 ? w : 'huette'; }
+  document.documentElement.dataset.welt = weltId();
   var schritt = VB.weg().schritt || 1;
+  if (schritt === WELT) schritt = FERTIG;   // die Welt wird jetzt am Start gewählt; ein alter Stand auf Schritt 8 geht zum Ende
 
   // Höhe auf der Spur bei x (linear zwischen den Messpunkten)
   function hoehe(x) {
@@ -77,27 +83,36 @@
     s.appendChild(sv('path', { class: 'rest', d: pfad(120) }));
     linieGegangen = sv('path', { class: 'gegangen', d: pfad(0) }); s.appendChild(linieGegangen);
     haltX.forEach(function (x) { var c = sv('ellipse', { class: 'halt', cx: x, cy: hoehe(x), rx: 1.6, ry: 3.4 }); halte.push(c); s.appendChild(c); });
-    aufstieg.insertBefore(s, stufe);
+    s.classList.add('nur-nebel'); aufstieg.insertBefore(s, stufe);
+    // Hütte: eine Leiste mit Nägeln, an jedem hängt der Abzug, sobald der Bereich dran war
+    var wand = el('ol', 'naegel nur-huette'); wand.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < FERTIG; i++) { var li = el('li'); if (i < BEREICHE) { var im = el('img'); im.alt = ''; im.src = VB.bereiche()[i].bild; li.appendChild(im); } else li.className = i === LISTE - 1 ? 'zettel' : 'ziel'; wand.appendChild(li); }
+    aufstieg.insertBefore(wand, stufe);
+    // Gipfelbuch: Registerreiter am Seitenrand, der aktuelle steht vor
+    var reiter = el('ol', 'reiter nur-buch'); reiter.setAttribute('aria-hidden', 'true');
+    for (var j = 0; j < FERTIG; j++) reiter.appendChild(el('li'));
+    aufstieg.insertBefore(reiter, stufe);
   })();
 
   function stufeZeigen() {
     var name = schritt <= BEREICHE ? VB.bereiche()[schritt - 1].name : schritt === LISTE ? T.liste : schritt === WELT ? T.welt : T.fertig;
-    stufe.textContent = '';
-    if (schritt <= BEREICHE) { var b = el('b', '', name); stufe.appendChild(b); stufe.appendChild(document.createTextNode(' · ' + T.bereich + ' ' + schritt + ' ' + T.von + ' ' + BEREICHE)); }
-    else stufe.appendChild(el('b', '', name));
+    stufe.textContent = name;
+    if (schritt <= BEREICHE) stufe.appendChild(el('span', 'unsichtbar', ', ' + T.bereich + ' ' + schritt + ' ' + T.von + ' ' + BEREICHE));
     var x = haltX[schritt - 1];
+    document.documentElement.style.setProperty('--p', (x / 120).toFixed(3));
     linieGegangen.setAttribute('d', pfad(x));
-    halte.forEach(function (c, i) { c.classList.toggle('da', i < schritt); });
-    document.documentElement.style.setProperty('--licht', ((schritt - 1) / (FERTIG - 1)).toFixed(3));
+    halte.forEach(function (c, i) { c.classList.toggle('da', i < schritt - 1); c.classList.toggle('jetzt', i === schritt - 1); });
+    [].forEach.call(aufstieg.querySelectorAll('.naegel li,.reiter li'), function (li, i) { li.classList.toggle('da', i < schritt - 1); li.classList.toggle('jetzt', i === schritt - 1); });
+    document.documentElement.style.setProperty('--licht', (schritt / FERTIG).toFixed(3));
   }
 
   function bereichSchirm(b) {
     var s = el('section', 'bereich'), p = PLATZ[b.id] || ['', '', ''];
     var abzug = el('figure', 'abzug'), bild = el('div', 'bild'), img = el('img'); img.src = b.bild; img.alt = ''; img.width = 900; img.height = 900;
     bild.appendChild(img); abzug.appendChild(bild);
-    var cap = el('figcaption'), h = el('h1', '', b.name); h.id = 'titel'; cap.appendChild(h); abzug.appendChild(cap);
-    s.appendChild(abzug);
-    var foto = el('div', 'foto'); foto.setAttribute('data-vb-foto', b.id); s.appendChild(foto);
+    var cap = el('figcaption'), h = el('h1', '', b.name); h.id = 'titel'; cap.appendChild(h);
+    var foto = el('div', 'foto'); foto.setAttribute('data-vb-foto', b.id); cap.appendChild(foto);
+    abzug.appendChild(cap); s.appendChild(abzug);
     var k = el('div', 'karte');
     VB.felder.forEach(function (f, i) {
       var id = 'f-' + f.id, z = el('label', 'zeile'); z.htmlFor = id;
@@ -108,7 +123,16 @@
       requestAnimationFrame(function () { wachsen(ta); });
     });
     s.appendChild(k);
+    abstandHalten(s);
     return s;
+  }
+  // Die Karte beginnt dort, wo der Abzug endet, gemessen statt geschätzt (Titel und Foto-Zeile sind je Bereich verschieden lang)
+  var BREIT = window.matchMedia('(min-width: 900px)');
+  function abstandHalten(s) {
+    var a = s.querySelector('.abzug'), k = s.querySelector('.karte');
+    function setzen() { if (!s.isConnected) return; k.style.paddingTop = BREIT.matches ? '' : Math.max(40, a.offsetTop + a.offsetHeight - k.offsetTop + 20) + 'px'; }
+    requestAnimationFrame(setzen); if (document.fonts) document.fonts.ready.then(setzen);
+    if (window.ResizeObserver) new ResizeObserver(setzen).observe(a);
   }
   // Die Linierung wächst mit dem Text, kein Scrollbalken im Feld
   function wachsen(ta) { ta.style.height = 'auto'; ta.style.height = Math.max(ta.scrollHeight, 64) + 'px'; }
@@ -146,7 +170,7 @@
       raum.appendChild(hy);
       var unten = el('div', 'unten'); unten.appendChild(el('h2', '', w.name)); unten.appendChild(el('p', '', T.welten[w.id]));
       var b = el('button', 'haupt welt', T.waehlen); b.type = 'button'; b.dataset.welt = w.id; b.setAttribute('aria-label', T.waehlen + ': ' + w.name);
-      b.addEventListener('click', function () { try { localStorage.setItem('vb2027-welt', w.id); } catch (e) {} gehe(FERTIG); });
+      b.addEventListener('click', function () { try { localStorage.setItem('vb2027-welt', w.id); } catch (e) {} document.documentElement.dataset.welt = w.id; gehe(FERTIG); });
       unten.appendChild(b); raum.appendChild(unten);
       reihe.appendChild(raum);
     });
@@ -171,7 +195,11 @@
   function gewaehlt() { var w = VB.welt(); return VB.welten.filter(function (x) { return x.id === w; })[0] || VB.welten[0]; }
   function fertigSchirm() {
     var w = gewaehlt(), k = el('section', 'fertig');
-    var rahmen = el('div', 'rahmen'), hy = handy(), img = hy.querySelector('img'); rahmen.appendChild(hy);
+    var rahmen = el('div', 'rahmen'), hy = handy(), img = hy.querySelector('img');
+    rahmen.appendChild(el('span', 'sonnenball nur-nebel'));
+    var cluster = el('span', 'cluster nur-huette'); VB.bereiche().forEach(function (b, i) { var a = el('span', 'mini'), m = el('img'); m.alt = ''; m.src = b.bild; a.style.setProperty('--i', i); a.appendChild(m); cluster.appendChild(a); }); rahmen.appendChild(cluster);
+    rahmen.appendChild(hy);
+    rahmen.appendChild(el('span', 'stempel-gross nur-buch', '2027'));
     if (vorschau[w.id]) img.src = vorschau[w.id]; else { hy.classList.add('malt'); VB.sperrbild(w.id).then(function (b) { vorschau[w.id] = URL.createObjectURL(b); img.src = vorschau[w.id]; hy.classList.remove('malt'); }); }
     var text = el('div', 'text');
     var h = el('h1', '', T.fertigTitel); h.id = 'titel'; text.appendChild(h); text.appendChild(el('p', 'unter', T.fertigUnter));
@@ -223,7 +251,7 @@
     VB.wegSetze({ schritt: schritt });
     zeigen();
   }
-  vor.addEventListener('click', function () { if (schritt === LISTE) listeUebernehmen(); gehe(schritt + 1); });
-  rueck.addEventListener('click', function () { gehe(schritt - 1); });
+  vor.addEventListener('click', function () { if (schritt === LISTE) { listeUebernehmen(); gehe(FERTIG); } else gehe(schritt + 1); });
+  rueck.addEventListener('click', function () { gehe(schritt === FERTIG || schritt === WELT ? LISTE : schritt - 1); });
   zeigen();
 })();

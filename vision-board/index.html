@@ -36,7 +36,7 @@ h1{font-family:var(--display);font-weight:500;font-size:clamp(48px,8vw,112px);li
 h1 em{font-style:normal;color:var(--akzent);font-variant-numeric:lining-nums}
 .unter{margin-top:18px;max-width:46ch;font-size:clamp(17px,1.2vw,20px);color:#e2ddd1}
 .los{margin-top:30px}
-.held{min-height:calc(100svh - 58px - clamp(36px,7vw,96px));display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}
+.held{padding-bottom:40px}
 .los .knopf{min-height:56px;padding:0 28px;font-size:18px}
 .knopf{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:6px;background:var(--akzent);color:#17120a;font-weight:600;text-decoration:none;box-shadow:0 14px 30px -14px rgba(233,201,138,.7);transition:transform .3s var(--ease)}
 .knopf:hover{transform:translateY(-2px)}.knopf:focus-visible,.welt:focus-visible{outline:2px solid var(--akzent);outline-offset:4px}
@@ -83,18 +83,42 @@ body{background:transparent}
 .los .knopf{color:#1c1208;background:#f0a35e linear-gradient(180deg,#ffd3a1,#f0a35e 62%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 1px rgba(0,0,0,.3),0 16px 30px -14px rgba(240,140,60,.75)}
 .los .knopf{white-space:nowrap;font-size:clamp(15.5px,4.4vw,18px);padding:0 clamp(18px,5vw,28px)}
 .los .knopf:active{transform:translateY(1px) scale(.99)}
-@media (min-width:900px){
-  .held{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:auto auto auto auto;column-gap:clamp(30px,5vw,80px);align-content:center}
-  .held>*:not(.stapel){grid-column:1}
-  .stapel{grid-column:2;grid-row:1/span 4;align-self:center;height:min(46vh,420px);max-width:none;margin:0}
-  .stapel figure{width:min(15vw,240px);padding:10px 10px 36px}
-}
 @media (max-height:620px) and (max-width:899px){.stapel{height:118px;margin-bottom:12px}.stapel figure{width:92px}}
 @media (prefers-reduced-motion:no-preference){
   .stapel figure{animation:abzug-hin .9s cubic-bezier(.16,1,.3,1) both}
   .stapel figure:nth-child(2){animation-delay:.12s}.stapel figure:nth-child(3){animation-delay:.22s}
   @keyframes abzug-hin{from{opacity:0;transform:translateY(-26px) rotate(-6deg)}}
 }
+
+/* Start = erster Blick in die drei Welten (vereinbart 09.12.); die Wahl ist der erste Klick des Wegs */
+.zimmer-reihe{display:grid;gap:14px;margin-top:clamp(18px,4vw,30px)}
+.zimmer{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:6px;padding:18px;height:min(60svh,470px);border-radius:6px;overflow:clip;isolation:isolate;color:#f6efe3;text-decoration:none;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 60px -26px #000;transition:transform .5s var(--ease)}
+.zimmer .grund{position:absolute;inset:-8px;z-index:-2;background-size:cover;background-position:center;transition:transform 1.2s var(--ease)}
+.zimmer::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 45%,rgba(6,8,10,.72) 88%)}
+.zimmer[data-welt="huette"] .grund{background-image:url(bild/wand.webp);background-position:20% 50%}
+.zimmer[data-welt="nebel"] .grund{background-image:url(bild/morgen.webp);background-position:24% 62%}
+.zimmer[data-welt="buch"] .grund{background:#0f2918 url(material/leinen-tief.webp) 0 0/380px}
+.zimmer .dinge{position:absolute;inset:0;z-index:-1}
+.zimmer .dinge img{position:absolute;height:auto;object-fit:cover}
+.zimmer[data-welt="huette"] .dinge img{width:29%;aspect-ratio:1;padding:5px 5px 16px;background:#f7f2e8;box-shadow:0 12px 18px -8px rgba(0,0,0,.75)}
+.zimmer[data-welt="huette"] .dinge img:nth-child(1){left:10%;top:12%;rotate:-6deg}.zimmer[data-welt="huette"] .dinge img:nth-child(2){left:38%;top:7%;rotate:3deg}.zimmer[data-welt="huette"] .dinge img:nth-child(3){left:64%;top:15%;rotate:-2deg}
+.zimmer[data-welt="nebel"] .dinge img{width:34%;aspect-ratio:4/5;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 30px 40px -20px #000}
+.zimmer[data-welt="nebel"] .dinge img:nth-child(1){left:12%;top:10%}.zimmer[data-welt="nebel"] .dinge img:nth-child(2){left:52%;top:20%}.zimmer[data-welt="nebel"] .dinge img:nth-child(3){display:none}
+.zimmer[data-welt="buch"] .dinge::before{content:"Mein Jahr 2027";position:absolute;left:50%;top:8%;width:46%;aspect-ratio:3/4;translate:-50% 0;rotate:-4deg;display:grid;place-items:center;text-align:center;padding:12px;
+  font:500 clamp(18px,4.6vw,26px)/1.1 var(--display);color:#c9b67e;text-shadow:0 -1px 0 rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.12);
+  background:#173a24 url(material/leinen-buch.webp) center/300px;border-radius:3px 8px 8px 3px;box-shadow:inset 10px 0 12px -8px rgba(0,0,0,.6),6px 8px 0 -3px #e9dfc6,0 30px 40px -18px #000}
+.zimmer[data-welt="buch"] .dinge img{display:none}
+.zimmer .zname{font:500 clamp(30px,7vw,40px)/1 var(--display)}
+.zimmer .zline{max-width:32ch;font-size:14.5px;color:#e4ddd0}
+.zimmer .ztun{position:relative;margin-top:8px;display:inline-flex;align-items:center;height:46px;padding:0 16px 0 32px;margin-right:22px;
+  font:700 16px/1 var(--text);color:#15120a;background:#f3c623;background-image:linear-gradient(180deg,rgba(255,255,255,.28),transparent 40%,rgba(0,0,0,.06)),radial-gradient(circle at 15px 50%,#c8201c 0 5px,#fff4d6 5.5px 7.5px,transparent 8px);
+  border-radius:2px 0 0 2px;box-shadow:inset 0 -2px 0 rgba(120,90,0,.35),0 12px 18px -10px rgba(0,0,0,.7)}
+.zimmer .ztun::after{content:"";position:absolute;top:0;right:-20px;width:21px;height:100%;background:#f3c623 linear-gradient(180deg,rgba(255,255,255,.28),transparent 40%,rgba(0,0,0,.06));clip-path:polygon(0 0,100% 50%,0 100%)}
+.zimmer:hover .grund{transform:scale(1.04)}.zimmer:hover .ztun{transform:translateX(3px)}
+.zimmer:focus-visible{outline:2px solid #fff3df;outline-offset:4px}
+@media (min-width:900px){.zimmer-reihe{grid-template-columns:repeat(3,minmax(0,1fr))}.zimmer{height:min(58vh,520px)}}
+@media (prefers-reduced-motion:no-preference){.zimmer{animation:zimmer-rein .9s var(--ease) both}.zimmer:nth-child(2){animation-delay:.08s}.zimmer:nth-child(3){animation-delay:.16s}@keyframes zimmer-rein{from{opacity:0;transform:translateY(24px)}}}
 </style>
 <!-- SPRACHE:KOPF -->
 <link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/vision-board/">
@@ -110,10 +134,13 @@ body{background:transparent}
 </header>
 <main>
   <div class="held">
-  <div class="stapel" aria-hidden="true"><figure><img src="bild/berg.webp" alt="" width="300" height="300" decoding="async"></figure><figure><img src="bild/menschen.webp" alt="" width="300" height="300" decoding="async"></figure><figure><img src="bild/orte.webp" alt="" width="300" height="300" decoding="async"></figure></div>
   <h1>Mein Jahr <em>2027</em></h1>
-  <p class="unter">Sechs Bereiche, je ein Wunsch, was dich bremst und was du dann tust. Am Ende hast du dein Sperrbild.</p>
-  <p class="los"><a class="knopf" id="los" href="weg.html">Los, dein Jahr in 10 Minuten</a></p>
+  <p class="unter">Sechs Bereiche, je ein Wunsch, was dich bremst und was du dann tust. Am Ende hast du dein Sperrbild. Such dir aus, wo dein Jahr hängen soll.</p>
+  <nav class="zimmer-reihe" aria-label="Welten">
+<a class="zimmer" data-welt="huette" href="weg.html?welt=huette"><span class="grund"></span><span class="dinge" aria-hidden="true"><img src="bild/berg.webp" alt="" width="300" height="300" decoding="async"><img src="bild/menschen.webp" alt="" width="300" height="300" decoding="async"><img src="bild/orte.webp" alt="" width="300" height="300" decoding="async"></span><span class="zname">Hüttenwand</span><span class="zline">Abzüge an der Holzwand, auf der Rückseite dein Plan</span><span class="ztun">Hier beginnen</span></a>
+<a class="zimmer" data-welt="nebel" href="weg.html?welt=nebel"><span class="grund"></span><span class="dinge" aria-hidden="true"><img src="bild/berg.webp" alt="" width="300" height="300" decoding="async"><img src="bild/orte.webp" alt="" width="300" height="300" decoding="async"><img src="bild/glaube.webp" alt="" width="300" height="300" decoding="async"></span><span class="zname">Nebelmeer</span><span class="zline">Bilder über dem Tal, mit jedem Bereich wird es heller</span><span class="ztun">Hier beginnen</span></a>
+<a class="zimmer" data-welt="buch" href="weg.html?welt=buch"><span class="grund"></span><span class="dinge" aria-hidden="true"><img src="bild/berg.webp" alt="" width="300" height="300" decoding="async"><img src="bild/orte.webp" alt="" width="300" height="300" decoding="async"><img src="bild/glaube.webp" alt="" width="300" height="300" decoding="async"></span><span class="zname">Gipfelbuch</span><span class="zline">Ein Leinenbuch, eine Seite je Bereich, ein Stempel am Ende</span><span class="ztun">Hier beginnen</span></a>
+  </nav>
   <p class="hinweis">Dein Board bleibt auf diesem Gerät. Niemand außer dir sieht es, solange du keinen eigenen Link teilst.</p>
   </div>
   <p class="vh-fuss"><a href="/">vegetarianhulk.de</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html#vision-board">Datenschutz</a><br>Die Bildwelten der drei Welten sind mit KI erstellt (Higgsfield).</p>

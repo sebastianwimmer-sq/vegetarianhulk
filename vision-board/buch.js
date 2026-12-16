@@ -35,6 +35,7 @@
   function aufschlagen(){buch.classList.remove('zu');buch.classList.add('offen');document.getElementById('deckel').inert=true;document.getElementById('steuer').hidden=false;
     setTimeout(function(){var b=rechts.querySelector('button');if(b)b.focus({preventScroll:true});},ruhig?0:1300);}
   document.getElementById('auf').addEventListener('click',aufschlagen);
+  if(VB.weg&&VB.weg().fertig)aufschlagen();   // wer den Weg gegangen ist, kommt zu seinem offenen Buch zurück, nicht zum Deckel
 
   /* Umblättern: ein echtes Blatt dreht sich um den Bund */
   function blaettern(ziel){
