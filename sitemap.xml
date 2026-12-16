@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://vegetarianhulk.de/datenschutz.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
@@ -142,6 +142,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/partner-picks/"/>
   </url>
   <url>
+    <loc>https://vegetarianhulk.de/en/vision-board/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/vision-board/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/vision-board/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/vision-board/"/>
+  </url>
+  <url>
+    <loc>https://vegetarianhulk.de/en/vision-board/buch.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/en/vision-board/buch.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/vision-board/buch.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/en/vision-board/buch.html"/>
+  </url>
+  <url>
+    <loc>https://vegetarianhulk.de/en/vision-board/huette.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/en/vision-board/huette.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/vision-board/huette.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/en/vision-board/huette.html"/>
+  </url>
+  <url>
+    <loc>https://vegetarianhulk.de/en/vision-board/nebel.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/en/vision-board/nebel.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/vision-board/nebel.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/en/vision-board/nebel.html"/>
+  </url>
+  <url>
     <loc>https://vegetarianhulk.de/impressum.html</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.3</priority>
@@ -241,6 +273,38 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/touren/wendelstein/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/hikes/wendelstein/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/touren/wendelstein/"/>
+  </url>
+  <url>
+    <loc>https://vegetarianhulk.de/vision-board/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/vision-board/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/vision-board/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/vision-board/"/>
+  </url>
+  <url>
+    <loc>https://vegetarianhulk.de/vision-board/buch.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/vision-board/buch.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/vision-board/buch.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/vision-board/buch.html"/>
+  </url>
+  <url>
+    <loc>https://vegetarianhulk.de/vision-board/huette.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/vision-board/huette.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/vision-board/huette.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/vision-board/huette.html"/>
+  </url>
+  <url>
+    <loc>https://vegetarianhulk.de/vision-board/nebel.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/vision-board/nebel.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/vision-board/nebel.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/vision-board/nebel.html"/>
   </url>
   <url>
     <loc>https://vegetarianhulk.de/weihnachtsmarkt/</loc>
