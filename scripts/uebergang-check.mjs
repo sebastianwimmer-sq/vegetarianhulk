@@ -83,8 +83,8 @@ pruefen('Fellhorn -> zurueck zur Liste', await lesen(), 'runter', 'tour-fellhorn
 
 // 3) Pin-Kachel -> Tourseite
 await seite.waitForTimeout(700);
-await Promise.all([seite.waitForURL('**/touren/wendelstein/'), seite.locator('a.tk-pin[href="/touren/wendelstein/"]').click()]);
-pruefen('Pin -> Wendelstein', await lesen(), 'hoch', 'tour-wendelstein');
+await Promise.all([seite.waitForURL('**/touren/hochalm-heutal/'), seite.locator('a.tk-pin[href="/touren/hochalm-heutal/"]').click()]);
+pruefen('Pin -> Hochalm', await lesen(), 'hoch', 'tour-hochalm-heutal');
 
 // 4) gleiche Ebene ueber die Nav
 await seite.waitForTimeout(700);

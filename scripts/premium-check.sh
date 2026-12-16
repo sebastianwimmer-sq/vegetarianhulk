@@ -89,6 +89,8 @@ titel "Statisch (Sekunden)"
 lauf "Design-Kodex: Radien"          python3 scripts/kodex-radien.py --pruefen
 # 05.12.2026: hoehenmeter-check horchte im WLAN (jobradar-wache); Testserver nur auf 127.0.0.1, Pfad im Baum. Tor aus kit-build (origin/main).
 lauf "Testserver nur lokal"           node "$HOME/.s2s-wachen/kit-build/server-lokal-check.mjs" scripts
+# Neue Seite nur nach Sebis Abnahme (10.12.2026: Vision Board ging fast ohne seine Abnahme live). Register kit-build/abnahmen.json.
+lauf "Abnahme neuer Seiten"          python3 "$HOME/.s2s-wachen/kit-build/abnahme-tor.py" seiten "$PWD" --bereich vh
 lauf "Schild-Material"               python3 scripts/schild-check.py
 lauf "Erklaer-Fussnoten"             python3 scripts/text-check.py
 lauf "Text (Fixtures)"               python3 scripts/text-check.py --selbsttest
@@ -119,6 +121,7 @@ lauf "Marken-Signale fuer die Suche" python3 scripts/seo-check.py
 lauf "Marken-Signale (Fixtures)"      python3 scripts/seo-check.py --selbsttest
 lauf "Produktliste & Affiliate-Tags" node scripts/produkte-sync.mjs --pruefen
 lauf "Touren gegen die Spec"         node scripts/tour-check.mjs --alle
+lauf "Hub-Zeilen mit Profil"        python3 scripts/hub-profil.py --pruefen
 lauf "Tore selbst (Fixtures)"        ./scripts/tour-check-fixtures.sh
 lauf "E-Mail-Vorlagen"               node scripts/mail-check.mjs --selbsttest
 lauf "Sicherungs-Werkzeug"           ./scripts/sicherung.sh --selbsttest

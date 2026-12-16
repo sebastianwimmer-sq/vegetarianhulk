@@ -263,7 +263,12 @@
   filter: var(--schild-schatten-hover); }
 @media (max-width: 760px) {
   .tk-row__head { grid-template-columns: 72px 1fr; padding-right: 14px; }
-  .tk-row__side { display: none; }
+  /* Mini-Profil auch am Handy (e0 16.12.2026, Sebi: „je nach Performance du entscheiden“): die SVGs liegen
+     inline im HTML und werden auch versteckt geladen, Anzeigen kostet 0 Byte; gemessen gedrosselt (1,6 Mbit/s,
+     kalter Cache) LCP gleich, Zeile +25 px. Darum unter den Namen statt daneben, Chevron bleibt. */
+  .tk-row__side { grid-column: 2; justify-content: space-between; margin-top: 4px; }
+  .tk-row__profile { width: 104px; height: 26px; }
+  .tk-row__go { display: none; } /* ohne eigenen Stil kaum lesbar auf Creme; die ganze Zeile ist der Knopf */
   .tk-row__detail { padding-left: 16px; grid-template-columns: 1fr; }
   .tk-row__meta p { white-space: normal; }
 }
@@ -400,18 +405,18 @@
   </div>
 
   <!-- PINNED: zuletzt gegangene Tour -->
-  <a class="tk-pin tk-wide st st3" href="/touren/wendelstein/" aria-label="Wendelstein — zuletzt gegangen, ganze Tour ansehen">
+  <a class="tk-pin tk-wide st st3" href="/touren/hochalm-heutal/" aria-label="Hochalm im Heutal — zuletzt gegangen, ganze Tour ansehen">
     <div class="tk-pin__body">
-      <span class="tk-pin__badge">Zuletzt gegangen<span class="hsep" aria-hidden="true"></span>04.10.</span>
-      <h2>Wendelstein <span>1.838 m</span></h2>
-      <p class="tk-pin__tag">Froh, auf über 1.800 Meter gewesen zu sein</p>
-      <p class="tk-pin__note">„Das Gipfelbuch liegt etwas versteckt in 'ner Kapelle."</p>
+      <span class="tk-pin__badge">Zuletzt gegangen<span class="hsep" aria-hidden="true"></span>12.12.</span>
+      <h2>Hochalm <span>aus dem Heutal</span></h2>
+      <p class="tk-pin__tag">Auf zwei Dritteln umgekehrt</p>
+      <p class="tk-pin__note">„Fast bis zur Hüfte im Schnee gestanden.“</p>
       <div class="tk-pin__facts">
-        <span>826 hm</span><i>·</i><span>13,32 km</span><i>·</i><span>5:05 h</span><i>·</i><span>T2</span>
+        <span>331 hm</span><i>·</i><span>4,37 km</span><i>·</i><span>umgekehrt</span>
       </div>
-      <span class="tk-pin__cta">→ Ganze Tour: Karte, Höhenprofil, Notiz</span>
+      <span class="tk-pin__cta">→ Ganze Tour: Notiz, Winterweg, Fotos</span>
     </div>
-    <div class="tk-pin__photo" style="view-transition-name: tour-wendelstein"><img srcset="/touren/wendelstein/gipfelkreuz-640.jpg 480w, /touren/wendelstein/gipfelkreuz.jpg 1050w" sizes="(max-width: 860px) 92vw, 34vw" src="/touren/wendelstein/gipfelkreuz.jpg" width="1050" height="1400" alt="Das hölzerne Gipfelkreuz am Wendelstein vor blauem Himmel, unten das Voralpenland." loading="eager" fetchpriority="high"></div>
+    <div class="tk-pin__photo" style="view-transition-name: tour-hochalm-heutal"><img srcset="/touren/hochalm-heutal/spur-640.jpg 394w, /touren/hochalm-heutal/spur.jpg 844w" sizes="(max-width: 860px) 92vw, 34vw" src="/touren/hochalm-heutal/spur.jpg" width="844" height="1125" alt="Eine einzelne Fußspur im tiefen Neuschnee zwischen verschneiten Fichten." loading="eager"></div>
   </a>
 
   <!-- TOOLBAR -->
@@ -444,13 +449,48 @@
         <option value="hm">Meiste Höhenmeter</option>
       </select>
     </div>
-    <span class="tk-count" aria-live="polite"><b id="tkCount">13</b> Touren</span>
+    <span class="tk-count" aria-live="polite"><b id="tkCount">14</b> Touren</span>
   </div>
 
   <!-- FORUM-LISTE -->
   <ol class="tk-list tk-wide" id="tkList">
 
     <!-- Kneifelspitze (gegangen) -->
+    <li class="tk-row rv" data-name="hochalm-heutal hochalm hoch alm heutal unken sonntagshorn winterwanderung neuschnee salzburg chiemgau" data-region="chiemgau" data-diff="2" data-thm="331" data-date="20261212" style="--d: 0ms">
+      <button class="tk-row__head" type="button" aria-expanded="false">
+        <span class="tk-row__eng"><img width="844" height="1125" srcset="/touren/hochalm-heutal/spur-640.jpg 394w, /touren/hochalm-heutal/spur.jpg 844w" sizes="220px" src="/touren/hochalm-heutal/spur.jpg" alt="" loading="lazy"></span>
+        <span class="tk-row__main">
+          <span class="tk-row__top">
+            <span class="tk-row__name">Hochalm</span><span class="tk-row__alt">aus dem Heutal</span>
+            <span class="tk-badge-gone">Gegangen 12.12.</span>
+          </span>
+          <span class="tk-row__tag">Auf zwei Dritteln umgekehrt</span>
+          <span class="tk-row__facts">
+            <span>331 hm</span><i>·</i><span>4,37 km</span><i>·</i><span>1:57 h</span>
+            <span class="tk-region">Chiemgau</span>
+            <span class="tk-dots" title="mittel"><b class="on"></b><b class="on"></b><b></b></span>
+          </span>
+        </span>
+        <span class="tk-row__side">
+          <svg class="tk-row__profile" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><path class="pfill" d="M0.0,30.4 L4.1,29.0 L8.0,27.6 L12.1,26.4 L15.9,24.9 L20.0,23.4 L23.9,21.5 L28.0,19.1 L31.9,17.5 L36.0,16.0 L39.8,14.2 L43.9,12.0 L47.8,10.8 L51.9,9.6 L55.7,7.1 L60.1,4.1 L64.3,3.2 L68.1,3.0 L72.2,6.4 L76.1,9.1 L80.2,13.7 L84.0,16.5 L88.1,18.7 L92.0,20.2 L96.1,22.5 L100.0,24.0 L104.1,25.6 L107.9,27.3 L112.0,28.5 L116.2,29.6 L120.0,31.0 L120,34 L0,34 Z"/><path class="pline" d="M0.0,30.4 L4.1,29.0 L8.0,27.6 L12.1,26.4 L15.9,24.9 L20.0,23.4 L23.9,21.5 L28.0,19.1 L31.9,17.5 L36.0,16.0 L39.8,14.2 L43.9,12.0 L47.8,10.8 L51.9,9.6 L55.7,7.1 L60.1,4.1 L64.3,3.2 L68.1,3.0 L72.2,6.4 L76.1,9.1 L80.2,13.7 L84.0,16.5 L88.1,18.7 L92.0,20.2 L96.1,22.5 L100.0,24.0 L104.1,25.6 L107.9,27.3 L112.0,28.5 L116.2,29.6 L120.0,31.0"/></svg>
+          <span class="tk-row__go">Ansehen</span>
+        </span>
+      </button>
+      <div class="tk-row__panel"><div class="tk-row__panelin">
+        <div class="tk-row__detail">
+          <p class="tk-row__desc">Aus dem Heutal bei Unken nach Neuschnee auf dem Tourenski-Weg, ohne Spur, teils bis zur Hüfte im Schnee &mdash; auf zwei Dritteln umgekehrt. Zu Fuß empfohlen ist der Winterweg über die Rodelbahn.
+          <strong>die ganze Runde liest du auf der Tour-Seite.</strong></p>
+          <div class="tk-row__meta">
+            <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.3 7-11a7 7 0 0 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg> Start: Heutal bei Unken (Salzburg)</p>
+            <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 20 9 8l4 7 3-5 5 10z"/></svg> Einkehr: Jausenstation Hochalm, auch im Winter</p>
+          </div>
+          <div class="tk-row__links">
+            <a class="tk-minibtn tk-minibtn--gelb" href="/touren/hochalm-heutal/">→ Ganze Tour ansehen</a>
+            <a class="tk-minibtn" href="https://www.google.com/maps/search/Heutal+Unken" target="_blank" rel="noopener">Startpunkt in Maps</a>
+          </div>
+        </div>
+      </div></div>
+    </li>
     <li class="tk-row rv" data-name="wendelstein wendel stein sudelfeld bayrischzell wendelsteinhaus kapelle mangfallgebirge" data-region="mangfall" data-diff="2" data-thm="826" data-date="20261004" style="--d: 0ms">
       <button class="tk-row__head" type="button" aria-expanded="false">
         <span class="tk-row__eng"><img width="1050" height="1400" srcset="/touren/wendelstein/gipfelkreuz-640.jpg 480w, /touren/wendelstein/gipfelkreuz.jpg 1050w" sizes="220px" src="/touren/wendelstein/gipfelkreuz.jpg" alt="" loading="lazy"></span>
@@ -461,7 +501,7 @@
           </span>
           <span class="tk-row__tag">Froh, auf über 1.800 Meter gewesen zu sein</span>
           <span class="tk-row__facts">
-            <span>826 hm</span><i>·</i><span>13,32 km</span><i>·</i><span>5:05 h</span>
+            <span>826 hm</span><i>·</i><span>12,38 km</span><i>·</i><span>5:05 h</span>
             <span class="tk-region">Mangfallgebirge</span>
             <span class="tk-dots" title="mittel"><b class="on"></b><b class="on"></b><b></b></span>
           </span>
@@ -496,7 +536,7 @@
           </span>
           <span class="tk-row__tag">Geplant war das Halsköpfl</span>
           <span class="tk-row__facts">
-            <span>1.039 hm</span><i>·</i><span>13,51 km</span><i>·</i><span>5:12 h</span>
+            <span>1.039 hm</span><i>·</i><span>11,58 km</span><i>·</i><span>5:12 h</span>
             <span class="tk-region">Berchtesgaden</span>
             <span class="tk-dots" title="schwer"><b class="on"></b><b class="on"></b><b class="on"></b></span>
           </span>
@@ -531,7 +571,7 @@
           </span>
           <span class="tk-row__tag">Eigentlich war nur die Hörndlwand geplant</span>
           <span class="tk-row__facts">
-            <span>1.096 hm</span><i>·</i><span>15,10 km</span><i>·</i><span>5:41 h</span>
+            <span>1.096 hm</span><i>·</i><span>12,78 km</span><i>·</i><span>5:41 h</span>
             <span class="tk-region">Chiemgau</span>
             <span class="tk-dots" title="schwer"><b class="on"></b><b class="on"></b><b class="on"></b></span>
           </span>
@@ -569,7 +609,7 @@
           </span>
           <span class="tk-row__tag">Meine längste Wanderung — über die Grenze und zurück</span>
           <span class="tk-row__facts">
-            <span>1.107 hm</span><i>·</i><span>17,90 km</span><i>·</i><span>5:06 h</span>
+            <span>1.107 hm</span><i>·</i><span>17,51 km</span><i>·</i><span>5:06 h</span>
             <span class="tk-region">Chiemgau</span>
             <span class="tk-dots" title="schwer"><b class="on"></b><b class="on"></b><b class="on"></b></span>
           </span>
@@ -581,7 +621,7 @@
       </button>
       <div class="tk-row__panel"><div class="tk-row__panelin">
         <div class="tk-row__detail">
-          <p class="tk-row__desc">Lang statt steil: 17,9 km über die Grenze nach Österreich zum Straubinger Haus
+          <p class="tk-row__desc">Lang statt steil: 17,5 km über die Grenze nach Österreich zum Straubinger Haus
           und von dort noch mal 40 Minuten zum Gipfel. Der Einstieg unten ist schwer zu finden — schmal,
           unscheinbar, nur undeutlich markiert. Oben dafür der Wilde Kaiser —
           <strong>die ganze Runde liest du auf der Tour-Seite.</strong></p>
@@ -607,7 +647,7 @@
           </span>
           <span class="tk-row__tag">Erster Klettersteig über dem Mondsee — vor dem Andrang</span>
           <span class="tk-row__facts">
-            <span>846 hm</span><i>·</i><span>9,19 km</span><i>·</i><span>3:25 h</span>
+            <span>846 hm</span><i>·</i><span>7,06 km</span><i>·</i><span>3:25 h</span>
             <span class="tk-region">Salzkammergut</span>
             <span class="tk-dots" title="schwer"><b class="on"></b><b class="on"></b><b class="on"></b></span>
           </span>
@@ -644,7 +684,7 @@
           </span>
           <span class="tk-row__tag">Sonnenaufgang über Maria Gern — um vier Uhr los</span>
           <span class="tk-row__facts">
-            <span>456 hm</span><i>·</i><span>6,06 km</span><i>·</i><span>1:41 h</span>
+            <span>456 hm</span><i>·</i><span>5,88 km</span><i>·</i><span>1:41 h</span>
             <span class="tk-region">Berchtesgaden</span>
             <span class="tk-dots" title="leicht"><b class="on"></b><b></b><b></b></span>
           </span>
@@ -682,7 +722,7 @@
           </span>
           <span class="tk-row__tag">Ruhiger Kondi-Tag über Schneizlreuth</span>
           <span class="tk-row__facts">
-            <span>1.071 hm</span><i>·</i><span>12,52 km</span><i>·</i><span>~5 h</span>
+            <span>1.071 hm</span><i>·</i><span>9,75 km</span><i>·</i><span>~5 h</span>
             <span class="tk-region">Berchtesgaden</span>
             <span class="tk-dots" title="schwer"><b class="on"></b><b class="on"></b><b class="on"></b></span>
           </span>
@@ -977,19 +1017,20 @@
   "description": "Eigene Wandertouren-Empfehlungen von Sebi (VegetarianHulk) mit Höhenmetern, Gehzeit und Startpunkt.",
   "url": "https://vegetarianhulk.de/touren/",
   "itemListElement": [
-    {"@type":"ListItem","position":1,"name":"Wendelstein (1.838 m) — vom Unteren Sudelfeld","url":"https://vegetarianhulk.de/touren/wendelstein/"},
-    {"@type":"ListItem","position":2,"name":"Schwarzensee (1.583 m) — über den Sagereckersteig vom Königssee","url":"https://vegetarianhulk.de/touren/schwarzensee/"},
-    {"@type":"ListItem","position":3,"name":"Hörndlwand (1.684 m) — vier Kreuze über dem Weitsee","url":"https://vegetarianhulk.de/touren/hoerndlwand/"},
-    {"@type":"ListItem","position":4,"name":"Fellhorn (1.764 m) — über das Straubinger Haus","url":"https://vegetarianhulk.de/touren/fellhorn/"},
-    {"@type":"ListItem","position":5,"name":"Drachenwand (1.179 m) — erster Klettersteig über dem Mondsee","url":"https://vegetarianhulk.de/touren/drachenwand/"},
-    {"@type":"ListItem","position":6,"name":"Kneifelspitze (1.188 m) — Sonnenaufgang über Maria Gern","url":"https://vegetarianhulk.de/touren/kneifelspitze/"},
-    {"@type":"ListItem","position":7,"name":"Ristfeuchthorn (1.569 m) — Rundtour über Schneizlreuth","url":"https://vegetarianhulk.de/touren/ristfeuchthorn/"},
-    {"@type":"ListItem","position":8,"name":"Grünstein (1.304 m) — Königssee-Blick"},
-    {"@type":"ListItem","position":9,"name":"Zinnkopf (1.227 m) — Aussichtsberg über dem Chiemsee"},
-    {"@type":"ListItem","position":10,"name":"Dürrnbachhorn (1.776 m) — Grat über der Winklmoosalm"},
-    {"@type":"ListItem","position":11,"name":"Rauschberg (1.645 m) — Der Hausberg von Ruhpolding"},
-    {"@type":"ListItem","position":12,"name":"Gamsknogel (1.750 m) — stiller Grat bei Inzell"},
-    {"@type":"ListItem","position":13,"name":"Hochgern (1.747 m) — Chiemgau-Klassiker von Unterwössen"}
+    {"@type":"ListItem","position":1,"name":"Hochalm aus dem Heutal — im Neuschnee umgekehrt","url":"https://vegetarianhulk.de/touren/hochalm-heutal/"},
+    {"@type":"ListItem","position":2,"name":"Wendelstein (1.838 m) — vom Unteren Sudelfeld","url":"https://vegetarianhulk.de/touren/wendelstein/"},
+    {"@type":"ListItem","position":3,"name":"Schwarzensee (1.583 m) — über den Sagereckersteig vom Königssee","url":"https://vegetarianhulk.de/touren/schwarzensee/"},
+    {"@type":"ListItem","position":4,"name":"Hörndlwand (1.684 m) — vier Kreuze über dem Weitsee","url":"https://vegetarianhulk.de/touren/hoerndlwand/"},
+    {"@type":"ListItem","position":5,"name":"Fellhorn (1.764 m) — über das Straubinger Haus","url":"https://vegetarianhulk.de/touren/fellhorn/"},
+    {"@type":"ListItem","position":6,"name":"Drachenwand (1.179 m) — erster Klettersteig über dem Mondsee","url":"https://vegetarianhulk.de/touren/drachenwand/"},
+    {"@type":"ListItem","position":7,"name":"Kneifelspitze (1.188 m) — Sonnenaufgang über Maria Gern","url":"https://vegetarianhulk.de/touren/kneifelspitze/"},
+    {"@type":"ListItem","position":8,"name":"Ristfeuchthorn (1.569 m) — Rundtour über Schneizlreuth","url":"https://vegetarianhulk.de/touren/ristfeuchthorn/"},
+    {"@type":"ListItem","position":9,"name":"Grünstein (1.304 m) — Königssee-Blick"},
+    {"@type":"ListItem","position":10,"name":"Zinnkopf (1.227 m) — Aussichtsberg über dem Chiemsee"},
+    {"@type":"ListItem","position":11,"name":"Dürrnbachhorn (1.776 m) — Grat über der Winklmoosalm"},
+    {"@type":"ListItem","position":12,"name":"Rauschberg (1.645 m) — Der Hausberg von Ruhpolding"},
+    {"@type":"ListItem","position":13,"name":"Gamsknogel (1.750 m) — stiller Grat bei Inzell"},
+    {"@type":"ListItem","position":14,"name":"Hochgern (1.747 m) — Chiemgau-Klassiker von Unterwössen"}
   ]
 }
 </script>

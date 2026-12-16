@@ -61,6 +61,19 @@
     if (EN) { var e = BEISPIEL_EN[b.id]; b.name = e[0]; b.wunsch = e[1]; b.hindernis = e[2]; b.plan = e[3]; }
   });
   var VORLAGE = {}; BEISPIEL.forEach(function (b) { VORLAGE[b.id] = b; });
+  /* Bucket List (Sebi 16.12.: „Zum Vision Board Builder auch bucket List Option“): Dinge, die man erleben will, abhaken,
+     wenn es passiert ist. Gehört zum selben Board (gleicher Speicher, gleicher Link, aufs Sperrbild), keine eigene Welt.
+     Je Eintrag Text und Tag des Abhakens (am, JJJJ-MM-TT); so lösen es iBucket, Just Bucket und Bucket List Pro (App Store, 16.12.). */
+  var LISTE_MAX = 24, LISTE_TEXT = 120;
+  var BEISPIEL_LISTE = EN
+    ? ['Watch the sunrise from a summit, up with a headlamp', 'Sleep one night in a winter room of a mountain hut', 'A week in the mountains without my phone', 'Climb my dad\'s favourite mountain with him', 'Swim in a mountain lake in October']
+    : ['Sonnenaufgang auf einem Gipfel, mit Stirnlampe hoch', 'Eine Nacht im Winterraum einer Hütte schlafen', 'Eine Woche in den Bergen ohne Handy', 'Mit meinem Vater auf seinen Lieblingsberg', 'Im Oktober in einem Bergsee baden'];
+  function listeVorlage() { return BEISPIEL_LISTE.map(function (x) { return { t: x, am: '' }; }); }
+  function listeSauber(roh) {
+    if (!Array.isArray(roh)) return null;
+    return roh.slice(0, LISTE_MAX).filter(function (e) { return e && typeof e.t === 'string' && e.t.trim(); })
+      .map(function (e) { return { t: e.t.slice(0, LISTE_TEXT), am: /^\d{4}-\d{2}-\d{2}$/.test(e.am || '') ? e.am : '' }; });
+  }
   var FELDER = [
     { id: 'wunsch', titel: EN ? 'This is what I want' : 'Das will ich', hilfe: EN ? 'One sentence, concrete enough that you can picture it.' : 'Ein Satz, so konkret, dass du ein Bild davon hast.' },
     { id: 'hindernis', titel: EN ? 'This gets in my way' : 'Das steht mir im Weg', hilfe: EN ? 'What holds you back inside, not the weather.' : 'Was in dir selbst bremst, nicht das Wetter.' },
@@ -87,12 +100,12 @@
   function laden() {
     try {
       var roh = JSON.parse(localStorage.getItem(SCHLUESSEL) || 'null');
-      if (gueltig(roh)) { roh.version = VERSION; return roh; }
+      if (gueltig(roh)) { roh.version = VERSION; roh.liste = listeSauber(roh.liste) || (roh.beispiel ? listeVorlage() : []); return roh; }
       var alt = JSON.parse(localStorage.getItem(ALT) || 'null');
       // Unverändertes Beispiel immer in der Sprache der Seite zeigen (DE und EN teilen sich den Speicher)
-      if (gueltig(alt)) return { version: VERSION, beispiel: !!alt.beispiel, bereiche: (alt.beispiel ? BEISPIEL : alt.bereiche).map(kopie) };
+      if (gueltig(alt)) return { version: VERSION, beispiel: !!alt.beispiel, bereiche: (alt.beispiel ? BEISPIEL : alt.bereiche).map(kopie), liste: alt.beispiel ? listeVorlage() : [] };
     } catch (e) { /* kaputter Speicher: Beispiel */ }
-    return { version: VERSION, beispiel: true, bereiche: BEISPIEL.map(kopie) };
+    return { version: VERSION, beispiel: true, bereiche: BEISPIEL.map(kopie), liste: listeVorlage() };
   }
   /* Fremdes Board (eigener Link, #b=<id>.<schlüssel>): vb-teilen.js entschlüsselt es einmal und legt es nur für diesen Tab ab. */
   var ANSICHT = (function () {
@@ -250,9 +263,9 @@
     if (akt) z.push(akt); if (z.length > n) { z = z.slice(0, n); z[n - 1] = z[n - 1].replace(/\s*\S*$/, '') + ' …'; } return z;
   }
   var GRUND = {
-    huette: { bild: BASIS + 'bild/wand.webp', dunkel: 'rgba(14,9,5,.55)', rahmen: BASIS + 'material/papier-huette.webp', schrift: '#2a2118', kopf: '#f4ecdc', dreh: [-2.2, 1.6, 1.2, -1.4, -1, 2] },
-    nebel: { bild: BASIS + 'bild/nebel.webp', dunkel: 'rgba(10,18,24,.35)', rahmen: null, schrift: '#f2eee4', kopf: '#f6efe2', dreh: [0, 0, 0, 0, 0, 0] },
-    buch: { bild: BASIS + 'material/leinen-buch.webp', kachel: true, dunkel: 'rgba(0,0,0,.12)', rahmen: BASIS + 'material/papier-buch.webp', schrift: '#2a2118', kopf: '#e9dcbd', dreh: [0, 0, 0, 0, 0, 0] }
+    huette: { bild: BASIS + 'bild/wand.webp', dunkel: 'rgba(14,9,5,.55)', rahmen: BASIS + 'material/papier-huette.webp', schrift: '#2a2118', kopf: '#f4ecdc', dreh: [-2.2, 1.6, 1.2, -1.4, -1, 2], liste: '#efe4cc', listeSchrift: '#2a2118' },
+    nebel: { bild: BASIS + 'bild/nebel.webp', dunkel: 'rgba(10,18,24,.35)', rahmen: null, schrift: '#f2eee4', kopf: '#f6efe2', dreh: [0, 0, 0, 0, 0, 0], liste: 'rgba(18,28,34,.62)', listeSchrift: '#f2eee4' },
+    buch: { bild: BASIS + 'material/leinen-buch.webp', kachel: true, dunkel: 'rgba(0,0,0,.12)', rahmen: BASIS + 'material/papier-buch.webp', schrift: '#2a2118', kopf: '#e9dcbd', dreh: [0, 0, 0, 0, 0, 0], liste: '#f1e9d6', listeSchrift: '#2a2118' }
   };
   function sperrbild(wid) {
     var g = GRUND[wid] || GRUND.nebel, c = document.createElement('canvas'); c.width = SB.b; c.height = SB.h; var ctx = c.getContext('2d');
@@ -279,8 +292,28 @@
           zeilen(ctx, b.wunsch, kw - 40, 3).forEach(function (z, k) { ctx.fillText(z, 20, bh + 98 + k * 32); }); ctx.globalAlpha = 1;
           ctx.restore();
         });
+        listeMalen(ctx, g, oben + 2 * (kh + 44) - 14);
         return new Promise(function (ja) { c.toBlob(ja, 'image/png'); });
       });
+  }
+  /* Bucket List aufs Sperrbild: eine Karte in der Mitte zwischen Taschenlampe (links) und Kamera (rechts), bis zu vier offene
+     Einträge, erlebte zählen mit. Die Ecken unten (je 340 px) bleiben frei, das misst der E2E am Bild. */
+  function listeMalen(ctx, g, y) {
+    var l = stand.liste || []; if (!l.length) return;
+    var erlebt = l.filter(function (e) { return e.am; }).length, offen = l.filter(function (e) { return !e.am; }).slice(0, 4);
+    var w = 440, x = (SB.b - w) / 2, h = 84 + Math.max(offen.length, 1) * 52;
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 12;
+    ctx.fillStyle = g.liste; ctx.fillRect(x, y, w, h); ctx.restore();
+    ctx.textAlign = 'left'; ctx.fillStyle = g.listeSchrift; ctx.font = '500 34px "Playfair Display", Georgia, serif';
+    ctx.fillText('Bucket List', x + 26, y + 50);
+    ctx.textAlign = 'right'; ctx.font = '500 24px Inter, system-ui, sans-serif'; ctx.globalAlpha = .8;
+    ctx.fillText(erlebt + (EN ? ' of ' : ' von ') + l.length + (EN ? ' done' : ' erlebt'), x + w - 26, y + 48); ctx.globalAlpha = 1;
+    ctx.textAlign = 'left'; ctx.font = '400 25px Inter, system-ui, sans-serif';
+    offen.forEach(function (e, i) {
+      var sx = x + 26, sy = y + 104 + i * 52;
+      ctx.strokeStyle = g.listeSchrift; ctx.lineWidth = 2.5; ctx.strokeRect(sx, sy - 22, 26, 26);
+      ctx.fillText(zeilen(ctx, e.t, w - 96, 1)[0] || '', sx + 42, sy);
+    });
   }
   function sperrbildKnopf(nav) {
     var k = document.createElement('button'); k.type = 'button'; k.className = 'vb-sperr'; k.innerHTML = '<span class="l">' + T.sperr + '</span><span class="k">' + T.sperrKurz + '</span>';
@@ -334,14 +367,14 @@
     sicher: function (knopf, aktion) {
       var alt = knopf.textContent, frist = null;
       knopf.addEventListener('click', function () {
-        var eigenes = !stand.beispiel && stand.bereiche.some(function (b) { return b.wunsch || b.hindernis || b.plan; });
+        var eigenes = !stand.beispiel && (stand.bereiche.some(function (b) { return b.wunsch || b.hindernis || b.plan; }) || (stand.liste || []).length > 0);
         if (eigenes && !frist) { knopf.textContent = T.sicher; frist = setTimeout(function () { knopf.textContent = alt; frist = null; }, 5000); return; }
         clearTimeout(frist); frist = null; knopf.textContent = alt; aktion();
       });
     },
     leeren: function () {
       if (nurLesen) return;
-      stand = { version: VERSION, beispiel: false, bereiche: BEISPIEL.map(function (b) { return { id: b.id, name: b.name, bild: b.bild, wunsch: '', hindernis: '', plan: '' }; }) };
+      stand = { version: VERSION, beispiel: false, bereiche: BEISPIEL.map(function (b) { return { id: b.id, name: b.name, bild: b.bild, wunsch: '', hindernis: '', plan: '' }; }), liste: [] };
       speichern();
     },
     beispielLaden: function () {
@@ -378,7 +411,7 @@
         });
       })).then(function (paare) {
         var f = {}; paare.forEach(function (p) { if (p) f[p[0]] = p[1]; });
-        return { v: VERSION, bereiche: stand.bereiche.map(kopie), fotos: f };
+        return { v: VERSION, bereiche: stand.bereiche.map(kopie), fotos: f, liste: listeSauber(stand.liste) || [] };
       });
     },
     /* Fremdes Board ansehen: nur im Speicher, alles Schreiben ist aus. Felder werden wie bei setze() geprüft. */
@@ -387,13 +420,31 @@
       var ok = d.bereiche.every(function (b, i) { return b && b.id === BEISPIEL[i].id; }); if (!ok) return false;
       nurLesen = true;
       stand = { version: VERSION, beispiel: false, bereiche: BEISPIEL.map(function (b, i) { var e = d.bereiche[i], n = { id: b.id, name: b.name, bild: b.bild };
-        FELDER.forEach(function (f) { n[f.id] = String(e[f.id] || '').slice(0, TEXT_MAX); }); return n; }) };
+        FELDER.forEach(function (f) { n[f.id] = String(e[f.id] || '').slice(0, TEXT_MAX); }); return n; }), liste: listeSauber(d.liste) || [] };
       fotos = {};
       Object.keys(d.fotos || {}).forEach(function (id) { var u = d.fotos[id]; if (bereich(id) && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u)) fotos[id] = u; });
       document.documentElement.classList.add('vb-ansicht');
       speichern(); return true;
     },
     sperrbild: function (w) { return sperrbild(w || welt || 'nebel'); },
+    /* Bucket List: lesen und ändern. Jede Änderung speichert und meldet sich bei allen Hörern (wie setze). */
+    liste: function () { return (stand.liste || []).map(function (e) { return { t: e.t, am: e.am }; }); },
+    listeMax: LISTE_MAX, listeText: LISTE_TEXT,
+    listeNeu: function (text) {
+      var t = String(text || '').trim().slice(0, LISTE_TEXT); stand.liste = stand.liste || [];
+      if (nurLesen || !t || stand.liste.length >= LISTE_MAX) return false;
+      stand.liste.push({ t: t, am: '' }); stand.beispiel = false; speichern(); return true;
+    },
+    listeSetze: function (i, text) {
+      var e = (stand.liste || [])[i], t = String(text || '').slice(0, LISTE_TEXT); if (nurLesen || !e || !t.trim()) return;
+      e.t = t; stand.beispiel = false; speichern();
+    },
+    listeErlebt: function (i, ja) {
+      var e = (stand.liste || [])[i]; if (nurLesen || !e) return;
+      var d = new Date(); e.am = ja ? d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) : '';
+      stand.beispiel = false; speichern();
+    },
+    listeWeg: function (i) { if (nurLesen || !(stand.liste || [])[i]) return; stand.liste.splice(i, 1); stand.beispiel = false; speichern(); },
     voll: voll,
     fortschritt: function () { return stand.bereiche.filter(voll).length; },
     hoere: function (f) { hoerer.push(f); },

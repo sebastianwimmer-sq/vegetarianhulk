@@ -613,13 +613,13 @@
   47.60999,
   12.50887
  ],
- "km": 17.84,
+ "km": 17.51,
  "erwartet_km": 17.9,
- "abweichung": 0.004,
+ "abweichung": 0.022,
  "hoehe_min": 724,
  "hoehe_max": 1766,
  "start_herkunft": "GPX (Wanderung_am_Morgen.gpx)",
  "osm_wege": [],
- "geholt_am": "2026-09-16",
+ "geholt_am": "2026-12-15",
  "quelle": "GPS-Aufzeichnung (GPX)"
 }

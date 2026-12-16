@@ -21,7 +21,7 @@ import { existsSync } from 'node:fs';
 
 export const DOMAIN = 'https://vegetarianhulk.de';
 
-const TOUREN = ['drachenwand', 'fellhorn', 'hoerndlwand', 'kneifelspitze', 'ristfeuchthorn', 'schwarzensee', 'wendelstein'];
+const TOUREN = ['drachenwand', 'fellhorn', 'hochalm-heutal', 'hoerndlwand', 'kneifelspitze', 'ristfeuchthorn', 'schwarzensee', 'wendelstein'];
 
 // Pfade als URL, wie im Canonical der Seite.
 export const PAARE = [

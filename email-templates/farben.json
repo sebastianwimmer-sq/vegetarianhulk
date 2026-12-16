@@ -195,5 +195,95 @@
       "aus_site": "alabaster",
       "rolle": "Vers-Trennstrich"
     }
+  },
+  "farben_winter": {
+    "grund": {
+      "wert": "#070F16",
+      "rolle": "Flaeche hinter der Karte — Nacht ueber Schnee, Mail-eigen"
+    },
+    "karte": {
+      "wert": "#0E1C27",
+      "rolle": "Kartengrund (bgcolor fuer Gmail-Dark-Mode)"
+    },
+    "karte_oben": {
+      "wert": "#243A4A",
+      "rolle": "oberer Halt — kaltes Daemmerlicht direkt unter dem Schneefoto"
+    },
+    "karte_mitte": {
+      "wert": "#15283A",
+      "rolle": "mittlerer Halt"
+    },
+    "karte_tief": {
+      "wert": "#0F1F2C",
+      "rolle": "dritter Halt"
+    },
+    "karte_unten": {
+      "wert": "#09141D",
+      "rolle": "unterer Halt"
+    },
+    "text": {
+      "wert": "#F4F8FA",
+      "rolle": "Ueberschriften — Schneeweiss statt Creme, Creme wirkt auf Blau schmutzig"
+    },
+    "text_lauf": {
+      "wert": "#D8E3EA",
+      "rolle": "Fliesstext"
+    },
+    "text_zitat": {
+      "wert": "#E8F0F4",
+      "rolle": "Zitate (O-Ton, Vers)"
+    },
+    "text_leise": {
+      "wert": "#9DB8C8",
+      "rolle": "Etiketten — Eisblau"
+    },
+    "text_fein": {
+      "wert": "#8EA3B2",
+      "rolle": "Fusszeile — auf 4,5:1 gemessen (mail-check)"
+    },
+    "text_mittel": {
+      "wert": "#CBD8E0",
+      "rolle": "Vers-Text"
+    },
+    "text_grau": {
+      "wert": "#A3B6C2",
+      "rolle": "Unterzeile am Knopf"
+    },
+    "akzent": {
+      "aus_site": "mint",
+      "rolle": "Kursiv-Halbsatz — der kuehlste Gruenton der Marke"
+    },
+    "akzent_leise": {
+      "wert": "#86A3B5",
+      "rolle": "Vers-Quelle"
+    },
+    "gold_hell": {
+      "aus_site": "gold-btn-hell",
+      "rolle": "Knopf, oben — Gold bleibt Markenknopf"
+    },
+    "gold": {
+      "aus_site": "gold-btn",
+      "rolle": "Knopf, Mitte + Eyebrow-Strich"
+    },
+    "gold_tief": {
+      "aus_site": "gold-btn-tief",
+      "rolle": "Knopf, unten"
+    },
+    "gold_text": {
+      "wert": "#D8B24A",
+      "rolle": "Eyebrow-Schrift, wie in der Waldfassung"
+    },
+    "gold_ink": {
+      "wert": "#14100A",
+      "rolle": "Schrift AUF dem Goldknopf"
+    },
+    "linie": {
+      "wert": "#2A4152",
+      "rolle": "duenne Trennlinie"
+    },
+    "linie_zart": {
+      "wert": "#314A5C",
+      "rolle": "Vers-Trennstrich"
+    }
   }
 }

@@ -247,7 +247,6 @@ const NEUE_TOUR = [
   ['>Höhenmeter</div>', '>Elevation gain</div>'],
   ['>Kilometer</div>', '>Kilometers</div>'],
   ['>Gehzeit</div>', '>Moving time</div>'],
-  ['>Schwierigkeit</div>', '>Difficulty</div>'],
   ['>Mein O-Ton</td>', '>In my words</td>'],
   ['>„{{ NOTIZ }}"</p>', '>“{{ NOTIZ }}”</p>'],
   ['>Smashie sagt</div>', '>Smashie says</div>'],

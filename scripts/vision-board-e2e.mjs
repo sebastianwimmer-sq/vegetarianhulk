@@ -169,7 +169,7 @@ async function buchBereich(p, id, en, bilder) {
 }
 
 async function sperrbildLaden(p, welt) {
-  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 20000 }), p.locator('.vb-sperr:not(.vb-teilen)').click()]);
+  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 20000 }), p.locator('.vb-sperr:not(.vb-teilen):not(.vb-liste)').click()]);
   const b = readFileSync(await dl.path());
   return { name: dl.suggestedFilename(), png: b.subarray(1, 4).toString() === 'PNG', w: b.readUInt32BE(16), h: b.readUInt32BE(20), welt };
 }
@@ -187,7 +187,7 @@ async function ganzerWeg(engine, opts, en) {
   await schritt(p, 'Beispiel laden, in der Sprache der Seite', async () => { await p.locator('#beispiel').click();
     return p.evaluate((en) => VB.istBeispiel() && (en ? /^Walk/ : /^Im August/).test(VB.bereich('berg').wunsch), en); });
   await schritt(p, 'Eigenes Board beginnen: leer', async () => { await p.locator('#leeren').click();
-    return p.evaluate(() => VB.fortschritt() === 0 && VB.bereiche().every((x) => !x.wunsch)); });
+    return p.evaluate(() => VB.fortschritt() === 0 && VB.bereiche().every((x) => !x.wunsch) && VB.liste().length === 0); });
 
   await schritt(p, 'Hütte: Berg mit WOOP + Foto quer, tauschen gegen hoch', () => huetteBereich(p, 'berg', en, [BILD.quer, BILD.hoch]));
   await schritt(p, 'Foto hochkant bleibt hochkant (1067×1600)', async () => { const g = await groesse(p, 'berg'); if (g !== '1067x1600') throw new Error(g); });
@@ -205,6 +205,19 @@ async function ganzerWeg(engine, opts, en) {
   for (const id of ['orte', 'gefuehl']) await schritt(p, `Buch: ${id} mit WOOP + Foto`, () => buchBereich(p, id, en, [BILD.hoch]));
   await p.waitForTimeout(700);
 
+  // Bucket List über die echte Oberfläche: öffnen, zwei Einträge, einen abhaken (Stempel mit heutigem Tag), schließen
+  const LISTE = en ? ['Sunrise on the Watzmann', 'Hut night in winter'] : ['Sonnenaufgang am Watzmann', 'Hüttennacht im Winter'];
+  await schritt(p, 'Bucket List: öffnen, zwei Einträge, einen abhaken, Stempel mit Tag', async () => {
+    await p.locator('.vb-liste').click(); await p.waitForSelector('#vb-liste[open]');
+    for (const x of LISTE) { await p.locator('.vbl-neu input').fill(x); await p.locator('.vbl-dazu').click(); }
+    await p.locator('#vb-liste li:nth-child(1) .vbl-haken').click();
+    return bis(p, (l) => { const s = document.querySelector('#vb-liste li:nth-child(1) .vbl-stempel'); const v = VB.liste();
+      return v.map((e) => e.t).join('|') === l && /^\d{4}-\d{2}-\d{2}$/.test(v[0].am) && !v[1].am && s && /2\d{3}/.test(s.textContent); }, LISTE.join('|')); });
+  await schritt(p, 'Bucket List: Escape schließt, Fokus zurück auf den Knopf', async () => { await p.keyboard.press('Escape');
+    return bis(p, () => !document.getElementById('vb-liste').open && document.activeElement.matches('.vb-liste')); });
+
+  await schritt(p, 'Neu laden: Bucket List steht noch (Text und Haken)', async () => { await p.reload(); await wartenVB(p);
+    return bis(p, (l) => VB.liste().map((e) => e.t).join('|') === l && !!VB.liste()[0].am, LISTE.join('|')); });
   await schritt(p, 'Neu laden: alle 6 Pläne und 6 eigene Fotos stehen noch', async () => { await p.reload(); await wartenVB(p);
     return bis(p, () => VB.fortschritt() === 6 && VB.bereiche().every((x) => x.eigenesFoto)); });
   for (const w of ['huette', 'nebel', 'buch']) {
@@ -214,6 +227,10 @@ async function ganzerWeg(engine, opts, en) {
       if (w === 'buch' && !(await p.evaluate(() => document.getElementById('buch').classList.contains('offen')))) { await p.locator('#auf').click(); await p.waitForTimeout(1500); }
       const v = await verdeckt(p); if (v.length) throw new Error(v.join(' | ')); });
     await schritt(p, `Sperrbild ${w}: PNG 1179×2556`, async () => { const s = await sperrbildLaden(p, w); return s.png && s.w === 1179 && s.h === 2556; });
+    await schritt(p, `Welt ${w}: Bucket List da, gleicher Inhalt, in der Welt gestaltet`, async () => {
+      await p.locator('.vb-liste').click(); await p.waitForSelector('#vb-liste[open]');
+      const ok = await p.evaluate((w) => document.getElementById('vb-liste').classList.contains('vbl-' + w) && document.querySelectorAll('#vb-liste li .vbl-haken').length === 2, w);
+      await p.keyboard.press('Escape'); return ok; });
   }
 
   // Link teilen → frisches Profil → falscher Schlüssel → löschen → weg
@@ -230,6 +247,12 @@ async function ganzerWeg(engine, opts, en) {
   const g = await gast.newPage(); g.on('pageerror', (e) => fehler.push(e.message));
   await schritt(g, 'Frisches Profil öffnet den Link: nur ansehen, alles da', async () => { await g.goto(link); await g.waitForFunction(() => window.VB && VB.nurLesen(), null, { timeout: 15000 });
     return bis(g, (w) => VB.bereiche().map((x) => x.wunsch).join('|') === w && VB.bereiche().every((x) => x.eigenesFoto), IDS.map((id) => WOOP(id, en).wunsch).join('|')); });
+  await schritt(g, 'Gast sieht die Bucket List, kann nichts abhaken oder dazuschreiben', async () => {
+    await g.locator('.vb-liste').click(); await g.waitForSelector('#vb-liste[open]');
+    return g.evaluate((l) => { VB.listeNeu('X'); VB.listeErlebt(1, true); const v = VB.liste();
+      return v.map((e) => e.t).join('|') === l && !v[1].am && getComputedStyle(document.querySelector('.vbl-neu')).display === 'none'
+        && [...document.querySelectorAll('.vbl-haken')].every((b) => b.disabled); }, LISTE.join('|')); });
+  await g.keyboard.press('Escape');
   await schritt(g, 'Gast kann nichts ändern, Felder sind gesperrt', () => g.evaluate(() => { VB.setze('berg', 'wunsch', 'X'); return VB.bereich('berg').wunsch !== 'X'; }));
   const g2 = await (await b.newContext(opts)).newPage(); await verdrahten(g2.context());
   await schritt(g2, 'Falscher Schlüssel: Hinweis statt Inhalt', async () => { await g2.goto(link.replace(/\.[A-Za-z0-9_-]{43}$/, '.' + 'A'.repeat(43))); await g2.waitForTimeout(1500);
@@ -322,6 +345,31 @@ async function randfaelle() {
     const b = VB.bereiche().map((x) => ({ id: x.id, wunsch: 'a', hindernis: '', plan: '', bild: 'https://boese.example/x.jpg' }));
     VB.ansicht({ version: 2, bereiche: b, fotos: { berg: 'javascript:alert(1)', arbeit: 'https://boese.example/y.jpg', menschen: 'data:image/svg+xml;base64,PHN2Zz4=' } });
     return VB.bereiche().every((x) => !/boese|javascript|svg/.test(x.bild)); }));
+
+  // Bucket List: Grenzen, Angriff über den Text, alter Speicherstand, Sperrbild-Freiflächen
+  p = await neu(); await p.goto(BASIS + '/vision-board/nebel.html'); await wartenVB(p); await p.evaluate(() => VB.leeren && VB.leeren());
+  await schritt(p, 'Bucket List: höchstens 24 Einträge, je 120 Zeichen, Hinweis beim 25.', async () => {
+    await p.evaluate(() => { for (let i = 0; i < 24; i++) VB.listeNeu('Eintrag ' + i + ' ' + 'x'.repeat(200)); });
+    await p.locator('.vb-liste').click(); await p.waitForSelector('#vb-liste[open]');
+    await p.locator('.vbl-neu input').fill('zu viel'); await p.locator('.vbl-dazu').click();
+    const r = await p.evaluate(() => ({ n: VB.liste().length, lang: Math.max(...VB.liste().map((e) => e.t.length)), m: document.querySelector('.vbl-meldung').textContent }));
+    await p.keyboard.press('Escape'); if (r.n !== 24 || r.lang > 120 || !/24/.test(r.m)) throw new Error(JSON.stringify(r)); });
+  await schritt(p, 'Bucket List: Skript im Eintrag läuft nicht, steht als Text da', async () => {
+    await p.evaluate((t) => { while (VB.liste().length) VB.listeWeg(0); VB.listeNeu(t); }, BOESE);
+    await p.locator('.vb-liste').click(); await p.waitForSelector('#vb-liste[open]'); await p.waitForTimeout(300);
+    const ok = await p.evaluate((t) => window.__xss === undefined && !document.querySelector('#vb-liste img') && document.querySelector('.vbl-text').value === t.slice(0, 120), BOESE);
+    await p.keyboard.press('Escape'); return ok; });
+  await schritt(p, 'Bucket List: Speicherstand ohne Liste (vor dem Update) lädt, Liste leer, nichts verloren', async () => {
+    await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('vb2027')); delete s.liste; s.beispiel = false; s.bereiche[0].wunsch = 'alt-stand'; localStorage.setItem('vb2027', JSON.stringify(s)); });
+    await p.reload(); await wartenVB(p); return p.evaluate(() => VB.bereich('berg').wunsch === 'alt-stand' && Array.isArray(VB.liste()) && VB.liste().length === 0); });
+  await schritt(p, 'Bucket List aufs Sperrbild: Uhr und untere Ecken bleiben gleich, die Liste ist sichtbar', async () => {
+    const z = await p.evaluate(async () => {
+      const lesen = async () => { const bm = await createImageBitmap(await VB.sperrbild('nebel')); const c = new OffscreenCanvas(bm.width, bm.height); const x = c.getContext('2d'); x.drawImage(bm, 0, 0); return x.getImageData(0, 0, bm.width, bm.height).data; };
+      const ohne = await lesen(); ['Gipfel', 'Hütte', 'See', 'Vater'].forEach((t) => VB.listeNeu(t)); const mit = await lesen(); const W = 1179; const n = { uhr: 0, ecken: 0, sonst: 0 };
+      for (let y = 0; y < 2556; y += 3) for (let xx = 0; xx < W; xx += 3) { const i = (y * W + xx) * 4; if (Math.abs(ohne[i] - mit[i]) + Math.abs(ohne[i + 1] - mit[i + 1]) + Math.abs(ohne[i + 2] - mit[i + 2]) < 6) continue;
+        if (y < 880) n.uhr++; else if (y > 2190 && (xx < 340 || xx > W - 340)) n.ecken++; else n.sonst++; }
+      return n; });
+    return z.uhr === 0 && z.ecken === 0 && z.sonst > 2000 ? true : Promise.reject(new Error(JSON.stringify(z))); });
 
   // Kein Speicher (privates Fenster, gesperrter Speicher)
   p = await neu();

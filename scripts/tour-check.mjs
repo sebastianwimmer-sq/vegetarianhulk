@@ -418,6 +418,56 @@ function pruefeParitaet(slugs) {
   }
 }
 
+
+/* ---------- Strecke: Fakt oben = Zahl an der Karte ----------
+   Sebi 15.12.2026: alle Tourseiten zeigen die gemessene Spur. Vorher stand oben
+   Stravas Uebersicht (Drachenwand 9,19) und an der Karte die Spur (7,59) — zwei
+   Zahlen fuer dieselbe Strecke. Eine Quelle: route.json km, die Karte traegt sie
+   als data-km. Schwelle: jede Abweichung auf zwei Nachkommastellen ist rot. */
+function kmZahl(s) { return Number(String(s).trim().replace(/\s/g, '').replace(',', '.')); }
+export function streckeVergleich(html, bisGipfel) {
+  const fakt = [...html.matchAll(/<div class="tour-fakt"><b[^>]*>([^<]*)<\/b><span>([^<]*)<\/span>/g)]
+    .find(m => /\bkm\b/.test(m[2]));
+  const karte = (html.match(/class="tour-route__svg"[\s\S]*?data-km="([^"]+)"/) || [])[1];
+  if (!fakt || !karte) return { stufe: 'nicht gemessen', text: `Strecke nicht gemessen: ${!fakt ? 'kein km-Fakt' : 'keine Karte mit data-km'}` };
+  const oben = kmZahl(fakt[1]), an = kmZahl(karte);
+  if (bisGipfel) return { stufe: 'hinweis', text: `Strecke nicht verglichen: Karte zeigt nur den Aufstieg (${an} km), oben ${fakt[1]} ${fakt[2]}` };
+  if (Math.round(Math.abs(oben - an) * 100) >= 1)
+    return { stufe: 'rot', text: `Strecke oben ${fakt[1]} km, an der Karte ${karte} km — eine Quelle (route.json) für beide` };
+  return { stufe: 'gruen', text: `Strecke ${fakt[1]} km = Karte` };
+}
+function pruefeStrecke(slug) {
+  const route = join(TOUREN, slug, 'route.json');
+  const bisGipfel = existsSync(route) ? JSON.parse(readFileSync(route, 'utf8')).bis_gipfel === true : false;
+  for (const datei of [join(TOUREN, slug, 'index.html'), join(WURZEL, 'en/hikes', slug, 'index.html')]) {
+    if (!existsSync(datei)) continue;
+    const r = streckeVergleich(readFileSync(datei, 'utf8'), bisGipfel);
+    const wo = datei.includes('/en/hikes/') ? ' (EN)' : '';
+    if (r.stufe === 'rot' || r.stufe === 'nicht gemessen') meld(fehler, slug + wo, r.text);
+    else if (r.stufe === 'hinweis') meld(hinweise, slug + wo, r.text);
+  }
+}
+
+function selbsttest() {
+  const seite = (fakt, karte) => `<div class="tour-fakt"><b>${fakt}</b><span>km Rundtour</span></div>` +
+    `<svg class="tour-route__svg" viewBox="0 0 1 1" data-km="${karte}"></svg>`;
+  const faelle = [
+    ['gleich (DE-Komma)', seite('7,06', '7.06'), false, 'gruen'],
+    ['gleich (EN-Punkt)', seite('7.06', '7.06'), false, 'gruen'],
+    ['Schwelle 0,01 daneben', seite('7,07', '7.06'), false, 'rot'],
+    ['alter Fall Drachenwand', seite('9,19', '7.59'), false, 'rot'],
+    ['ohne Karte', '<div class="tour-fakt"><b>7,06</b><span>km Rundtour</span></div>', false, 'nicht gemessen'],
+    ['nur Aufstieg auf der Karte', seite('6,06', '2.88'), true, 'hinweis'],
+  ];
+  let rot = 0;
+  for (const [name, html, bg, soll] of faelle) {
+    const ist = streckeVergleich(html, bg).stufe;
+    console.log(`${ist === soll ? '🟢' : '🔴'} ${name}: ${ist} (soll ${soll})`);
+    if (ist !== soll) rot++;
+  }
+  process.exit(rot ? 1 : 0);
+}
+
 /* ---------- Hilfen ---------- */
 function alleSlugs() {
   const { readdirSync } = require('node:fs');
@@ -430,6 +480,7 @@ function andereSlugs(slug) {
 }
 
 const argv = process.argv.slice(2);
+if (argv.includes('--selbsttest')) selbsttest();
 const { readdirSync } = await import('node:fs');
 const alleSlugsCache = readdirSync(TOUREN, { withFileTypes: true })
   .filter(e => e.isDirectory() && e.name !== 'assets')
@@ -438,7 +489,7 @@ const alleSlugsCache = readdirSync(TOUREN, { withFileTypes: true })
 const ziele = argv.includes('--alle') || !argv.length ? alleSlugsCache : argv.filter(a => !a.startsWith('--'));
 if (!ziele.length) { console.error('Kein Slug angegeben. Nutzung: tour-check.mjs <slug> | --alle'); process.exit(2); }
 
-for (const slug of ziele) pruefeDetail(slug);
+for (const slug of ziele) { pruefeDetail(slug); pruefeStrecke(slug); }
 pruefeHub(ziele);
 pruefeParitaet(ziele);
 
