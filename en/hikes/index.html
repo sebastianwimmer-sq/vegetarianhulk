@@ -264,7 +264,12 @@
   filter: var(--schild-schatten-hover); }
 @media (max-width: 760px) {
   .tk-row__head { grid-template-columns: 72px 1fr; padding-right: 14px; }
-  .tk-row__side { display: none; }
+  /* Mini-Profil auch am Handy (e0 16.12.2026, Sebi: „je nach Performance du entscheiden“): die SVGs liegen
+     inline im HTML und werden auch versteckt geladen, Anzeigen kostet 0 Byte; gemessen gedrosselt (1,6 Mbit/s,
+     kalter Cache) LCP gleich, Zeile +25 px. Darum unter den Namen statt daneben, Chevron bleibt. */
+  .tk-row__side { grid-column: 2; justify-content: space-between; margin-top: 4px; }
+  .tk-row__profile { width: 104px; height: 26px; }
+  .tk-row__go { display: none; } /* ohne eigenen Stil kaum lesbar auf Creme; die ganze Zeile ist der Knopf */
   .tk-row__detail { padding-left: 16px; grid-template-columns: 1fr; }
   .tk-row__meta p { white-space: normal; }
 }
