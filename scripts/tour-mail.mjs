@@ -43,6 +43,12 @@ const alsEntwurf = argv.includes('--entwurf');
    Mode auf hell; eine helle dunkelt es ab — und das sieht in beiden
    Faellen gewollt aus statt nach Unfall. */
 const alsPapier = argv.includes('--papier');
+/* --winter baut die Schneenacht-Fassung fuer Wintertouren (Sebi 16.12.2026 zur Hochalm:
+   „etwas winterlicher designen“). Gleiche Vorlage, gleicher Aufbau, nur die Palette kippt
+   von Waldgruen auf kalte Nacht ueber Schnee; Gold bleibt der Knopf der Marke.
+   Nicht mit --papier kombinierbar: eine helle Winterfassung gibt es (noch) nicht. */
+const alsWinter = argv.includes('--winter');
+if (alsWinter && alsPapier) { console.error('--winter und --papier schliessen sich aus.'); process.exit(2); }
 /* Eine Zeile fuer das Maskottchen - von Sebi, nicht erfunden. Ohne die
    Angabe faellt der Block weg, statt mit Fuellung besetzt zu werden. */
 const smashieArg = argv.find(a => a.startsWith('--smashie='));
@@ -236,7 +242,7 @@ const werte = {
    Mail-Farben in keinem Token der Website, darunter #f5eedd neben
    --card-cream: #f5eede. Also Literal ja, aber eingesetzt statt getippt. */
 const farbJson = JSON.parse(readFileSync(join(WURZEL, 'email-templates/farben.json'), 'utf8'));
-const farbDatei = alsPapier ? farbJson.farben_papier : farbJson.farben;
+const farbDatei = alsPapier ? farbJson.farben_papier : alsWinter ? farbJson.farben_winter : farbJson.farben;
 if (!farbDatei) { console.error('Palette fehlt in farben.json'); process.exit(1); }
 const siteCss = readFileSync(join(WURZEL, 'v3.css'), 'utf8');
 const siteTokens = Object.fromEntries(
@@ -284,7 +290,7 @@ console.log(`\n  Tour       ${name} · ${hoehe} · ${region}`);
 console.log(`  Gegangen   ${datum}`);
 console.log(`  Zahlen     ${zahl} hm · ${km} km · ${zeit} · ${feld4.wert}`);
 console.log(`  Überschrift ${h1Size}px (längstes Wort: ${laengstesWort} Zeichen)`);
-console.log(`  Palette     ${alsPapier ? 'Papier (hell)' : 'Wald (dunkel)'}`);
+console.log(`  Palette     ${alsPapier ? 'Papier (hell)' : alsWinter ? 'Schneenacht (Winter)' : 'Wald (dunkel)'}`);
 console.log(`  Farben      ${Object.keys(farben).length} Rollen, davon ${Object.values(farbDatei).filter(d => d.aus_site).length} aus v3.css`);
 console.log(`  O-Ton       ${bestes.quote}% Überschneidung mit dem Aufhänger`);
 console.log(`  Sprache     ${EN ? 'Englisch → englische Liste' : 'Deutsch → deutsche Liste'}`);
