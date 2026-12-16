@@ -1,6 +1,12 @@
 /* Start: drei Welten als drei Türen, die Wahl ist der erste Schritt des Wegs. Das Schild trägt immer den Namen der Welt;
    wer schon unterwegs ist, liest darunter, wo es weitergeht. */
 (function () {
+  // Die Türen reichen bis an den Falz: Resthöhe unter der Reihe messen
+  var reihe = document.querySelector('.zimmer-reihe');
+  function rest() { if (!reihe) return; var oben = reihe.getBoundingClientRect().top + window.scrollY; document.documentElement.style.setProperty('--rest', Math.round(window.innerHeight - oben - 14) + 'px'); }
+  rest(); addEventListener('resize', rest); if (document.fonts) document.fonts.ready.then(rest);
+})();
+(function () {
   var EN = (document.documentElement.lang || '').indexOf('en') === 0;
   var zimmer = document.querySelectorAll('.zimmer[data-welt]'); if (!zimmer.length || VB.istBeispiel()) return;
   var w = VB.weg(), jetzt = VB.welt();

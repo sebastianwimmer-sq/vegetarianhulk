@@ -7,7 +7,7 @@
   var T = EN ? {
     bereich: 'Area', von: 'of', weiter: 'Next', zurueck: 'Back', ueberspringen: 'Skip',
     listeTitel: 'What do you want to experience in 2027?', listeUnter: 'Things you want to do once. You tick them off when they have happened.',
-    listePlatz: ['Watch the sunrise from a summit', 'Sleep one night in a winter room', 'Swim in a mountain lake in October'], listeSchon: 'Already on your list',
+    listePlatz: ['Sunrise on a summit', 'Sleep one night in a winter room', 'Swim in a lake in October'], listeSchon: 'Already on your list',
     weltTitel: 'Where should your board hang?', weltUnter: 'All three carry what you just wrote. You can switch later.',
     welten: { huette: 'Prints on the wooden wall of a hut', nebel: 'Pictures floating above the valley', buch: 'A linen book with a stamp for each area' },
     malt: 'Painting your lock screen …',
@@ -18,7 +18,7 @@
   } : {
     bereich: 'Bereich', von: 'von', weiter: 'Weiter', zurueck: 'Zurück', ueberspringen: 'Überspringen',
     listeTitel: 'Was willst du 2027 erleben?', listeUnter: 'Dinge, die du einmal machen willst. Du hakst sie ab, wenn es passiert ist.',
-    listePlatz: ['Sonnenaufgang auf einem Gipfel', 'Eine Nacht im Winterraum', 'Im Oktober in einem Bergsee baden'], listeSchon: 'Schon auf deiner Liste',
+    listePlatz: ['Sonnenaufgang am Gipfel', 'Eine Nacht im Winterraum', 'Im Oktober im Bergsee baden'], listeSchon: 'Schon auf deiner Liste',
     weltTitel: 'Wo soll dein Board hängen?', weltUnter: 'Alle drei tragen, was du gerade geschrieben hast. Wechseln kannst du später.',
     welten: { huette: 'Abzüge an der Holzwand einer Hütte', nebel: 'Bilder schweben über dem Tal', buch: 'Ein Leinenbuch mit Stempel je Bereich' },
     malt: 'Dein Sperrbild wird gemalt …',
@@ -138,7 +138,7 @@
   function wachsen(ta) { ta.style.height = 'auto'; ta.style.height = Math.max(ta.scrollHeight, 64) + 'px'; }
 
   function listeSchirm() {
-    var k = el('section', 'buchseite');
+    var k = el('section', 'buchseite'); k.setAttribute('data-reiter', T.liste);
     var h = el('h1', '', T.listeTitel); h.id = 'titel'; k.appendChild(h); k.appendChild(el('p', 'unter', T.listeUnter));
     var ul = el('ul', 'eintraege');
     VB.liste().forEach(function (e) { var li = el('li'); li.appendChild(el('span', 'kasten')); li.appendChild(el('span', 'schon', e.t)); ul.appendChild(li); });

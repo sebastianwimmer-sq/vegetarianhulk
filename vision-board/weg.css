@@ -382,3 +382,27 @@ html[data-welt="nebel"] .fertig .rahmen::before{display:none}
 }
 html[data-welt="nebel"] .abzug h1{color:var(--tinte);text-shadow:none}
 html[data-welt="nebel"] .abzug .foto .vb-foto-wahl{color:#5d4f3c!important;text-decoration-color:rgba(93,79,60,.4)}
+
+/* Bucket List je Welt (cc Runde 4) */
+/* Hütte: ein abgerissener Block-Zettel mit Rand und Linien, an die Wand gepinnt, daneben der Bleistift */
+html[data-welt="huette"] .buchseite{max-width:470px;padding:34px 22px 26px 58px;border:0;border-radius:0;rotate:-1.4deg;transform:none;
+  background:linear-gradient(90deg,transparent 44px,rgba(200,40,40,.45) 44px 45.5px,transparent 45.5px),repeating-linear-gradient(180deg,transparent 0 33px,rgba(70,110,170,.22) 33px 34.2px),#f6f0e2;
+  background-position:0 0,0 6px,0 0;box-shadow:var(--schatten-blatt)}
+html[data-welt="huette"] .buchseite::before{top:12px;left:52%}
+html[data-welt="huette"] .buchseite h1{font-size:clamp(27px,7vw,36px)}
+html[data-welt="huette"] .eintraege .kasten{border:1.7px solid #3a2f24;border-radius:3px 1px 4px 2px;rotate:-3deg}
+html[data-welt="huette"] .eintraege li:nth-child(even) .kasten{rotate:4deg;border-radius:1px 4px 2px 3px}
+html[data-welt="huette"] .eintraege .schon,html[data-welt="huette"] input.eintrag{font-family:var(--display);font-style:italic;font-size:17px}
+html[data-welt="huette"] .buchseite::after{content:"";position:absolute;right:8%;bottom:-30px;width:min(52%,210px);height:13px;rotate:-7deg;
+  background:linear-gradient(90deg,#2a2622 0 3%,#e6c79c 3% 13%,#f0c22a 13% 90%,#b8b5ad 90% 94%,#d98b8b 94%);clip-path:polygon(0 50%,13% 0,100% 0,100% 100%,13% 100%);filter:drop-shadow(0 4px 3px rgba(0,0,0,.6))}
+html[data-welt="huette"] .buchseite{margin-bottom:34px}
+/* Gipfelbuch: die Listen-Seite im Buch, mit Reiter am Rand und Lesebändchen */
+html[data-welt="buch"] .buchseite{min-height:min(62svh,600px);border-left:0;border-radius:2px 6px 6px 2px;transform:none;
+  background:#f5eedf url(material/papier-buch.webp) center/cover;box-shadow:inset 16px 0 20px -14px rgba(60,40,10,.5),6px 6px 0 -2px #e6dcc4,9px 10px 0 -3px #cfc2a3,12px 14px 0 -4px #bfb090,var(--schatten-blatt)}
+html[data-welt="buch"] .buchseite::before{content:attr(data-reiter);position:absolute;right:-30px;top:84px;width:30px;padding:12px 0;writing-mode:vertical-rl;text-align:center;
+  font:italic 600 13px/1 var(--display);color:#1d1a14;background:#e9dfc6;border-radius:0 4px 4px 0;box-shadow:inset 3px 0 4px -2px rgba(0,0,0,.25),3px 3px 5px rgba(0,0,0,.4)}
+html[data-welt="buch"] .buchseite::after{content:"";position:absolute;bottom:-52px;left:38%;width:14px;height:64px;z-index:-1;background:linear-gradient(90deg,#6e1616,#9b2323 50%,#6e1616);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+html[data-welt="buch"] .eintraege li{border-bottom:0}
+html[data-welt="buch"] .eintraege .kasten{border:1.4px solid #1d1a14;border-radius:0;box-shadow:2px 2px 0 rgba(4,89,39,.25)}
+@media (max-width:899px){html[data-welt="buch"] .buchseite{margin-right:30px;width:auto}}
+html[data-welt="buch"] .buchseite{margin-bottom:56px}
