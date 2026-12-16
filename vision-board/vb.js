@@ -296,12 +296,15 @@
         return new Promise(function (ja) { c.toBlob(ja, 'image/png'); });
       });
   }
-  /* Bucket List aufs Sperrbild: eine Karte in der Mitte zwischen Taschenlampe (links) und Kamera (rechts), bis zu vier offene
-     Einträge, erlebte zählen mit. Die Ecken unten (je 340 px) bleiben frei, das misst der E2E am Bild. */
+  /* Bucket List aufs Sperrbild: eine Karte in der Mitte zwischen Taschenlampe (links) und Kamera (rechts), bis zu drei offene
+     Einträge mit je zwei Zeilen, erlebte zählen mit. Die Ecken unten (je 340 px) bleiben frei, das misst der E2E am Bild. */
   function listeMalen(ctx, g, y) {
     var l = stand.liste || []; if (!l.length) return;
-    var erlebt = l.filter(function (e) { return e.am; }).length, offen = l.filter(function (e) { return !e.am; }).slice(0, 4);
-    var w = 440, x = (SB.b - w) / 2, h = 84 + Math.max(offen.length, 1) * 52;
+    var erlebt = l.filter(function (e) { return e.am; }).length, offen = l.filter(function (e) { return !e.am; }).slice(0, 3);
+    var w = 440, x = (SB.b - w) / 2;
+    ctx.font = '400 25px Inter, system-ui, sans-serif';
+    var zl = offen.map(function (e) { return zeilen(ctx, e.t, w - 96, 2); });
+    var h = 84 + zl.reduce(function (s, z) { return s + z.length * 32 + 16; }, 0) + (offen.length ? 0 : 40);
     ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 12;
     ctx.fillStyle = g.liste; ctx.fillRect(x, y, w, h); ctx.restore();
     ctx.textAlign = 'left'; ctx.fillStyle = g.listeSchrift; ctx.font = '500 34px "Playfair Display", Georgia, serif';
@@ -309,10 +312,12 @@
     ctx.textAlign = 'right'; ctx.font = '500 24px Inter, system-ui, sans-serif'; ctx.globalAlpha = .8;
     ctx.fillText(erlebt + (EN ? ' of ' : ' von ') + l.length + (EN ? ' done' : ' erlebt'), x + w - 26, y + 48); ctx.globalAlpha = 1;
     ctx.textAlign = 'left'; ctx.font = '400 25px Inter, system-ui, sans-serif';
-    offen.forEach(function (e, i) {
-      var sx = x + 26, sy = y + 104 + i * 52;
+    var sy = y + 104;
+    zl.forEach(function (z) {
+      var sx = x + 26;
       ctx.strokeStyle = g.listeSchrift; ctx.lineWidth = 2.5; ctx.strokeRect(sx, sy - 22, 26, 26);
-      ctx.fillText(zeilen(ctx, e.t, w - 96, 1)[0] || '', sx + 42, sy);
+      z.forEach(function (zeile, k) { ctx.fillText(zeile, sx + 42, sy + k * 32); });
+      sy += z.length * 32 + 16;
     });
   }
   function sperrbildKnopf(nav) {
