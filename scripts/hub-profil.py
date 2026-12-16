@@ -56,9 +56,9 @@ def einbauen(slug):
         if PROFIL.search(stueck):
             stueck = PROFIL.sub(lambda _: neu, stueck, count=1)
         else:
-            alt = '<span class="tk-row__go">'
+            alt = '<span class="tk-row__chev">'
             if stueck.count(alt) != 1:
-                raise SystemExit(f"🔴 {hub.relative_to(WURZEL)} {slug}: Anker tk-row__go nicht eindeutig")
+                raise SystemExit(f"🔴 {hub.relative_to(WURZEL)} {slug}: Anker tk-row__chev nicht eindeutig")
             stueck = stueck.replace(alt, neu + "\n          " + alt)
         hub.write_text(t[:a] + stueck + t[e:], encoding="utf-8")
         print(f"  ✓ {hub.relative_to(WURZEL)}: Profil {slug}")
@@ -96,8 +96,8 @@ def pruefen():
 
 def selbsttest():
     mit = ('<li class="tk-row rv" data-name="aa x"><span class="tk-row__side">'
-           + svg([(0, 1000), (1, 1500), (2, 1000)]) + '<span class="tk-row__go">x</span></span></li>')
-    ohne = '<li class="tk-row rv" data-name="bb x"><span class="tk-row__side"><span class="tk-row__go">x</span></span></li>'
+           + svg([(0, 1000), (1, 1500), (2, 1000)]) + '<span class="tk-row__chev">x</span></span></li>')
+    ohne = '<li class="tk-row rv" data-name="bb x"><span class="tk-row__side"><span class="tk-row__chev">x</span></span></li>'
     faelle = [("Zeile mit Profil", mit, ["aa"], ([], [])),
               ("Zeile ohne Profil", ohne, ["bb"], (["bb"], [])),
               ("Tour ohne Zeile", mit, ["cc"], ([], ["cc"])),
