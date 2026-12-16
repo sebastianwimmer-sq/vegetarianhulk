@@ -29,11 +29,11 @@ body{overflow-x:clip;min-height:100dvh}
 .szene .korn{inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* ── Kopf: zurück zum Start links, rechts der Aufstieg als echtes Höhenprofil */
-.kopf{position:relative;z-index:3;display:grid;grid-template-columns:auto 1fr;align-items:end;gap:18px;padding:max(10px,env(safe-area-inset-top)) clamp(16px,4vw,44px) 0}
+.kopf{position:relative;z-index:3;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:18px;padding:max(10px,env(safe-area-inset-top)) clamp(16px,4vw,44px) 0}
 .kopf>a{white-space:nowrap;color:var(--schrift-hell-2);text-decoration:none;font:500 14px/1 var(--text);min-height:44px;display:inline-flex;align-items:center}
 .kopf>a:hover{color:var(--schrift-hell)}
 .kopf>a:focus-visible{outline:2px solid var(--morgen);outline-offset:3px;border-radius:3px}
-.aufstieg{justify-self:end;width:min(100%,320px);display:grid;gap:3px}
+.aufstieg{justify-self:end;width:min(100%,320px);min-width:0;display:grid;gap:3px}
 .aufstieg svg{display:block;width:100%;height:30px;overflow:visible}
 .aufstieg .rest{fill:none;stroke:rgba(244,238,226,.3);stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-dasharray:2 3}
 .aufstieg .gegangen{fill:none;stroke:var(--morgen);stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
@@ -251,9 +251,9 @@ html[data-welt="huette"] .karte::after{content:"";position:absolute;top:10px;rig
 html[data-welt="huette"] .buchseite{background:#f4ecdc url(material/papier-huette.webp) 0 0/520px;border-left:0;border-radius:2px;box-shadow:var(--schatten-blatt);transform:rotate(1deg)}
 html[data-welt="huette"] .buchseite::before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6dc 0 12%,#d8b25c 32%,#8a6420 70%,#47320f);box-shadow:0 3px 4px rgba(0,0,0,.55)}
 /* Fortschritt Hütte: Nägel an der Leiste, an jedem hängt nach seinem Bereich ein kleiner Abzug */
-.naegel{list-style:none;margin:0;padding:6px 0 0;gap:clamp(6px,2.2vw,12px);justify-content:flex-end;align-items:flex-start;height:44px;position:relative}
+.naegel{list-style:none;margin:0;padding:6px 0 0;gap:clamp(3px,1.6vw,12px);min-width:0;justify-content:flex-end;align-items:flex-start;height:44px;position:relative}
 .naegel::before{content:"";position:absolute;left:-6px;right:-6px;top:4px;height:3px;border-radius:2px;background:linear-gradient(#6b4a2a,#3a2614);box-shadow:0 2px 3px rgba(0,0,0,.5)}
-.naegel li{position:relative;width:22px;height:26px;margin-top:4px;flex:none}
+.naegel li{position:relative;flex:0 1 22px;min-width:12px;height:26px;margin-top:4px}
 .naegel li::before{content:"";position:absolute;top:-3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#c9b48a;box-shadow:0 1px 1px #000;z-index:2}
 .naegel img,.naegel li.zettel::after,.naegel li.ziel::after{position:absolute;inset:2px 0 0;width:100%;height:24px;padding:2px 2px 5px;background:#f7f2e8;object-fit:cover;box-shadow:0 3px 5px rgba(0,0,0,.6);opacity:0;translate:0 -8px;rotate:-6deg;transition:opacity .5s var(--ease),translate .7s var(--ease),rotate .9s var(--ease)}
 .naegel li.zettel::after{content:"";background:#efe5d0;height:20px}
@@ -286,8 +286,8 @@ html[data-welt="buch"] .abzug figcaption{background:none;padding:12px 2px 0}
 html[data-welt="buch"] .abzug h1{color:var(--tinte);font-style:normal}
 
 html[data-welt="buch"] .bereich{padding-top:clamp(64px,18vw,84px)}
-.reiter{list-style:none;margin:0;padding:0;gap:3px;justify-content:flex-end;height:40px;align-items:flex-start}
-.reiter li{width:clamp(18px,6vw,30px);height:22px;border-radius:0 0 3px 3px;background:#c8bc9e;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12),0 2px 3px rgba(0,0,0,.4);transition:height .6s var(--ease),background .4s}
+.reiter{list-style:none;margin:0;padding:0;gap:3px;min-width:0;justify-content:flex-end;height:40px;align-items:flex-start}
+.reiter li{flex:0 1 30px;min-width:12px;height:22px;border-radius:0 0 3px 3px;background:#c8bc9e;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12),0 2px 3px rgba(0,0,0,.4);transition:height .6s var(--ease),background .4s}
 .reiter li.da{background:#e9dfc6;height:26px;background-image:radial-gradient(circle at 50% 70%,#045927 0 4px,transparent 4.5px)}
 .reiter li.jetzt{height:36px;background:#f5eedf}
 /* Finale Buch: der Stempel „2027“ kommt mit Gewicht auf die Seite */
@@ -308,3 +308,77 @@ html[data-welt="buch"] .bereich{padding-top:clamp(64px,18vw,84px)}
   @keyframes pendel{0%{opacity:0;transform:rotate(-16deg) translateY(-20px)}40%{opacity:1;transform:rotate(3deg)}70%{transform:rotate(-5.5deg)}100%{transform:rotate(-4deg)}}
 }
 @media (max-width:899px){.cluster .mini{width:52px}.stempel-gross{right:-12%}}
+
+/* ════════ Runde 3 (cc 16.12.) ════════ */
+/* Nebelmeer: das Tal bleibt sichtbar; geschrieben wird auf einem Schreibbrett aus Holz mit Klemme, nicht auf Glas */
+html[data-welt="nebel"] .szene .nacht{opacity:calc(.42 - var(--licht) * .38)}
+html[data-welt="nebel"] .karte{color:var(--tinte);border-radius:5px;-webkit-backdrop-filter:none;backdrop-filter:none;transform:rotate(-.6deg);
+  background:var(--papier) url(material/papier-huette.webp) 0 0/520px;border:9px solid #6e4b2c;border-top-width:22px;
+  border-image:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 2px 0 #3d2814,0 30px 50px -24px rgba(0,0,0,.85),0 60px 80px -50px rgba(255,170,90,.3)}
+html[data-welt="nebel"] .karte::before{display:block;inset:-22px -9px -9px;border-radius:5px;background:linear-gradient(90deg,rgba(255,255,255,.08),transparent 20%,rgba(0,0,0,.12) 60%,rgba(255,255,255,.06)),repeating-linear-gradient(88deg,rgba(0,0,0,.06) 0 2px,transparent 2px 9px);z-index:-1}
+html[data-welt="nebel"] .karte::after{content:"";position:absolute;top:-30px;left:50%;width:96px;height:30px;margin-left:-48px;border-radius:6px 6px 3px 3px;
+  background:linear-gradient(180deg,#e7e9ec,#9aa1a8 55%,#6c737a);box-shadow:inset 0 1px 0 #fff,0 3px 5px rgba(0,0,0,.5)}
+html[data-welt="nebel"] .frage{color:var(--tinte)}html[data-welt="nebel"] .hilfe{color:#5d5446}
+html[data-welt="nebel"] .zeile:focus-within .frage{color:#9a4a12}
+html[data-welt="nebel"] textarea.schrift,html[data-welt="nebel"] input.schrift{color:var(--tinte);caret-color:#9a4a12;--linie:rgba(31,24,18,.18)}
+html[data-welt="nebel"] textarea.schrift::placeholder,html[data-welt="nebel"] input.schrift::placeholder{color:#8b8172}
+html[data-welt="nebel"] textarea.schrift:focus{background-image:repeating-linear-gradient(180deg,transparent 0 28px,rgba(154,74,18,.55) 28px 30px)}
+html[data-welt="nebel"] input.schrift:focus{background-image:linear-gradient(180deg,transparent 36px,rgba(154,74,18,.55) 36px 38px)}
+html[data-welt="nebel"] .buchseite{color:var(--tinte);background:var(--papier) url(material/papier-huette.webp) 0 0/520px;border:9px solid #6e4b2c;border-top-width:22px;border-radius:5px;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 2px 0 #3d2814,0 30px 50px -24px rgba(0,0,0,.85)}
+html[data-welt="nebel"] .buchseite .unter{color:#5d5446}html[data-welt="nebel"] .eintraege .kasten{border-color:rgba(31,24,18,.55)}
+
+/* Ankommen: je Welt ein eigener Aufbau, das Sperrbild ist Teil der Szene */
+.fertig .handy .uhr{display:block}
+html[data-welt="huette"] .fertig .handy,html[data-welt="buch"] .fertig .handy{border-radius:0;box-shadow:none;background:#f7f2e8}
+/* Hütte: das Sperrbild hängt als großer Abzug an der Wand, die sechs Bereiche drum herum, der Text ist ein Zettel darunter */
+html[data-welt="huette"] .fertig .rahmen::before{inset:-40% -60%;background:radial-gradient(closest-side,rgba(255,207,138,.38),transparent)}
+html[data-welt="huette"] .fertig .handy{padding:7px 7px 30px;rotate:-2.5deg;box-shadow:0 1px 1px rgba(0,0,0,.3),0 18px 30px -10px rgba(0,0,0,.8)}
+html[data-welt="huette"] .fertig .handy img{height:100%;border-radius:0}
+html[data-welt="huette"] .fertig .rahmen::after{content:"";position:absolute;z-index:3;top:-8px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6dc 0 12%,#d8b25c 32%,#8a6420 70%,#47320f);box-shadow:0 3px 4px rgba(0,0,0,.55)}
+html[data-welt="huette"] .cluster .mini{width:clamp(78px,23vw,128px)}
+html[data-welt="huette"] .cluster .mini:nth-child(1){left:-82%;top:-2%}html[data-welt="huette"] .cluster .mini:nth-child(2){left:-96%;top:34%}html[data-welt="huette"] .cluster .mini:nth-child(3){left:-74%;top:68%}
+html[data-welt="huette"] .cluster .mini:nth-child(4){right:-80%;top:-4%}html[data-welt="huette"] .cluster .mini:nth-child(5){right:-98%;top:32%}html[data-welt="huette"] .cluster .mini:nth-child(6){right:-72%;top:66%}
+html[data-welt="huette"] .fertig .text{position:relative;padding:22px 22px 20px;color:var(--tinte);background:var(--papier) url(material/papier-huette.webp) 0 0/520px;box-shadow:var(--schatten-blatt);rotate:.8deg;text-align:left;max-width:440px;justify-self:center}
+html[data-welt="huette"] .fertig .text::before{content:"";position:absolute;top:-9px;left:40%;width:86px;height:22px;rotate:-3deg;background:rgba(236,226,200,.78);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+html[data-welt="huette"] .fertig h1{font-size:clamp(34px,8vw,56px);text-shadow:none;color:var(--tinte)}
+html[data-welt="huette"] .fertig .unter{color:#4a4034;text-shadow:none;margin-left:0}
+html[data-welt="huette"] .fertig .wieder{color:#5d4f3c;margin-left:0}
+html[data-welt="huette"] .fertig .neben{justify-content:flex-start}
+html[data-welt="huette"] .fertig .neben a,html[data-welt="huette"] .fertig .neben button{color:var(--tinte)}
+/* Gipfelbuch: die letzte Seite. Das Sperrbild ist eingeklebt, der Stempel landet auf der Seite */
+html[data-welt="buch"] .fertig{color:var(--tinte);padding:clamp(20px,5vw,44px);border-radius:2px 8px 8px 2px;background:#f5eedf url(material/papier-buch.webp) center/cover;
+  box-shadow:inset 18px 0 22px -16px rgba(60,40,10,.5),6px 6px 0 -2px #e6dcc4,9px 10px 0 -3px #cfc2a3,var(--schatten-blatt)}
+html[data-welt="buch"] .fertig .rahmen::before{display:none}
+html[data-welt="buch"] .fertig .handy{outline:6px solid #fbf7ee;rotate:2deg;box-shadow:0 10px 18px -8px rgba(0,0,0,.45)}
+html[data-welt="buch"] .fertig .handy::before{content:"";position:absolute;z-index:2;top:-6px;left:-6px;width:26px;height:26px;background:#1d1a14;clip-path:polygon(0 0,100% 0,0 100%)}
+html[data-welt="buch"] .fertig .rahmen::after{content:"";position:absolute;z-index:2;bottom:-8px;right:-8px;width:26px;height:26px;background:#1d1a14;clip-path:polygon(100% 0,100% 100%,0 100%);rotate:2deg}
+html[data-welt="buch"] .fertig h1{color:var(--tinte);text-shadow:none}
+html[data-welt="buch"] .fertig .unter{color:#4a4034;text-shadow:none}
+html[data-welt="buch"] .fertig .wieder{color:#5d4f3c}
+html[data-welt="buch"] .fertig .neben a,html[data-welt="buch"] .fertig .neben button{color:var(--tinte)}
+html[data-welt="buch"] .stempel-gross{right:-34%;bottom:-6%;background:rgba(245,238,223,.6);box-shadow:none;mix-blend-mode:multiply}
+/* Nebelmeer: das Sperrbild schwebt als Tafel vor der aufgehenden Sonne, ohne Gerät drum herum */
+html[data-welt="nebel"] .fertig .handy{border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 40px 60px -26px rgba(0,0,0,.8),0 70px 80px -50px rgba(255,170,90,.45)}
+html[data-welt="nebel"] .fertig .rahmen::before{display:none}
+@media (prefers-reduced-motion:no-preference){html[data-welt="nebel"] .fertig .handy{animation:schweben 7s ease-in-out 2s infinite alternate}}
+@media (max-width:899px){
+  html[data-welt="huette"] .fertig .handy{height:min(34dvh,300px)}
+  html[data-welt="huette"] .fertig{gap:26px;padding-top:12px}
+  html[data-welt="buch"] .fertig{margin:8px 4px 0}
+  html[data-welt="buch"] .fertig .handy{height:min(30dvh,270px)}
+}
+@media (min-width:900px){
+  html[data-welt="huette"] .fertig{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+  html[data-welt="huette"] .fertig .handy{height:min(54dvh,520px)}
+  /* Gipfelbuch am Desktop: ein aufgeschlagenes Buch, links das Bild, rechts die Fragen, in der Mitte der Bund */
+  html[data-welt="buch"] .bereich{column-gap:0;padding:34px 40px;border-radius:4px;background:#f5eedf url(material/papier-buch.webp) center/cover;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 0 0 10px #173a24,0 0 0 11px #0b1f12,var(--schatten-blatt);
+    background-image:linear-gradient(90deg,transparent 46%,rgba(60,40,10,.18) 49.6%,rgba(60,40,10,.32) 50%,rgba(60,40,10,.12) 50.6%,transparent 54%),url(material/papier-buch.webp)}
+  html[data-welt="buch"] .abzug{margin:10px 44px 0 6px}
+  html[data-welt="buch"] .abzug h1{color:var(--tinte)}
+  html[data-welt="buch"] .karte{background:none;box-shadow:none;padding:12px 6px 0 44px}
+  html[data-welt="buch"] .karte::before{display:none}
+  html[data-welt="buch"] .fertig{background-image:linear-gradient(90deg,transparent 46%,rgba(60,40,10,.18) 49.6%,rgba(60,40,10,.32) 50%,rgba(60,40,10,.12) 50.6%,transparent 54%),url(material/papier-buch.webp);box-shadow:0 0 0 10px #173a24,0 0 0 11px #0b1f12,var(--schatten-blatt);border-radius:4px;padding:40px 56px}
+}
+html[data-welt="nebel"] .abzug h1{color:var(--tinte);text-shadow:none}
+html[data-welt="nebel"] .abzug .foto .vb-foto-wahl{color:#5d4f3c!important;text-decoration-color:rgba(93,79,60,.4)}

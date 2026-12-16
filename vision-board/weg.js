@@ -11,7 +11,7 @@
     weltTitel: 'Where should your board hang?', weltUnter: 'All three carry what you just wrote. You can switch later.',
     welten: { huette: 'Prints on the wooden wall of a hut', nebel: 'Pictures floating above the valley', buch: 'A linen book with a stamp for each area' },
     malt: 'Painting your lock screen …',
-    fertigTitel: 'Your year is set.', fertigUnter: 'Save the lock screen. On the iPhone: open the image, Share, Use as Wallpaper.',
+    fertigTitel: 'Your year is set.', fertigUnter: 'Save the lock screen. iPhone: open the image, Share, Use as Wallpaper. Android: open the image, Set as wallpaper.',
     speichern: 'Save lock screen', zumBoard: 'Open your board', andereWelt: 'Other world', waehlen: 'Hang it here',
     wieder: 'Come back when you have done something. Then you tick it off on your board.',
     leer: 'still open', schritt: 'Step', liste: 'Bucket List', welt: 'World', fertig: 'Arrived'
@@ -22,7 +22,7 @@
     weltTitel: 'Wo soll dein Board hängen?', weltUnter: 'Alle drei tragen, was du gerade geschrieben hast. Wechseln kannst du später.',
     welten: { huette: 'Abzüge an der Holzwand einer Hütte', nebel: 'Bilder schweben über dem Tal', buch: 'Ein Leinenbuch mit Stempel je Bereich' },
     malt: 'Dein Sperrbild wird gemalt …',
-    fertigTitel: 'Dein Jahr steht.', fertigUnter: 'Speicher das Sperrbild. Auf dem iPhone: Bild öffnen, Teilen, Als Hintergrund.',
+    fertigTitel: 'Dein Jahr steht.', fertigUnter: 'Speicher das Sperrbild. iPhone: Bild öffnen, Teilen, Als Hintergrund. Android: Bild öffnen, Als Hintergrund festlegen.',
     speichern: 'Sperrbild speichern', zumBoard: 'Zu deinem Board', andereWelt: 'Andere Welt', waehlen: 'Hier aufhängen',
     wieder: 'Komm wieder, wenn du etwas geschafft hast. Dann hakst du es auf deinem Board ab.',
     leer: 'noch offen', schritt: 'Schritt', liste: 'Bucket List', welt: 'Welt', fertig: 'Angekommen'

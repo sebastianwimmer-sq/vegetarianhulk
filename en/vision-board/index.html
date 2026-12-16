@@ -120,6 +120,44 @@ body{background:transparent}
 .zimmer:focus-visible{outline:2px solid #fff3df;outline-offset:4px}
 @media (min-width:900px){.zimmer-reihe{grid-template-columns:repeat(3,minmax(0,1fr))}.zimmer{height:min(58vh,520px)}}
 @media (prefers-reduced-motion:no-preference){.zimmer{animation:zimmer-rein .9s var(--ease) both}.zimmer:nth-child(2){animation-delay:.08s}.zimmer:nth-child(3){animation-delay:.16s}@keyframes zimmer-rein{from{opacity:0;transform:translateY(24px)}}}
+
+/* Runde 3: drei Türen nebeneinander, ohne Scrollen als drei erkennbar; der Weg steigt von links nach rechts an.
+   Das Schild trägt den Namen der Welt wie ein Wegweiser sein Ziel. */
+.zimmer-reihe{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin-top:clamp(14px,3.6vw,30px)}
+.zimmer{height:min(46svh,380px);padding:10px 8px 12px;border-radius:4px 4px 2px 2px}
+.zimmer:nth-child(1){height:min(40svh,330px)}.zimmer:nth-child(3){height:min(52svh,430px)}
+.zimmer .zname{display:none}
+.zimmer .zline{display:none}
+.zimmer .ztun{height:38px;padding:0 8px 0 24px;margin:0 14px 0 0;font-size:clamp(12.5px,3.4vw,16px);white-space:nowrap;max-width:calc(100% - 14px)}
+.zimmer .ztun{background-image:linear-gradient(180deg,rgba(255,255,255,.28),transparent 40%,rgba(0,0,0,.06)),radial-gradient(circle at 11px 50%,#c8201c 0 4px,#fff4d6 4.5px 6px,transparent 6.5px)}
+.zimmer .ztun::after{right:-14px;width:15px}
+.zimmer .zweiter{display:block;margin-top:6px;font:italic 400 13px/1.25 var(--display);color:#efe6d6;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.zimmer[data-welt="huette"] .dinge img{width:44%}
+.zimmer[data-welt="huette"] .dinge img:nth-child(1){left:6%;top:9%}.zimmer[data-welt="huette"] .dinge img:nth-child(2){left:44%;top:17%}.zimmer[data-welt="huette"] .dinge img:nth-child(3){left:18%;top:36%}
+.zimmer[data-welt="nebel"] .dinge img{width:58%}
+.zimmer[data-welt="nebel"] .dinge img:nth-child(1){left:8%;top:8%}.zimmer[data-welt="nebel"] .dinge img:nth-child(2){left:36%;top:30%}
+.zimmer[data-welt="buch"] .dinge::before{width:72%;top:10%;font-size:clamp(14px,3.8vw,24px)}
+.zimmer[data-welt="nebel"] .grund{background-position:30% 70%}
+@media (min-width:700px){.zimmer-reihe{gap:16px}.zimmer{padding:18px}.zimmer .zline{display:block;font-size:14px}.zimmer .ztun{height:46px;padding:0 16px 0 32px;font-size:16px}.zimmer .ztun{background-image:linear-gradient(180deg,rgba(255,255,255,.28),transparent 40%,rgba(0,0,0,.06)),radial-gradient(circle at 15px 50%,#c8201c 0 5px,#fff4d6 5.5px 7.5px,transparent 8px)}.zimmer .ztun::after{right:-20px;width:21px}
+  .zimmer:nth-child(1){height:min(50vh,440px)}.zimmer:nth-child(2){height:min(56vh,490px)}.zimmer:nth-child(3){height:min(62vh,540px)}}
+
+@media (max-width:699px){
+  .zimmer{padding:10px 4px 10px}
+  .zimmer .ztun{height:34px;padding:0 4px 0 15px;margin-right:10px;max-width:none;font-size:clamp(11px,3.15vw,13px);letter-spacing:-.01em;
+    background-image:linear-gradient(180deg,rgba(255,255,255,.28),transparent 40%,rgba(0,0,0,.06)),radial-gradient(circle at 8px 50%,#c8201c 0 3px,#fff4d6 3.5px 4.5px,transparent 5px)}
+  .zimmer .ztun::after{right:-10px;width:11px}
+}
+
+@media (max-width:360px){.zimmer .ztun{white-space:normal;height:auto;min-height:34px;padding:4px 4px 4px 15px;line-height:1.05;text-align:left}}
+
+@media (max-height:700px) and (max-width:699px){
+  .held h1{font-size:clamp(30px,9vw,40px)}
+  .held .unter{font-size:14.5px;line-height:1.4}
+  .zimmer:nth-child(1){height:30svh}.zimmer:nth-child(2){height:34svh}.zimmer:nth-child(3){height:38svh}
+}
+
+@media (min-width:700px){.zimmer:nth-child(1){height:min(36vh,400px)}.zimmer:nth-child(2){height:min(41vh,450px)}.zimmer:nth-child(3){height:min(46vh,500px)}}
+@media (min-width:700px) and (max-height:800px){.held h1{font-size:clamp(44px,6.4vw,84px)}}
 </style>
 <!-- SPRACHE:KOPF -->
 <link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/vision-board/">
@@ -135,14 +173,14 @@ body{background:transparent}
 </header>
 <main>
   <div class="held">
-  <h1>My year <em>2027</em></h1>
+  <h1>My year 2027</h1>
   <p class="unter">Six areas, one wish each, what holds you back and what you do then. At the end you have your lock screen. Pick where your year should hang.</p>
   <nav class="zimmer-reihe" aria-label="Worlds">
-<a class="zimmer" data-welt="huette" href="/vision-board/weg.html?welt=huette"><span class="grund"></span><span class="dinge" aria-hidden="true"><img src="/vision-board/bild/berg.webp" alt="" width="300" height="300" decoding="async"><img src="/vision-board/bild/menschen.webp" alt="" width="300" height="300" decoding="async"><img src="/vision-board/bild/orte.webp" alt="" width="300" height="300" decoding="async"></span><span class="zname">Hut wall</span><span class="zline">Prints on the wooden wall, your plan on the back</span><span class="ztun">Start here</span></a>
-<a class="zimmer" data-welt="nebel" href="/vision-board/weg.html?welt=nebel"><span class="grund"></span><span class="dinge" aria-hidden="true"><img src="/vision-board/bild/berg.webp" alt="" width="300" height="300" decoding="async"><img src="/vision-board/bild/orte.webp" alt="" width="300" height="300" decoding="async"><img src="/vision-board/bild/glaube.webp" alt="" width="300" height="300" decoding="async"></span><span class="zname">Sea of fog</span><span class="zline">Pictures above the valley, it gets lighter with every area</span><span class="ztun">Start here</span></a>
-<a class="zimmer" data-welt="buch" href="/vision-board/weg.html?welt=buch"><span class="grund"></span><span class="dinge" aria-hidden="true"><img src="/vision-board/bild/berg.webp" alt="" width="300" height="300" decoding="async"><img src="/vision-board/bild/orte.webp" alt="" width="300" height="300" decoding="async"><img src="/vision-board/bild/glaube.webp" alt="" width="300" height="300" decoding="async"></span><span class="zname">Summit book</span><span class="zline">A linen book, one page per area, a stamp at the end</span><span class="ztun">Start here</span></a>
+<a class="zimmer" data-welt="huette" href="/vision-board/weg.html?welt=huette"><span class="grund"></span><span class="dinge" aria-hidden="true"><img src="/vision-board/bild/berg.webp" alt="" width="300" height="300" decoding="async"><img src="/vision-board/bild/menschen.webp" alt="" width="300" height="300" decoding="async"><img src="/vision-board/bild/orte.webp" alt="" width="300" height="300" decoding="async"></span><span class="zline">Prints on the wooden wall, your plan on the back</span><span class="ztun">Hut wall</span></a>
+<a class="zimmer" data-welt="nebel" href="/vision-board/weg.html?welt=nebel"><span class="grund"></span><span class="dinge" aria-hidden="true"><img src="/vision-board/bild/berg.webp" alt="" width="300" height="300" decoding="async"><img src="/vision-board/bild/orte.webp" alt="" width="300" height="300" decoding="async"><img src="/vision-board/bild/glaube.webp" alt="" width="300" height="300" decoding="async"></span><span class="zline">Pictures above the valley, it gets lighter with every area</span><span class="ztun">Sea of fog</span></a>
+<a class="zimmer" data-welt="buch" href="/vision-board/weg.html?welt=buch"><span class="grund"></span><span class="dinge" aria-hidden="true"><img src="/vision-board/bild/berg.webp" alt="" width="300" height="300" decoding="async"><img src="/vision-board/bild/orte.webp" alt="" width="300" height="300" decoding="async"><img src="/vision-board/bild/glaube.webp" alt="" width="300" height="300" decoding="async"></span><span class="zline">A linen book, one page per area, a stamp at the end</span><span class="ztun">Summit book</span></a>
   </nav>
-  <p class="hinweis">Your board stays on this device. Nobody but you sees it unless you share your own link.</p>
+  <p class="hinweis">Free, no sign-up. Your board stays on this device. Nobody but you sees it unless you share your own link.</p>
   </div>
   <p class="vh-fuss"><a href="/en/">vegetarianhulk.de</a> · <a href="/impressum.html">Imprint</a> · <a href="/datenschutz.html#vision-board">Privacy</a><br>The imagery of the three worlds was made with AI (Higgsfield).</p>
 </main>
