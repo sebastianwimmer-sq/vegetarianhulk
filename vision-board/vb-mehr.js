@@ -10,17 +10,17 @@
     abhaken: 'Tick off', mehr: 'More', titel: 'What have you done?', unter: 'Tick off an area when it has happened. The day is kept.',
     bereiche: 'Your six areas', liste: 'Bucket list', zu: 'Back to the board', geschafft: 'Done', offen: 'Mark as not done yet',
     wechseln: 'Switch world', listeBearbeiten: 'Edit bucket list', sperr: 'Save lock screen', wegNochmal: 'Go through the steps again',
-    neu: 'Start again', recht: 'Imprint', daten: 'Privacy', mehrTitel: 'More', von: ' of ', erledigt: ' done', leer: 'Nothing on your list yet.'
+    neu: 'Start again', recht: 'Imprint', daten: 'Privacy', mehrTitel: 'More', hier: 'you are here', seite: 'vegetarianhulk.de', fragen: 'Questions', von: ' of ', erledigt: ' done', leer: 'Nothing on your list yet.'
   } : {
     abhaken: 'Abhaken', mehr: 'Mehr', titel: 'Was hast du geschafft?', unter: 'Hak einen Bereich ab, wenn er passiert ist. Der Tag bleibt stehen.',
     bereiche: 'Deine sechs Bereiche', liste: 'Bucket List', zu: 'Zurück zum Board', geschafft: 'Geschafft', offen: 'Wieder offen',
     wechseln: 'Welt wechseln', listeBearbeiten: 'Bucket List bearbeiten', sperr: 'Sperrbild speichern', wegNochmal: 'Schritte nochmal durchgehen',
-    neu: 'Neu beginnen', recht: 'Impressum', daten: 'Datenschutz', mehrTitel: 'Mehr', von: ' von ', erledigt: ' geschafft', leer: 'Noch nichts auf deiner Liste.'
+    neu: 'Neu beginnen', recht: 'Impressum', daten: 'Datenschutz', mehrTitel: 'Mehr', hier: 'hängt hier', seite: 'vegetarianhulk.de', fragen: 'Fragen', von: ' von ', erledigt: ' geschafft', leer: 'Noch nichts auf deiner Liste.'
   };
   var MONATE = EN ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] : ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'];
   function tag(iso) { var p = iso.split('-'); return EN ? MONATE[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] : (+p[2]) + '. ' + MONATE[+p[1] - 1] + ' ' + p[0]; }
   var WS = document.querySelector('script[data-welt]'), welt = WS ? WS.dataset.welt : 'nebel';
-  var HAKEN = '<span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  var HAKEN = '<span>' + VB.haken + '</span>';
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
   document.documentElement.classList.add('vb-ruhig');
@@ -35,7 +35,7 @@
     '.vbm li{grid-template-columns:44px 1fr!important}.vbm li.da .vbm-name{opacity:.75}' +
     '.vbm-menue{list-style:none;padding:0;margin:16px 0 0}.vbm-menue li{display:block!important;padding:0!important}' +
     '.vbm-menue a,.vbm-menue button{display:flex;align-items:center;width:100%;min-height:52px;padding:0 6px;border:0;background:none;color:inherit;font:500 17px/1.2 Inter,system-ui,sans-serif;text-align:left;text-decoration:none;cursor:pointer}' +
-    '.vbm-menue a[aria-current]{font-weight:700}.vbm-menue a[aria-current]::after{content:" ✓";margin-left:6px}' +
+    '.vbm-menue a[aria-current]{font-weight:700}.vbm-hier{margin-left:auto;padding-left:12px;font:400 13px/1 Inter,system-ui,sans-serif;opacity:.7}' +
     '.vbm-menue .klein a{min-height:44px;font-size:14px;opacity:.75;display:inline-flex;width:auto;margin-right:16px}' +
     '.vbm-menue a:focus-visible,.vbm-menue button:focus-visible{outline:2px solid #e9c98a;outline-offset:-2px}' +
     // Gestaltungsrunde 16.12.: Abhaken ist Stempeln. Offen ein gestrichelter Kreis, geschafft ein Tintenstempel mit Gewicht.
@@ -57,11 +57,11 @@
 
   function blatt(id, titel, unter) {
     var d = el('dialog', 'vbl vbm vbl-' + welt); d.id = id; d.setAttribute('aria-labelledby', id + '-t');
-    var b = el('div', 'vbl-blatt'), h = el('h2', '', titel); h.id = id + '-t'; b.appendChild(h);
+    var b = el('div', 'vbl-blatt'), h = el('h2', '', titel); h.id = id + '-t';
+    var kopf = el('div', 'vb-blatt-kopf'); kopf.appendChild(VB.zurueckKnopf(T.zu, function () { d.close(); })); b.appendChild(kopf); b.appendChild(h);
     if (unter) b.appendChild(el('p', 'vbl-unter', unter));
     var inhalt = el('div'); b.appendChild(inhalt);
-    var zu = el('button', 'vbl-zu', T.zu); zu.type = 'button'; zu.addEventListener('click', function () { d.close(); }); b.appendChild(zu);
-    d.appendChild(b); d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    d.appendChild(b); d.addEventListener('close', function () { VB.blattZu(d); }); d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
     document.body.appendChild(d);
     return { d: d, inhalt: inhalt };
   }
@@ -108,7 +108,7 @@
     var x = mehr.inhalt; x.innerHTML = '';
     x.appendChild(el('h3', '', T.wechseln));
     var w = el('ul', 'vbm-menue');
-    VB.welten.forEach(function (v) { var li = el('li'), a = el('a', '', v.name); a.href = v.datei; if (v.id === welt) a.setAttribute('aria-current', 'page'); li.appendChild(a); w.appendChild(li); });
+    VB.welten.forEach(function (v) { var li = el('li'), a = el('a', '', v.name); a.href = v.datei; if (v.id === welt) { a.setAttribute('aria-current', 'page'); a.appendChild(el('span', 'vbm-hier', T.hier)); } li.appendChild(a); w.appendChild(li); });
     x.appendChild(w);
     var m = el('ul', 'vbm-menue');
     function punkt(text, f) { var li = el('li'), b = el('button', '', text); b.type = 'button'; b.addEventListener('click', f); li.appendChild(b); m.appendChild(li); return b; }
@@ -119,8 +119,8 @@
     var leeren = document.getElementById('leeren');
     // Zweimal tippen wie bisher (VB.sicher); danach beginnt der Weg von vorn
     if (leeren) { var nb = punkt(T.neu, function () { leeren.click(); if (!VB.weg().fertig) { location.href = 'weg.html'; return; } nb.textContent = leeren.textContent; setTimeout(function () { nb.textContent = T.neu; }, 5000); }); }
-    var recht = el('li', 'klein'); recht.innerHTML = '<a href="/impressum.html"></a><a href="/datenschutz.html#vision-board"></a>';
-    recht.children[0].textContent = T.recht; recht.children[1].textContent = T.daten; m.appendChild(recht);
+    var recht = el('li', 'klein'); recht.innerHTML = '<a href="./#fragen"></a><a href="' + (EN ? '/en/' : '/') + '"></a><a href="/impressum.html"></a><a href="/datenschutz.html#vision-board"></a>';
+    recht.children[0].textContent = T.fragen; recht.children[1].textContent = T.seite; recht.children[2].textContent = T.recht; recht.children[3].textContent = T.daten; m.appendChild(recht);
     x.appendChild(m);
   }
 
@@ -128,11 +128,11 @@
     var nav = document.getElementById('vb-welten'); if (!nav) return false;
     if (nav.querySelector('.vb-abhaken')) return true;
     var a = el('button', 'vb-sperr vb-abhaken', T.abhaken); a.type = 'button'; a.setAttribute('aria-haspopup', 'dialog');
-    a.addEventListener('click', function () { abhakenZeichnen(); ab.d.showModal(); var h = ab.d.querySelector('.vbl-haken'); if (h) h.focus(); });
+    a.addEventListener('click', function () { abhakenZeichnen(); ab.d.showModal(); VB.blattAuf(function () { ab.d.close(); }, ab.d); var h = ab.d.querySelector('h2'); h.tabIndex = -1; h.focus(); });
     ab.d.addEventListener('close', function () { a.focus(); });
     nav.insertBefore(a, nav.firstChild);
     var m = el('button', 'vb-sperr vb-mehr', T.mehr); m.type = 'button'; m.setAttribute('aria-haspopup', 'dialog');
-    m.addEventListener('click', function () { mehrZeichnen(); mehr.d.showModal(); var f = mehr.d.querySelector('a,button'); if (f) f.focus(); });
+    m.addEventListener('click', function () { mehrZeichnen(); mehr.d.showModal(); VB.blattAuf(function () { mehr.d.close(); }, mehr.d); var f = mehr.d.querySelector('h2'); f.tabIndex = -1; f.focus(); });
     mehr.d.addEventListener('close', function () { if (!document.querySelector('dialog[open]')) m.focus(); });
     nav.appendChild(m);
     return true;

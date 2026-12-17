@@ -64,6 +64,16 @@ h1 em{font-style:normal;color:var(--akzent);font-variant-numeric:lining-nums}
   @keyframes blaettern{from{transform:scale(1.06) translate3d(2%,0,0)}to{transform:scale(1) translate3d(-1%,-2%,0)}}
   @keyframes auf{from{opacity:0;transform:translateY(28px)}}
 }
+.fragen{max-width:760px;margin:clamp(56px,8vw,104px) 0 0}
+.fragen h2{font-family:var(--display);font-weight:500;font-size:clamp(34px,4.4vw,56px);line-height:1;letter-spacing:-.01em}
+.fragen details{border-bottom:1px solid rgba(242,238,228,.16)}.fragen details:first-of-type{margin-top:22px;border-top:1px solid rgba(242,238,228,.16)}
+.fragen summary{display:flex;justify-content:space-between;align-items:baseline;gap:18px;min-height:56px;padding:16px 2px;cursor:pointer;list-style:none;font-family:var(--display);font-size:clamp(20px,1.7vw,24px);line-height:1.25}
+.fragen summary::-webkit-details-marker{display:none}
+.fragen summary::after{content:"+";flex:none;font-size:1.3em;line-height:.8;color:var(--akzent);transition:transform .35s var(--ease)}
+.fragen details[open] summary::after{transform:rotate(45deg)}
+.fragen summary:hover{color:#fff}.fragen summary:focus-visible{outline:2px solid var(--akzent);outline-offset:4px}
+.fragen details p{max-width:62ch;padding:0 2px 20px;color:#d9d4c8}
+@media (prefers-reduced-motion:reduce){.fragen summary::after{transition:none}}
 @media (max-width:860px){.welten{grid-template-columns:minmax(0,1fr)}.welt .rahmen{aspect-ratio:16/11}.welt img{object-position:top center}}
 .topbar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1280px;margin:0 auto;padding:14px clamp(18px,4vw,48px) 0}.vh-marke,.sprache{color:var(--schrift-2);text-decoration:none;font-size:14px;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px;min-height:44px}.vh-marke:hover,.sprache:hover{color:var(--schrift)}.vh-marke:focus-visible,.sprache:focus-visible{outline:2px solid var(--akzent);outline-offset:3px;border-radius:4px}.vh-fuss{margin-top:22px;font-size:14px;color:var(--schrift-2)}.vh-fuss a{color:inherit;text-underline-offset:3px;display:inline-block;padding:12px 2px}
 
@@ -197,7 +207,18 @@ body{background:transparent}
   </nav>
   <p class="hinweis">Kostenlos, ohne Anmeldung. Dein Board bleibt auf diesem Gerät. Niemand außer dir sieht es, solange du keinen eigenen Link teilst.</p>
   </div>
-  <p class="vh-fuss"><a href="/">vegetarianhulk.de</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html#vision-board">Datenschutz</a><br>Die Bildwelten der drei Welten sind mit KI erstellt (Higgsfield).</p>
+  <section class="fragen" id="fragen" aria-labelledby="fragen-t">
+  <h2 id="fragen-t">Fragen und Antworten</h2>
+  <details><summary>Kostet das etwas?</summary><p>Nein. Du brauchst kein Konto und keine Anmeldung, und es gibt keine Werbung.</p></details>
+  <details><summary>Muss ich alles auf einmal machen?</summary><p>Nein. Es sind sechs Bereiche, dann deine Bucket List, dann suchst du dir die Welt aus. Du kannst jederzeit aufhören. Was du geschrieben hast, bleibt stehen, und beim nächsten Mal machst du dort weiter.</p></details>
+  <details><summary>Wo liegen meine Daten?</summary><p>Nur in diesem Browser auf diesem Gerät. Deine Texte und deine Fotos speichert der Browser selbst, wir bekommen nichts davon. Deshalb siehst du dein Board auf einem anderen Handy oder in einem anderen Browser nicht.</p></details>
+  <details><summary>Wer sieht mein Board?</summary><p>Niemand außer dir, solange du keinen Link teilst. Wer deinen Link hat, sieht dein Board mit Texten, Fotos und Bucket List, kann aber nichts ändern. Verschlüsselt wird es in deinem Browser, der Schlüssel steht nur im Link. Wir können es nicht lesen.</p></details>
+  <details><summary>Wie teile ich mein Board?</summary><p>Tipp auf deinem Board auf Teilen. Du bekommst einen eigenen Link zum Kopieren. Wenn du danach etwas änderst, ändert sich das Board hinter dem Link mit. Löschen kannst du den Link im selben Fenster.</p></details>
+  <details><summary>Kann ich später noch etwas ändern?</summary><p>Ja. Tipp auf deinem Board ein Bild an und schreib darüber. Unter Mehr gehst du die Schritte nochmal durch, bearbeitest die Bucket List oder wechselst die Welt. Dabei geht nichts verloren.</p></details>
+  <details><summary>Wie kommt das Board aufs Handy?</summary><p>Mit Sperrbild speichern bekommst du ein Bild in Handygröße. Am iPhone öffnest du es, tippst auf Teilen und dann auf Als Hintergrund. Bei Android öffnest du es und wählst Als Hintergrund festlegen. Das Bild kannst du auch verschicken oder ausdrucken. Eine eigene Druckfassung gibt es nicht.</p></details>
+  <details><summary>Wie lösche ich alles?</summary><p>Auf deinem Board unter Mehr auf Neu beginnen tippen, zweimal, damit nichts aus Versehen weg ist. Damit sind Texte, Fotos und Bucket List gelöscht. Einen geteilten Link löschst du unter Teilen. Wenn du die Website-Daten deines Browsers löschst, ist ebenfalls alles weg.</p></details>
+  </section>
+  <p class="vh-fuss"><a href="#fragen">Fragen</a> · <a href="/">vegetarianhulk.de</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html#vision-board">Datenschutz</a><br>Die Bildwelten der drei Welten sind mit KI erstellt (Higgsfield).</p>
 </main>
 <script src="vb.js"></script>
 <script src="start.js"></script>

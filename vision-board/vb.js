@@ -10,11 +10,11 @@
   var T = EN ? {
     welten: 'Choose world', foto: 'Choose your own photo', fotoAnders: 'Choose another photo', fotoWeg: 'Use the original picture',
     fotoLaeuft: 'Placing it …', fotoKaputt: 'That image could not be read. Use a JPG or PNG.', fotoNurJetzt: 'This photo stays only until you close the page. This browser does not store photos here.',
-    sperr: 'As lock screen', sperrKurz: 'Lock screen', malt: 'Painting …', gespeichert: 'Saved', nicht: 'Not saved', geht: 'Not possible here', titel: 'My year 2027', sicher: 'This replaces your board. Tap again'
+    sperr: 'As lock screen', sperrKurz: 'Lock screen', malt: 'Painting …', gespeichert: 'Saved', nicht: 'Not saved', geht: 'Not possible here', titel: 'My year 2027', zurueck: 'Back', sicher: 'This replaces your board. Tap again'
   } : {
     welten: 'Welt wechseln', foto: 'Eigenes Foto wählen', fotoAnders: 'Anderes Foto wählen', fotoWeg: 'Bild aus der Bildwelt nehmen',
     fotoLaeuft: 'Wird eingesetzt …', fotoKaputt: 'Das Bild ließ sich nicht lesen. Nimm ein JPG oder PNG.', fotoNurJetzt: 'Das Foto bleibt nur, bis du die Seite schließt. Dieser Browser legt hier keine Fotos ab.',
-    sperr: 'Als Sperrbild', sperrKurz: 'Sperrbild', malt: 'Wird gemalt …', gespeichert: 'Gespeichert', nicht: 'Nicht gespeichert', geht: 'Ging hier nicht', titel: 'Mein Jahr 2027', sicher: 'Das ersetzt dein Board. Nochmal tippen'
+    sperr: 'Als Sperrbild', sperrKurz: 'Sperrbild', malt: 'Wird gemalt …', gespeichert: 'Gespeichert', nicht: 'Nicht gespeichert', geht: 'Ging hier nicht', titel: 'Mein Jahr 2027', zurueck: 'Zurück', sicher: 'Das ersetzt dein Board. Nochmal tippen'
   };
   var SCHLUESSEL = 'vb2027', ALT = 'vb2027-entwurf', VERSION = 2, WELT_SCHLUESSEL = 'vb2027-welt';
   var WELTEN = [
@@ -160,7 +160,13 @@
   // Gespeichert werden Bytes statt Blob: WebKit lehnt Blobs in IndexedDB im privaten Modus ab (10.12., E2E iPhone);
   // ältere Einträge sind noch Blobs und werden weiter gelesen.
   function alsBlob(w) { return !w ? null : w instanceof Blob ? w : w.daten ? new Blob([w.daten], { type: w.typ || 'image/jpeg' }) : null; }
+  var FOTOS_WEG = 'vb2027-fotos-weg';
+  function fotosLeeren() {
+    return tx('readwrite', function (s) { return s.clear(); }).then(function () { try { localStorage.removeItem(FOTOS_WEG); } catch (e) {} });
+  }
   function fotosLaden() {
+    var weg = false; try { weg = localStorage.getItem(FOTOS_WEG) === '1'; } catch (e) {}
+    if (weg) return fotosLeeren().catch(function () {});
     return tx('readonly', function (s) { return s.getAllKeys(); }).then(function (keys) {
       return Promise.all((keys || []).map(function (k) {
         return tx('readonly', function (s) { return s.get(k); }).then(function (wert) { var blob = alsBlob(wert); if (blob && !nurLesen) fotos[k] = URL.createObjectURL(blob); });
@@ -362,7 +368,45 @@
       .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-vb-foto'] });
     abgleich();
   }
-  function start() { schalter(); beobachten(); }
+  /* Zurück (Sebi 17.12.: „zurück button“ fehlte): auf jedem Schirm und in jedem Blatt dasselbe Teil an derselben Stelle,
+     der Wegweiser vom Weiter-Knopf, nur weiß und mit der Spitze nach links (Wanderweg-Tafeln: gelb = Ziel, weiß = zurück).
+     Browser-Zurück und Wischen schließen ein offenes Blatt, statt die Seite zu verlassen (Material/Fiori: Schließen oben, immer gleich). */
+  var ZURUECK_CSS = '.vb-zurueck{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px 0 14px;margin-left:16px;border:0;border-radius:0 2px 2px 0;cursor:pointer;' +
+    'font:600 15px/1 Inter,system-ui,sans-serif;color:#1b1710;background:#f1ece2 linear-gradient(180deg,rgba(255,255,255,.45),transparent 45%,rgba(0,0,0,.05));' +
+    'filter:drop-shadow(0 0 .5px rgba(40,32,18,.55)) drop-shadow(0 6px 7px rgba(0,0,0,.38));text-decoration:none;transition:transform .25s cubic-bezier(.25,1,.5,1)}' +
+    '.vb-zurueck::before{content:"";position:absolute;top:0;left:-15px;width:16px;height:100%;background:inherit;clip-path:polygon(100% 0,0 50%,100% 100%)}' +
+    '.vb-zurueck:hover{transform:translateX(-3px)}.vb-zurueck:active{transform:translateX(-1px) translateY(1px)}' +
+    '.vb-zurueck:focus-visible{outline:2px solid #e9c98a;outline-offset:4px}' +
+    '.vb-blatt-kopf{position:sticky;top:-34px;z-index:2;display:flex;align-items:center;margin:-34px calc(-1 * clamp(20px,4vw,40px)) 10px;padding:12px clamp(20px,4vw,40px) 10px;background:inherit}' +
+    '.vb-karte-kopf{display:flex;margin:0 0 14px}dialog h2:focus,.vb-dlg h2:focus,[tabindex="-1"]:focus{outline:none}' +
+    '@media (prefers-reduced-motion:reduce){.vb-zurueck{transition:none}}';
+  function zurueckKnopf(text, klick) {
+    var k = document.createElement(klick && klick.href ? 'a' : 'button');
+    k.className = 'vb-zurueck'; k.textContent = text || T.zurueck;
+    if (klick && klick.href) k.href = klick.href; else { k.type = 'button'; if (klick) k.addEventListener('click', klick); }
+    return k;
+  }
+  // Ein Blatt ist ein Eintrag im Verlauf. Öffnet ein Blatt das nächste (Mehr → Bucket List), bleibt der Eintrag und gehört dem neuen.
+  var offenesBlatt = null, blattKey = null, gehtZurueck = false;
+  function eintragen() { try { if (!(history.state && history.state.vbBlatt)) history.pushState({ vbBlatt: 1 }, ''); } catch (e) {} }
+  function blattAuf(schliessen, key) {
+    offenesBlatt = schliessen; blattKey = key || schliessen;
+    if (!gehtZurueck) eintragen();
+  }
+  function blattZu(key) {
+    if (!offenesBlatt || (key && key !== blattKey)) return;
+    offenesBlatt = null; blattKey = null;
+    try { if (history.state && history.state.vbBlatt) { gehtZurueck = true; history.back(); } } catch (e) {}
+  }
+  window.addEventListener('popstate', function () {
+    if (gehtZurueck) { gehtZurueck = false; if (offenesBlatt) eintragen(); return; }
+    if (offenesBlatt) { var f = offenesBlatt; offenesBlatt = null; blattKey = null; f(); }
+  });
+
+  function start() {
+    schalter(); beobachten();
+    var css = document.createElement('style'); css.textContent = ZURUECK_CSS; document.head.appendChild(css);
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
   window.VB = {
@@ -389,6 +433,11 @@
     leeren: function () {
       if (nurLesen) return;
       stand = { version: VERSION, beispiel: false, bereiche: BEISPIEL.map(function (b) { return { id: b.id, name: b.name, bild: b.bild, wunsch: '', hindernis: '', plan: '', geschafft: '' }; }), liste: [], weg: wegSauber() };
+      // 17.12.: neu beginnen heißt auch die eigenen Fotos (vorher blieben sie im Browser und kamen auf dem leeren Board wieder)
+      // Merker zuerst (synchron): bricht ein Neuladen oder der Sprung in den Weg das Löschen ab, holt der nächste Start es nach
+      Object.keys(fotos).forEach(function (id) { URL.revokeObjectURL(fotos[id]); }); fotos = {};
+      try { localStorage.setItem(FOTOS_WEG, '1'); } catch (e) {}
+      fotosLeeren().catch(function () {});   // ohne IndexedDB (privates Fenster) gibt es keine Fotos zu löschen
       speichern();
     },
     beispielLaden: function () {
@@ -466,6 +515,10 @@
     voll: voll,
     fortschritt: function () { return stand.bereiche.filter(voll).length; },
     hoere: function (f) { hoerer.push(f); },
+    /* Zurück und Blätter: ein Teil für alle Schirme (siehe zurueckKnopf) */
+    zurueckKnopf: zurueckKnopf, blattAuf: blattAuf, blattZu: blattZu,
+    // Haken als Tintenstrich, mit der Hand gezogen (17.12.: der gleichmäßige Strich-Haken war ein Bibliotheks-Icon)
+    haken: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.4 9.3c1.5.5 2.7 1.6 3.7 3.1.3.5 1 .4 1.2-.1 1.4-3.9 3.6-6.9 6.6-9.1.4-.3 0-.9-.4-.7-3.1 1.6-5.6 4.4-7.3 7.8-.9-1.2-2.1-2-3.6-2.3-.6-.1-.9.8-.2 1.3z" fill="currentColor"/></svg>',
     ruhig: function () { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; },
     feinZeiger: function () { return window.matchMedia('(pointer: fine)').matches; }
   };

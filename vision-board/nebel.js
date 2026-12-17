@@ -45,6 +45,7 @@
   var ansicht=document.getElementById('ansicht'),schleier=document.getElementById('schleier'),offen=null,quelle=null;
   function hoehe(t){t.style.height='auto';t.style.height=t.scrollHeight+'px';}
   function oeffnen(k){
+    VB.blattAuf(schliessen, 'karte');
     var b=VB.bereich(k.dataset.id);offen=b;quelle=k;
     document.getElementById('a-foto').style.backgroundImage='url('+b.bild+')';document.getElementById('a-foto-feld').setAttribute('data-vb-foto',b.id);
     document.getElementById('a-titel').textContent=b.name;document.getElementById('a-bsp').hidden=!VB.istBeispiel();document.getElementById('a-gesichert').textContent='';
@@ -58,7 +59,7 @@
     setTimeout(function(){var t=ansicht.querySelector('textarea');if(t)t.focus({preventScroll:true});},ruhig?0:650);
   }
   function schliessen(){
-    if(!offen)return;var k=quelle,id=offen.id;
+    if(!offen)return;VB.blattZu('karte');var k=quelle,id=offen.id;
     var fertig=function(){ansicht.classList.remove('an');ansicht.getAnimations().forEach(function(x){x.cancel();});ansicht.style.transform='';offen=null;zeichnen();
       var neu=raum.querySelector('[data-id="'+id+'"]');if(neu){neu.style.transition='none';neu.style.opacity='1';requestAnimationFrame(function(){neu.style.transition='';});neu.focus({preventScroll:true});}};
     schleier.classList.remove('an');
@@ -67,6 +68,7 @@
     ansicht.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:'translate(-50%,-50%) translate('+(r.left+r.width/2-innerWidth/2)+'px,'+(r.top+r.height/2-innerHeight/2)+'px) scale('+(r.width/a.width)+','+(r.height/a.height)+')',opacity:.4}],{duration:560,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'}).onfinish=fertig;
   }
   raum.addEventListener('click',function(e){var k=e.target.closest('.kachel');if(k)oeffnen(k);});
+  (function(){var z=document.getElementById('a-zu'),f=document.getElementById('a-form'),k=document.createElement('div');z.className='vb-zurueck';k.className='vb-karte-kopf';k.appendChild(z);f.insertBefore(k,f.firstChild);})();
   document.getElementById('a-zu').addEventListener('click',schliessen);schleier.addEventListener('click',schliessen);
   addEventListener('keydown',function(e){if(e.key==='Escape'&&offen)schliessen();
     if(e.key==='Tab'&&offen){var f=[].slice.call(ansicht.querySelectorAll('textarea,button')),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});

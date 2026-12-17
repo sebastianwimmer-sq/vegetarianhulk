@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="vh-quelle" content="/vision-board/@a2cf2bda3dba3d2e">
+<meta name="vh-quelle" content="/vision-board/@ce8ca657d03e6dcb">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://board.vegetarianhulk.de; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -65,6 +65,16 @@ h1 em{font-style:normal;color:var(--akzent);font-variant-numeric:lining-nums}
   @keyframes blaettern{from{transform:scale(1.06) translate3d(2%,0,0)}to{transform:scale(1) translate3d(-1%,-2%,0)}}
   @keyframes auf{from{opacity:0;transform:translateY(28px)}}
 }
+.fragen{max-width:760px;margin:clamp(56px,8vw,104px) 0 0}
+.fragen h2{font-family:var(--display);font-weight:500;font-size:clamp(34px,4.4vw,56px);line-height:1;letter-spacing:-.01em}
+.fragen details{border-bottom:1px solid rgba(242,238,228,.16)}.fragen details:first-of-type{margin-top:22px;border-top:1px solid rgba(242,238,228,.16)}
+.fragen summary{display:flex;justify-content:space-between;align-items:baseline;gap:18px;min-height:56px;padding:16px 2px;cursor:pointer;list-style:none;font-family:var(--display);font-size:clamp(20px,1.7vw,24px);line-height:1.25}
+.fragen summary::-webkit-details-marker{display:none}
+.fragen summary::after{content:"+";flex:none;font-size:1.3em;line-height:.8;color:var(--akzent);transition:transform .35s var(--ease)}
+.fragen details[open] summary::after{transform:rotate(45deg)}
+.fragen summary:hover{color:#fff}.fragen summary:focus-visible{outline:2px solid var(--akzent);outline-offset:4px}
+.fragen details p{max-width:62ch;padding:0 2px 20px;color:#d9d4c8}
+@media (prefers-reduced-motion:reduce){.fragen summary::after{transition:none}}
 @media (max-width:860px){.welten{grid-template-columns:minmax(0,1fr)}.welt .rahmen{aspect-ratio:16/11}.welt img{object-position:top center}}
 .topbar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1280px;margin:0 auto;padding:14px clamp(18px,4vw,48px) 0}.vh-marke,.sprache{color:var(--schrift-2);text-decoration:none;font-size:14px;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px;min-height:44px}.vh-marke:hover,.sprache:hover{color:var(--schrift)}.vh-marke:focus-visible,.sprache:focus-visible{outline:2px solid var(--akzent);outline-offset:3px;border-radius:4px}.vh-fuss{margin-top:22px;font-size:14px;color:var(--schrift-2)}.vh-fuss a{color:inherit;text-underline-offset:3px;display:inline-block;padding:12px 2px}
 
@@ -198,7 +208,18 @@ body{background:transparent}
   </nav>
   <p class="hinweis">Free, no sign-up. Your board stays on this device. Nobody but you sees it unless you share your own link.</p>
   </div>
-  <p class="vh-fuss"><a href="/en/">vegetarianhulk.de</a> · <a href="/impressum.html">Imprint</a> · <a href="/datenschutz.html#vision-board">Privacy</a><br>The imagery of the three worlds was made with AI (Higgsfield).</p>
+  <section class="fragen" id="fragen" aria-labelledby="fragen-t">
+  <h2 id="fragen-t">Questions and answers</h2>
+  <details><summary>Does it cost anything?</summary><p>No. You do not need an account or a sign-up, and there are no ads.</p></details>
+  <details><summary>Do I have to do it all at once?</summary><p>No. There are six areas, then your bucket list, then you pick a world. You can stop at any point. What you have written stays, and next time you carry on from there.</p></details>
+  <details><summary>Where is my data kept?</summary><p>Only in this browser on this device. Your browser stores your text and your photos itself, and we receive none of it. That is also why your board does not show up on another phone or in another browser.</p></details>
+  <details><summary>Who can see my board?</summary><p>Nobody but you, as long as you do not share a link. Anyone with your link can see your board with its text, photos and bucket list, but cannot change anything. It is encrypted in your browser and the key is only in the link, so we cannot read it.</p></details>
+  <details><summary>How do I share my board?</summary><p>Tap Share on your board. You get a link of your own to copy. If you change something afterwards, the board behind the link changes with it. You can delete the link in the same window.</p></details>
+  <details><summary>Can I change things later?</summary><p>Yes. Tap a picture on your board and write over it. Under More you can go through the steps again, edit your bucket list or switch worlds, and nothing gets lost.</p></details>
+  <details><summary>How do I get the board onto my phone?</summary><p>Save lock screen gives you an image the size of a phone screen. On an iPhone, open it, tap Share, then Use as Wallpaper. On Android, open it and choose Set as wallpaper. You can also send or print the image. There is no separate print version.</p></details>
+  <details><summary>How do I delete everything?</summary><p>On your board, tap Start again under More. You tap it twice, so nothing goes by accident. That deletes your text, your photos and your bucket list. You delete a shared link under Share. Clearing your browser's site data for this website also removes everything.</p></details>
+  </section>
+  <p class="vh-fuss"><a href="#fragen">Questions</a> · <a href="/en/">vegetarianhulk.de</a> · <a href="/impressum.html">Imprint</a> · <a href="/datenschutz.html#vision-board">Privacy</a><br>The imagery of the three worlds was made with AI (Higgsfield).</p>
 </main>
 <script src="/vision-board/vb.js"></script>
 <script src="/vision-board/start.js"></script>

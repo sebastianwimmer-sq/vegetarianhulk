@@ -76,6 +76,7 @@
   }
   function hoehe(t){t.style.height='auto';t.style.height=t.scrollHeight+'px';}
   function oeffnen(knopf){
+    VB.blattAuf(schliessen, 'karte');
     var b=VB.bereich(knopf.dataset.id);offen=b;quelle=knopf;
     document.getElementById('k-bild').src=b.bild;document.getElementById('k-klein').src=b.bild;document.getElementById('k-vname').textContent=b.name;document.getElementById('k-foto').setAttribute('data-vb-foto',b.id);
     document.getElementById('k-titel').textContent=b.name;document.getElementById('k-bsp').hidden=!VB.istBeispiel();
@@ -94,7 +95,7 @@
     setTimeout(function(){var t=karte.querySelector('textarea');if(t)t.focus({preventScroll:true});},ruhig?0:1050);
   }
   function schliessen(){
-    if(!offen)return;var knopf=quelle;
+    if(!offen)return;VB.blattZu('karte');var knopf=quelle;
     var r=knopf.getBoundingClientRect(),kr=karte.getBoundingClientRect();
     var dx=r.left+r.width/2-innerWidth/2,dy=r.top+r.height/2-innerHeight/2,s=r.width/kr.width;
     var fertig=function(){karte.classList.remove('an');karte.getAnimations().forEach(function(a){a.cancel();});dreher.getAnimations().forEach(function(a){a.cancel();});karte.style.transform='';dreher.style.transform='';zeichnen();var neu=wand.querySelector('[data-id="'+offen.id+'"]');offen=null;if(neu)neu.focus({preventScroll:true});};
@@ -104,6 +105,8 @@
     karte.animate([{transform:'translate(-50%,-50%)'},{transform:'translate(-50%,-50%) translate('+dx+'px,'+dy+'px) scale('+s+')'}],{duration:560,delay:380,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'}).onfinish=fertig;
   }
   wand.addEventListener('click',function(e){var k=e.target.closest('.abzug');if(k)oeffnen(k);});
+  // 17.12.: Zurück steht oben auf der Rückseite, wie in jedem Blatt (vorher nur unten, auf dem Handy unter dem Falz)
+  (function(){var z=document.getElementById('k-zu'),f=document.getElementById('k-form'),k=document.createElement('div');z.className='vb-zurueck';k.className='vb-karte-kopf';k.appendChild(z);f.insertBefore(k,f.firstChild);})();
   document.getElementById('k-zu').addEventListener('click',schliessen);
   dunkel.addEventListener('click',schliessen);
   addEventListener('keydown',function(e){if(e.key==='Escape'&&offen)schliessen();

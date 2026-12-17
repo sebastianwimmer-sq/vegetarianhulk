@@ -13,12 +13,12 @@
   var T = EN ? {
     teilen: 'Share link', kurz: 'Share', link: 'Your own link', erklaer: 'Anyone with this link can view your board, but cannot change it. It is encrypted in your browser; the key is only in the link.',
     kopieren: 'Copy link', kopiert: 'Copied', weg: 'Delete link', wegFrage: 'Delete for good? The link stops working right away.', ja: 'Delete', nein: 'Keep',
-    zu: 'Close', baut: 'Creating link …', fehler: 'That did not work. Try again in a moment.', probe: 'The bot check did not load. If you use a content blocker, allow challenges.cloudflare.com and try again.', aktuell: 'Updates itself when you change something.',
+    zu: 'Back to the board', baut: 'Creating link …', fehler: 'That did not work. Try again in a moment.', probe: 'The bot check did not load. If you use a content blocker, allow challenges.cloudflare.com and try again.', aktuell: 'Updates itself when you change something.',
     ansicht: 'You are viewing someone else\'s board, view only.', eigenes: 'Start your own', nichtDa: 'This link no longer works. Maybe it was deleted.'
   } : {
     teilen: 'Link teilen', kurz: 'Teilen', link: 'Dein eigener Link', erklaer: 'Wer diesen Link hat, kann dein Board ansehen, aber nichts ändern. Es wird in deinem Browser verschlüsselt, der Schlüssel steht nur im Link.',
     kopieren: 'Link kopieren', kopiert: 'Kopiert', weg: 'Link löschen', wegFrage: 'Wirklich löschen? Der Link geht dann sofort nicht mehr.', ja: 'Löschen', nein: 'Behalten',
-    zu: 'Schließen', baut: 'Link wird angelegt …', fehler: 'Das hat nicht geklappt. Versuch es gleich noch einmal.', probe: 'Der Schutz vor Bots hat nicht geladen. Wenn du einen Inhaltsblocker nutzt, erlaube challenges.cloudflare.com und versuch es noch einmal.', aktuell: 'Er erneuert sich, wenn du etwas änderst.',
+    zu: 'Zurück zum Board', baut: 'Link wird angelegt …', fehler: 'Das hat nicht geklappt. Versuch es gleich noch einmal.', probe: 'Der Schutz vor Bots hat nicht geladen. Wenn du einen Inhaltsblocker nutzt, erlaube challenges.cloudflare.com und versuch es noch einmal.', aktuell: 'Er erneuert sich, wenn du etwas änderst.',
     ansicht: 'Du siehst ein fremdes Board, nur zum Ansehen.', eigenes: 'Eigenes beginnen', nichtDa: 'Dieser Link geht nicht mehr. Vielleicht wurde er gelöscht.'
   };
 
@@ -94,20 +94,23 @@
   }
 
   var CSS = '.vb-dlg{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(6,8,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}' +
-    '.vb-dlg[hidden]{display:none}.vb-dlg .fl{width:min(460px,100%);background:#f4ecdc;color:#22190f;border-radius:16px;padding:24px 22px 20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 2px 0 rgba(255,255,255,.5) inset;font:15px/1.5 Inter,system-ui,sans-serif}' +
-    '.vb-dlg h2{font:500 26px/1.1 "Playfair Display",Georgia,serif;margin:0 0 8px}.vb-dlg p{margin:0 0 14px;color:#4a3d2c}' +
-    '.vb-dlg .adr{display:block;width:100%;font:14px/1.4 ui-monospace,Menlo,monospace;padding:12px;border-radius:10px;border:1px solid rgba(34,25,15,.25);background:#fffaf0;color:#22190f;overflow-wrap:anywhere;user-select:all}' +
-    '.vb-dlg .reihe{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.vb-dlg button{font:600 15px/1 Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid #22190f;background:#22190f;color:#f4ecdc;cursor:pointer}' +
-    '.vb-dlg .ts:not(:empty){margin:0 0 12px}.vb-dlg .fl:focus{outline:none}.vb-dlg button.leise{background:none;color:#22190f}.vb-dlg button:focus-visible{outline:2px solid #b0812f;outline-offset:2px}.vb-dlg .klein{font-size:13px;color:#6a5a44;margin:10px 0 0}' +
+    // 17.12.: das Fenster war eine weiße Standardkarte mit Schreibmaschinenschrift; jetzt dasselbe Blatt wie Liste und Abhaken, im Material der Welt
+    '.vb-dlg[hidden]{display:none}.vb-dlg .fl{width:min(500px,100%);font:400 16px/1.5 Inter,system-ui,sans-serif}' +
+    '.vb-dlg h2{font:500 clamp(30px,5vw,38px)/1.05 "Playfair Display",Georgia,serif;margin:0 0 10px}.vb-dlg p{margin:0 0 14px;opacity:.82}' +
+    '.vb-dlg .adr{display:block;width:100%;font:500 15px/1.45 Inter,system-ui,sans-serif;padding:12px 14px;border-radius:6px;border:1px solid var(--vbl-linie,rgba(34,25,15,.25));background:var(--vbl-feld,#fffaf0);color:inherit;overflow-wrap:anywhere;user-select:all}' +
+    '.vb-dlg .reihe{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.vb-dlg .kop{font:600 15px/1 Inter,system-ui,sans-serif;min-height:48px;padding:0 20px;border-radius:6px;border:0;background:#e9c98a;color:#17120a;box-shadow:0 10px 22px -12px rgba(0,0,0,.7);cursor:pointer}' +
+    '.vb-dlg .ts:not(:empty){margin:0 0 12px}.vb-dlg .fl:focus{outline:none}.vb-dlg button.leise{font:500 14px/1 Inter,system-ui,sans-serif;min-height:44px;padding:0 4px;border:0;background:none;color:inherit;opacity:.75;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.vb-dlg button:focus-visible{outline:2px solid #e9c98a;outline-offset:2px}.vb-dlg .klein{font-size:13px;opacity:.7;margin:10px 0 0}' +
     'html.vb-ansicht #leeren,html.vb-ansicht #beispiel,html.vb-ansicht .werkzeug{display:none!important}' +
     '.vb-band{position:absolute;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);z-index:45;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;width:max-content;max-width:calc(100vw - 24px);padding:10px 12px 10px 18px;border-radius:10px;background:rgba(14,12,10,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#f2eee4;font:500 14px/1.35 Inter,system-ui,sans-serif;box-shadow:0 12px 30px -12px rgba(0,0,0,.7)}' +
     '.vb-band a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:#e9c98a;color:#1b140c;text-decoration:none;font-weight:600}.vb-band a:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
     '.vb-welten .vb-teilen{border-radius:0}@media (max-width:620px){html.vb-ansicht body{padding-top:70px}.vb-band{border-radius:14px;left:10px;right:10px;transform:none;width:auto;flex-wrap:nowrap;gap:10px;padding:6px 6px 6px 14px;font-size:13px}.vb-band a{padding:0 12px;white-space:nowrap}}';
 
   function dialog() {
-    var d = document.createElement('div'); d.className = 'vb-dlg'; d.hidden = true; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'vb-dlg-t');
-    d.innerHTML = '<div class="fl"><h2 id="vb-dlg-t"></h2><p class="erk"></p><div class="ts"></div><output class="adr" aria-live="polite"></output><div class="reihe"><button type="button" class="kop"></button><button type="button" class="leise zu"></button></div><p class="klein"></p><div class="reihe"><button type="button" class="leise weg"></button></div></div>';
-    d.querySelector('h2').textContent = T.link; d.querySelector('.erk').textContent = T.erklaer; d.querySelector('.zu').textContent = T.zu;
+    var WS = document.querySelector('script[data-welt]');
+    var d = document.createElement('div'); d.className = 'vb-dlg vbl-' + (WS ? WS.dataset.welt : 'nebel'); d.hidden = true; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'vb-dlg-t');
+    d.innerHTML = '<div class="fl vbl-blatt"><div class="vb-blatt-kopf"></div><h2 id="vb-dlg-t"></h2><p class="erk"></p><div class="ts"></div><output class="adr" aria-live="polite"></output><div class="reihe"><button type="button" class="kop"></button></div><p class="klein"></p><div class="reihe"><button type="button" class="leise weg"></button></div></div>';
+    d.querySelector('h2').textContent = T.link; d.querySelector('.erk').textContent = T.erklaer;
+    var zu = VB.zurueckKnopf(T.zu); zu.classList.add('zu'); d.querySelector('.vb-blatt-kopf').appendChild(zu);
     d.querySelector('.kop').textContent = T.kopieren; d.querySelector('.weg').textContent = T.weg; d.querySelector('.klein').textContent = T.aktuell;
     document.body.appendChild(d); return d;
   }
@@ -117,8 +120,8 @@
     var sperr = nav.querySelector('.vb-sperr'); nav.insertBefore(k, sperr || null);
     var d = dialog(), adr = d.querySelector('.adr'), kop = d.querySelector('.kop'), weg = d.querySelector('.weg'), zuvor = null, fragt = false;
     var fl = d.querySelector('.fl'); fl.tabIndex = -1; var laeuft = false;
-    function zeigen() { zuvor = document.activeElement; d.hidden = false; fl.focus(); }
-    function schliessen() { d.hidden = true; fragt = false; weg.textContent = T.weg; if (zuvor) zuvor.focus(); }
+    function zeigen() { zuvor = document.activeElement; if (d.hidden) VB.blattAuf(schliessen, d); d.hidden = false; fl.focus(); }
+    function schliessen() { if (d.hidden) return; d.hidden = true; fragt = false; weg.textContent = T.weg; VB.blattZu(d); if (zuvor) zuvor.focus(); }
     d.querySelector('.zu').addEventListener('click', schliessen);
     d.addEventListener('click', function (e) { if (e.target === d) schliessen(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !d.hidden) schliessen(); });   // auch wenn der Fokus beim Anlegen herausfällt

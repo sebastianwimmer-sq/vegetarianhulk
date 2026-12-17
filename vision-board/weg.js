@@ -11,9 +11,12 @@
     weltTitel: 'Where should your board hang?', weltUnter: 'All three carry what you just wrote. You can switch later.',
     welten: { huette: 'Prints on the wooden wall of a hut', nebel: 'Pictures floating above the valley', buch: 'A linen book with a stamp for each area' },
     malt: 'Painting your lock screen …',
-    fertigTitel: 'Your year is set.', fertigUnter: 'Save the lock screen. iPhone: open the image, Share, Use as Wallpaper. Android: open the image, Set as wallpaper.',
-    speichern: 'Save lock screen', zumBoard: 'Open your board', andereWelt: 'Other world', waehlen: 'Hang it here',
+    fertigTitel: 'Your year is set.', fertigUnter: 'To make it your wallpaper on an iPhone: open the image, Share, Use as Wallpaper. On Android: open the image, Set as wallpaper.',
+    speichern: 'Save lock screen', zumBoard: 'Open your board', andereWelt: 'Switch world', waehlen: 'Hang it here',
     wieder: 'Come back when you have done something. Then you tick it off on your board.',
+    alle: 'All six areas have a plan.', teils: function (n) { return n + ' of 6 areas have a plan.'; }, keine: 'Your six areas are still empty, you can fill them in on your board.',
+    listeZahl: function (n) { return n === 1 ? ' One thing is on your bucket list.' : n ? ' ' + n + ' things are on your bucket list.' : ''; },
+    aendern: 'You can change everything later on your board, under More.', fragen: 'Questions and answers', start: 'Back to the start',
     leer: 'still open', schritt: 'Step', liste: 'Bucket List', welt: 'World', fertig: 'Arrived'
   } : {
     bereich: 'Bereich', von: 'von', weiter: 'Weiter', zurueck: 'Zurück', ueberspringen: 'Überspringen',
@@ -22,9 +25,12 @@
     weltTitel: 'Wo soll dein Board hängen?', weltUnter: 'Alle drei tragen, was du gerade geschrieben hast. Wechseln kannst du später.',
     welten: { huette: 'Abzüge an der Holzwand einer Hütte', nebel: 'Bilder schweben über dem Tal', buch: 'Ein Leinenbuch mit Stempel je Bereich' },
     malt: 'Dein Sperrbild wird gemalt …',
-    fertigTitel: 'Dein Jahr steht.', fertigUnter: 'Speicher das Sperrbild. iPhone: Bild öffnen, Teilen, Als Hintergrund. Android: Bild öffnen, Als Hintergrund festlegen.',
-    speichern: 'Sperrbild speichern', zumBoard: 'Zu deinem Board', andereWelt: 'Andere Welt', waehlen: 'Hier aufhängen',
+    fertigTitel: 'Dein Jahr steht.', fertigUnter: 'So wird es dein Hintergrund am iPhone: Bild öffnen, Teilen, Als Hintergrund. Bei Android: Bild öffnen, Als Hintergrund festlegen.',
+    speichern: 'Sperrbild speichern', zumBoard: 'Dein Board ansehen', andereWelt: 'Welt wechseln', waehlen: 'Hier aufhängen',
     wieder: 'Komm wieder, wenn du etwas geschafft hast. Dann hakst du es auf deinem Board ab.',
+    alle: 'Alle sechs Bereiche haben einen Plan.', teils: function (n) { return n + ' von 6 Bereichen haben einen Plan.'; }, keine: 'Deine sechs Bereiche sind noch leer, du kannst sie auf deinem Board ausfüllen.',
+    listeZahl: function (n) { return n === 1 ? ' Auf deiner Bucket List steht eine Sache.' : n ? ' Auf deiner Bucket List stehen ' + n + ' Dinge.' : ''; },
+    aendern: 'Ändern kannst du alles später auf deinem Board, unter Mehr.', fragen: 'Fragen und Antworten', start: 'Zurück zum Anfang',
     leer: 'noch offen', schritt: 'Schritt', liste: 'Bucket List', welt: 'Welt', fertig: 'Angekommen'
   };
   // Beispiele als graue Platzhalter (Plan: „Beispiel als grauer Platzhalter“), nie als vorausgefüllter Text
@@ -50,6 +56,7 @@
   var SVGNS = 'http://www.w3.org/2000/svg';
   var buehne = document.getElementById('buehne'), stufe = document.getElementById('stufe'), aufstieg = document.getElementById('aufstieg');
   var vor = document.getElementById('vor'), rueck = document.getElementById('rueck');
+  rueck.classList.add('vb-zurueck');   // derselbe weiße Wegweiser wie in jedem Blatt (vb.js)
   var vorschau = {};   // Sperrbild je Welt als Blob-URL, einmal gemalt je Besuch von Schritt 8
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -201,19 +208,25 @@
     rahmen.appendChild(hy);
     rahmen.appendChild(el('span', 'stempel-gross nur-buch', '2027'));
     if (vorschau[w.id]) img.src = vorschau[w.id]; else { hy.classList.add('malt'); VB.sperrbild(w.id).then(function (b) { vorschau[w.id] = URL.createObjectURL(b); img.src = vorschau[w.id]; hy.classList.remove('malt'); }); }
+    /* Endkarte (Sebi 17.12.: „endcard … besser strukturiert“). Reihenfolge wie bei Bestätigungsseiten üblich (ServiceNow, Alberta DS):
+       was du jetzt hast · die eine Haupthandlung · Nebenhandlungen sichtbar leiser · wie es weitergeht und wo man ändert. */
     var text = el('div', 'text');
-    var h = el('h1', '', T.fertigTitel); h.id = 'titel'; text.appendChild(h); text.appendChild(el('p', 'unter', T.fertigUnter));
+    var h = el('h1', '', T.fertigTitel); h.id = 'titel'; text.appendChild(h);
+    var n = VB.fortschritt(), l = VB.liste().length;
+    text.appendChild(el('p', 'unter bilanz', (n === 6 ? T.alle : n ? T.teils(n) : T.keine) + T.listeZahl(l)));
     var sp = el('button', 'haupt', T.speichern); sp.type = 'button'; sp.id = 'speichern';
     sp.addEventListener('click', function () {
       sp.disabled = true; sp.textContent = T.malt;
       VB.sperrbildSpeichern(w.id).then(function (t) { sp.textContent = t; setTimeout(function () { sp.textContent = T.speichern; sp.disabled = false; }, 2400); });
     });
     text.appendChild(sp);
-    var neben = el('p', 'neben');
-    var zum = el('a', '', T.zumBoard); zum.href = w.datei; neben.appendChild(zum);
-    var andere = el('button', 'leise', T.andereWelt); andere.type = 'button'; andere.addEventListener('click', function () { gehe(WELT); }); neben.appendChild(andere);
-    text.appendChild(neben);
+    text.appendChild(el('p', 'hinweis', T.fertigUnter));
+    var danach = el('div', 'danach');
+    var zum = el('a', 'zweit', T.zumBoard); zum.href = w.datei; danach.appendChild(zum);
+    var andere = el('button', 'leise', T.andereWelt); andere.type = 'button'; andere.addEventListener('click', function () { gehe(WELT); }); danach.appendChild(andere);
+    text.appendChild(danach);
     text.appendChild(el('p', 'wieder', T.wieder));
+    var fuss = el('p', 'fuss', T.aendern + ' '); var fr = el('a', '', T.fragen); fr.href = './#fragen'; fuss.appendChild(fr); text.appendChild(fuss);
     k.appendChild(rahmen); k.appendChild(text);
     VB.wegSetze({ fertig: true });
     return k;
@@ -242,17 +255,32 @@
     } else { alte.forEach(function (a) { a.remove(); }); neu.classList.add('kommt'); }
     buehne.appendChild(neu);
     stufeZeigen();
-    vor.hidden = schritt >= WELT; rueck.hidden = schritt === 1 || schritt === FERTIG;
+    // 17.12.: Zurück auf jedem Schritt, auch auf dem ersten (zum Anfang) und am Ende (zur Bucket List)
+    vor.hidden = schritt >= WELT; rueck.hidden = false; rueck.textContent = schritt === 1 ? T.start : T.zurueck;
     vor.textContent = T.weiter; knopfText();
     var t = neu.querySelector('#titel') || document.getElementById('titel'); if (t && alt) { t.tabIndex = -1; t.focus({ preventScroll: true }); }
     window.scrollTo(0, 0);
   }
-  function gehe(n) {
+  /* Jeder Schritt ist ein Eintrag im Verlauf: Browser-Zurück und Wischen gehen einen Schritt zurück wie der Knopf (17.12.).
+     Was auf der Bucket List getippt, aber noch nicht übernommen ist, wird vor jedem Wechsel übernommen, nie verworfen. */
+  function gehe(n, ausVerlauf) {
+    if (schritt === LISTE) listeUebernehmen();
     schritt = Math.max(1, Math.min(FERTIG, n));
     VB.wegSetze({ schritt: schritt });
+    try { if (!ausVerlauf) history.pushState({ vbSchritt: schritt }, ''); } catch (e) {}
     zeigen();
   }
-  vor.addEventListener('click', function () { if (schritt === LISTE) { listeUebernehmen(); gehe(FERTIG); } else gehe(schritt + 1); });
-  rueck.addEventListener('click', function () { gehe(schritt === FERTIG || schritt === WELT ? LISTE : schritt - 1); });
+  vor.addEventListener('click', function () { gehe(schritt === LISTE ? FERTIG : schritt + 1); });
+  rueck.addEventListener('click', function () {
+    if (schritt === 1) { location.href = './'; return; }
+    gehe(schritt === FERTIG || schritt === WELT ? LISTE : schritt - 1);
+  });
+  window.addEventListener('popstate', function (e) {
+    var n = e.state && e.state.vbSchritt;
+    if (n && n !== schritt) gehe(n, true);
+  });
+  // Seite verlassen (Tab zu, Link, Neuladen): Getipptes der Liste bleibt
+  window.addEventListener('pagehide', function () { if (schritt === LISTE) { listeUebernehmen(); buehne.querySelectorAll('input.eintrag').forEach(function (i) { i.value = ''; }); } });
+  try { history.replaceState({ vbSchritt: schritt }, ''); } catch (e) {}
   zeigen();
 })();

@@ -8,11 +8,11 @@
   var EN = (document.documentElement.lang || '').indexOf('en') === 0;
   var T = EN ? {
     knopf: 'Bucket list', kurz: 'List', titel: 'Bucket list', unter: 'What you want to experience. Tick it off when it has happened.',
-    neu: 'What do you want to experience?', dazu: 'Add', zu: 'Back to the board', weg: 'Remove', voll: 'The list is full (24).',
+    neu: 'What do you want to experience?', dazu: 'Add', zu: 'Back to the board', weg: 'Remove', streichen: 'Remove', voll: 'The list is full (24).',
     erlebt: 'Done', von: ' of ', fertig: ' done', leer: 'Nothing on it yet. Write down the first thing.', abhaken: 'Tick off', offen: 'Mark as not done yet', eintrag: 'Entry'
   } : {
     knopf: 'Bucket List', kurz: 'Liste', titel: 'Bucket List', unter: 'Was du erleben willst. Abhaken, wenn es passiert ist.',
-    neu: 'Was willst du erleben?', dazu: 'Dazu', zu: 'Zurück zum Board', weg: 'Entfernen', voll: 'Die Liste ist voll (24).',
+    neu: 'Was willst du erleben?', dazu: 'Dazu', zu: 'Zurück zum Board', weg: 'Entfernen', streichen: 'Streichen', voll: 'Die Liste ist voll (24).',
     erlebt: 'Erlebt', von: ' von ', fertig: ' erlebt', leer: 'Noch nichts drauf. Schreib das Erste auf.', abhaken: 'Abhaken', offen: 'Wieder offen', eintrag: 'Eintrag'
   };
   var MONATE = EN ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -36,7 +36,8 @@
     '.vbl-text:focus{outline:none;background:var(--vbl-feld)}' +
     '.vbl li.da .vbl-text{opacity:.72}' +
     '.vbl-stempel{grid-column:2;justify-self:start;margin:-2px 0 6px 6px;font:500 14px/1 "Playfair Display",Georgia,serif;color:var(--vbl-stempel);border:1.5px solid currentColor;border-radius:3px;padding:5px 10px;transform:rotate(-3deg)}' +
-    '.vbl-weg{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:inherit;opacity:.5;cursor:pointer;font:400 22px/1 Inter,system-ui,sans-serif}.vbl-weg:hover{opacity:.9}' +
+    '.vbl li{grid-template-columns:44px minmax(0,1fr) auto}' +
+    '.vbl-weg{min-width:44px;height:44px;padding:0 4px;border:0;background:none;color:inherit;opacity:.6;cursor:pointer;font:500 13px/1 Inter,system-ui,sans-serif;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:4px}.vbl-weg:hover{opacity:1}' +
     '.vbl-neu{display:flex;gap:10px;margin-top:18px}.vbl-neu input{flex:1;min-width:0;min-height:48px;padding:0 14px;border-radius:6px;border:1px solid var(--vbl-linie);background:var(--vbl-feld);color:inherit;font:400 16px Inter,system-ui,sans-serif}' +
     '.vbl-neu input::placeholder{color:inherit;opacity:.55}' +
     '.vbl-dazu,.vbl-zu{min-height:48px;padding:0 20px;border-radius:6px;border:0;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}' +
@@ -62,7 +63,8 @@
 
   var dlg, liste, stand, eingabe, meldung, zuletzt = -1;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  var HAKEN = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // Haken als Tintenstrich mit der Hand gezogen (17.12.: der Strich-Haken aus der Icon-Bibliothek war „slop“); VB.haken für alle Blätter
+  var HAKEN = VB.haken;
 
   function zeichnen() {
     var l = VB.liste(), n = l.filter(function (e) { return e.am; }).length;
@@ -78,7 +80,7 @@
       t.readOnly = VB.nurLesen();
       t.addEventListener('change', function () { if (t.value.trim()) VB.listeSetze(i, t.value); else t.value = e.t; });
       t.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); t.blur(); } });
-      var w = el('button', 'vbl-weg', '×'); w.type = 'button'; w.setAttribute('aria-label', T.weg + ': ' + e.t);
+      var w = el('button', 'vbl-weg', T.streichen); w.type = 'button'; w.setAttribute('aria-label', T.weg + ': ' + e.t);
       w.addEventListener('click', function () { VB.listeWeg(i); var n2 = liste.querySelector('.vbl-haken'); (n2 || eingabe).focus(); });
       li.appendChild(h); li.appendChild(t); li.appendChild(w);
       if (VB.nurLesen()) { h.disabled = true; }
@@ -93,6 +95,7 @@
   function bauen() {
     dlg = el('dialog', 'vbl vbl-' + welt); dlg.id = 'vb-liste'; dlg.setAttribute('aria-labelledby', 'vbl-titel');
     var blatt = el('div', 'vbl-blatt');
+    var kopf = el('div', 'vb-blatt-kopf'); kopf.appendChild(VB.zurueckKnopf(T.zu, function () { dlg.close(); })); blatt.appendChild(kopf);
     var h = el('h2', '', T.titel); h.id = 'vbl-titel';
     blatt.appendChild(h); blatt.appendChild(el('p', 'vbl-unter', T.unter));
     stand = el('p', 'vbl-stand'); stand.setAttribute('aria-live', 'polite'); blatt.appendChild(stand);
@@ -107,17 +110,18 @@
       if (VB.listeNeu(eingabe.value)) { eingabe.value = ''; eingabe.focus(); }
     });
     blatt.appendChild(form); blatt.appendChild(meldung);
-    var zu = el('button', 'vbl-zu', T.zu); zu.type = 'button'; zu.addEventListener('click', function () { dlg.close(); }); blatt.appendChild(zu);
     dlg.appendChild(blatt);
+    dlg.addEventListener('close', function () { VB.blattZu(dlg); });
     dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });   // Klick auf den Rand schließt
     document.body.appendChild(dlg);
     VB.hoere(function () { if (dlg.open) zeichnen(); });
   }
   function oeffnen(knopf) {
     if (!dlg) bauen();
-    zeichnen(); dlg.showModal();
+    zeichnen(); dlg.showModal(); VB.blattAuf(function () { dlg.close(); }, dlg);
     dlg.addEventListener('close', function () { knopf.focus(); }, { once: true });
-    var erste = liste.querySelector('.vbl-haken'); (erste || eingabe).focus();
+    // Fokus auf den Titel: kein vorgewählter Haken, keine Tastatur, die am Handy aufspringt (17.12.)
+    var h = dlg.querySelector('h2'); h.tabIndex = -1; h.focus();
   }
   function knopf() {
     var nav = document.getElementById('vb-welten'); if (!nav || nav.querySelector('.vb-liste')) return !!nav;

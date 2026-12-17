@@ -299,7 +299,10 @@ async function randfaelle() {
   await p.keyboard.press('Escape');
   await schritt(p, '„Eigenes Board beginnen“ fragt nach, bevor es eigenes ersetzt', async () => {
     await p.locator('#leeren').click(); const steht = await p.evaluate(() => VB.bereich('arbeit').wunsch.length > 0);
-    await p.locator('#leeren').click(); return steht && (await p.evaluate(() => !VB.bereich('arbeit').wunsch)); });
+    await p.locator('#leeren').click(); const fotos = await p.evaluate(() => VB.bereiche().filter((b) => b.eigenesFoto).length);
+    await p.reload(); await wartenVB(p); const nachLaden = await p.evaluate(() => VB.bereiche().filter((b) => b.eigenesFoto).length);
+    if (fotos || nachLaden) throw new Error('Fotos nach Neubeginn: ' + fotos + '/' + nachLaden);
+    return steht && (await p.evaluate(() => !VB.bereich('arbeit').wunsch)); });
   await schritt(p, '„Beispiel zeigen“ fragt ebenso nach', async () => { await p.evaluate(() => VB.setze('berg', 'wunsch', 'meins'));
     await p.locator('#beispiel').click(); const steht = await p.evaluate(() => VB.bereich('berg').wunsch === 'meins'); await p.locator('#beispiel').click();
     return steht && (await p.evaluate(() => VB.istBeispiel())); });
@@ -519,19 +522,38 @@ async function wegDurch(engine, opts, en) {
     await ws(`Weg ${welt}: Bucket List in der Form der Welt, zwei Einträge`, async () => { await p.waitForSelector('input.eintrag');
       for (let k = 0; k < 2; k++) await p.fill(`input.eintrag >> nth=${k}`, LISTE[k]);
       const form = await p.evaluate(() => getComputedStyle(document.querySelector('.buchseite')).borderTopWidth + '/' + getComputedStyle(document.querySelector('.buchseite'), '::before').content);
-      await p.locator('#vor').click(); return bis(p, (l) => VB.liste().map((e) => e.t).slice(0, 2).join('|') === l, LISTE.join('|')).then((ok) => ok || Promise.reject(new Error(form))); });
-    await ws(`Weg ${welt}: Angekommen, Sperrbild als PNG 1179×2556`, async () => {
+      // Sebi 17.12. („zurück button“): Getipptes geht bei Zurück nicht verloren
+      await p.locator('#rueck').click(); await p.waitForFunction(() => VB.weg().schritt === 6);
+      return bis(p, (l) => VB.liste().map((e) => e.t).slice(0, 2).join('|') === l, LISTE.join('|')); });
+    await ws(`Weg ${welt}: Browser-Zurück geht einen Schritt, Liste steht noch da`, async () => { await p.goBack(); await p.waitForFunction(() => VB.weg().schritt === 7);
+      const da = await p.evaluate(() => [...document.querySelectorAll('.eintraege .schon')].map((e) => e.textContent).join('|'));
+      if (da !== LISTE.join('|') || !/weg\.html/.test(p.url())) throw new Error(da + ' ' + p.url());
+      await p.locator('#vor').click(); await p.waitForFunction(() => VB.weg().schritt === 9); });
+    await ws(`Weg ${welt}: Angekommen, Sperrbild speichern über dem Falz, PNG 1179×2556`, async () => {
       await p.waitForSelector('#speichern'); await p.waitForFunction(() => !document.querySelector('.handy.malt'), null, { timeout: 30000 });
+      // Endkarte (Sebi 17.12.): die eine Haupthandlung liegt auf jedem Gerät ganz über dem Falz, ohne zu scrollen
+      await p.evaluate(() => { scrollTo(0, 0); document.getAnimations().forEach((x) => { try { x.finish(); } catch { x.pause(); } }); });
+      const falz = await p.evaluate(() => { const r = document.getElementById('speichern').getBoundingClientRect(); return { unten: Math.round(r.bottom), h: innerHeight }; });
+      if (falz.unten > falz.h) throw new Error('Sperrbild speichern unter dem Falz: ' + JSON.stringify(falz));
       const [dl] = await Promise.all([p.waitForEvent('download'), p.locator('#speichern').click()]);
       const m = pngMasse(readFileSync(await dl.path())); if (m !== '1179x2556') throw new Error(m);
       return p.evaluate(() => VB.weg().fertig === true || VB.weg().schritt === 9); });
     await ws(`Weg ${welt}: wieder am Start, die Tür sagt „dein Board“`, async () => { await p.goto(BASIS + pfad); await p.waitForLoadState('load');
       return p.evaluate((w) => !!document.querySelector(`.zimmer[data-welt="${w}"] .zweiter`), welt); });
     await ws(`Weg ${welt}: Tür führt ins Board, alle 6 Wünsche, Foto und Liste da`, async () => { await p.locator(`.zimmer[data-welt="${welt}"]`).click(); await wartenVB(p);
-      return bis(p, (soll) => VB.bereiche().map((x) => x.wunsch).join('|') === soll && VB.bereiche()[1].eigenesFoto && VB.liste().length >= 2, [1, 2, 3, 4, 5, 6].map((i) => text(i, 'wunsch')).join('|')); });
+      const soll = [1, 2, 3, 4, 5, 6].map((i) => text(i, 'wunsch')).join('|');
+      if (await bis(p, (s) => VB.bereiche().map((x) => x.wunsch).join('|') === s && VB.bereiche()[1].eigenesFoto && VB.liste().length >= 2, soll)) return true;
+      throw new Error(JSON.stringify(await p.evaluate(() => ({ w: VB.bereiche().map((x) => x.wunsch), foto: VB.bereiche().map((x) => !!x.eigenesFoto), liste: VB.liste().map((e) => e.t) })))); });
     await ws(`Weg ${welt}: Abhaken übersteht Neuladen`, async () => { await p.locator('.vb-abhaken').click(); await p.waitForSelector('#vb-abhaken[open]');
       await p.locator('#vb-abhaken li >> nth=0 >> .vbl-haken').click(); await p.keyboard.press('Escape'); await p.reload(); await wartenVB(p);
       return bis(p, () => VB.bereiche().filter((x) => x.geschafft).length === 1); });
+    await ws(`Weg ${welt}: Browser-Zurück schließt ein offenes Blatt und bleibt auf dem Board`, async () => { const vorher = p.url();
+      await p.locator('.vb-abhaken').click(); await p.waitForSelector('#vb-abhaken[open]'); await p.goBack();
+      await p.waitForFunction(() => !document.querySelector('#vb-abhaken[open]')); await p.waitForTimeout(300); return p.url() === vorher; });
+    await ws(`Weg ${welt}: Zurück steht oben in jedem Blatt und schließt es`, async () => {
+      await p.locator('.vb-mehr').click(); await p.waitForSelector('#vb-mehr[open]');
+      const oben = await p.evaluate(() => { const z = document.querySelector('#vb-mehr .vb-zurueck'), h = document.querySelector('#vb-mehr h2'); return !!z && z.getBoundingClientRect().bottom <= h.getBoundingClientRect().top + 2; });
+      await p.locator('#vb-mehr .vb-zurueck').click(); await p.waitForFunction(() => !document.querySelector('#vb-mehr[open]')); return oben; });
     if (offen) await pruefe(null, `Weg ${welt}: ${offen} Folgeschritte nicht gemessen (erster Rot oben)`, false, 'nicht gemessen');
     await ctx.close();
   }
@@ -572,8 +594,11 @@ async function wegRandfaelle() {
   p = await neu();
   await schritt(p, 'Weg: Zurück-Taste des Browsers zum Start, vorwärts steht derselbe Schritt', async () => { await p.goto(BASIS + '/vision-board/'); await p.locator('.zimmer[data-welt="nebel"]').click();
     await wartenVB(p); await p.fill(`${schirm} #f-wunsch`, 'eins'); await p.locator('#vor').click(); await p.waitForFunction(() => VB.weg().schritt === 2);
+    // seit 17.12.: Browser-Zurück geht erst einen Schritt zurück (wie der Knopf), dann zum Start; vorwärts steht der Schritt mit allem
+    await p.goBack(); await p.waitForFunction(() => VB.weg().schritt === 1); const eins = await p.inputValue(`${schirm} #f-wunsch`);
     await p.goBack(); await p.waitForURL(/\/vision-board\/$/); await p.goForward(); await wartenVB(p);
-    return bis(p, () => VB.weg().schritt === 2 && VB.bereiche()[0].wunsch === 'eins'); });
+    if (eins !== 'eins') throw new Error('Schritt 1 nach Zurück: ' + eins);
+    return bis(p, () => VB.weg().schritt === 1 && VB.bereiche()[0].wunsch === 'eins'); });
   p = await neu({ viewport: { width: 1440, height: 900 } });
   await schritt(p, 'Weg nur mit Tastatur: Tür, schreiben, Weiter', async () => { await p.goto(BASIS + '/vision-board/');
     for (let i = 0; i < 25 && !(await p.evaluate(() => document.activeElement && document.activeElement.matches('.zimmer[data-welt="buch"]'))); i++) await p.keyboard.press('Tab');
