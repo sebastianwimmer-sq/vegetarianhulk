@@ -146,8 +146,8 @@ input.schrift:focus{outline:none;background-image:linear-gradient(180deg,transpa
 .fertig .danach{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:22px;padding-top:18px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
 .fertig .zweit{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1.5px solid currentColor;border-radius:3px;color:inherit;font:600 15px/1 var(--text);text-decoration:none;transition:background .2s}
 .fertig .zweit:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
-.fertig .wieder{margin-top:20px;max-width:36ch;font:italic 400 18px/1.45 var(--display);color:#f1e7d6}
-.fertig .fuss{margin-top:10px;max-width:40ch;font-size:14px;line-height:1.5;opacity:.8}.fertig .fuss a{color:inherit;text-underline-offset:4px}
+.fertig .hand{margin-top:20px;max-width:36ch;font:italic 400 18px/1.45 var(--display);color:#f1e7d6}
+.fertig .spaeter{margin-top:10px;max-width:40ch;font-size:14px;line-height:1.5;opacity:.8}.fertig .spaeter a{color:inherit;text-underline-offset:4px}
 
 /* ── Knöpfe: der gelbe Wegweiser wie an jeder Abzweigung (Sebis Foto Schwarzensee): Brett mit Spitze, schwarze Schrift, roter Punkt.
    Nie Vollbreite, nie Verlauf. Die Spitze zeigt, wohin es geht. */
@@ -188,7 +188,7 @@ body[data-schritt="welt"] .aktion button,body[data-schritt="fertig"] .aktion but
 }
 @media (max-width:899px){
   .fertig{grid-template-columns:1fr;text-align:center;gap:14px}.fertig .handy{height:min(38dvh,330px)}
-  .fertig .danach{justify-content:center}.fertig .unter,.fertig .wieder,.fertig .hinweis,.fertig .fuss{margin-left:auto;margin-right:auto}.fertig .wieder{font-size:16px;margin-top:14px}
+  .fertig .danach{justify-content:center}.fertig .unter,.fertig .hand,.fertig .hinweis,.fertig .spaeter{margin-left:auto;margin-right:auto}.fertig .hand{font-size:16px;margin-top:14px}
   .fertig{padding-bottom:84px}
 }
 @media (max-height:700px) and (max-width:899px){.bereich{padding-top:70px}.abzug{width:118px}.karte{padding-top:110px}textarea.schrift{min-height:60px}.zeile+.zeile{margin-top:6px}.hilfe{display:none}.fertig .handy{height:30dvh}.raum{height:50dvh}.raum .handy{height:42%;top:6%}.welten-wahl h1{font-size:28px}.welten-wahl .unter{font-size:14px;margin-top:4px}.welten-wahl .kopfzeile{margin-bottom:12px}#stufe{font-size:12.5px}}
@@ -351,9 +351,9 @@ html[data-welt="huette"] .fertig .text{position:relative;padding:22px 22px 20px;
 html[data-welt="huette"] .fertig .text::before{content:"";position:absolute;top:-9px;left:40%;width:86px;height:22px;rotate:-3deg;background:rgba(236,226,200,.78);box-shadow:0 1px 2px rgba(0,0,0,.2)}
 html[data-welt="huette"] .fertig h1{font-size:clamp(34px,8vw,56px);text-shadow:none;color:var(--tinte)}
 html[data-welt="huette"] .fertig .unter{color:#4a4034;text-shadow:none;margin-left:0}
-html[data-welt="huette"] .fertig .wieder{color:#5d4f3c;margin-left:0}
-html[data-welt="huette"] .fertig .danach{justify-content:flex-start}html[data-welt="huette"] .fertig :is(.hinweis,.fuss){margin-left:0}
-html[data-welt="huette"] .fertig .danach :is(a,button),html[data-welt="huette"] .fertig .fuss{color:var(--tinte)}
+html[data-welt="huette"] .fertig .hand{color:#5d4f3c;margin-left:0}
+html[data-welt="huette"] .fertig .danach{justify-content:flex-start}html[data-welt="huette"] .fertig :is(.hinweis,.spaeter){margin-left:0}
+html[data-welt="huette"] .fertig .danach :is(a,button),html[data-welt="huette"] .fertig .spaeter{color:var(--tinte)}
 /* Gipfelbuch: die letzte Seite. Das Sperrbild ist eingeklebt, der Stempel landet auf der Seite */
 html[data-welt="buch"] .fertig{color:var(--tinte);padding:clamp(20px,5vw,44px);border-radius:2px 8px 8px 2px;background:#f5eedf url(material/papier-buch.webp) center/cover;
   box-shadow:inset 18px 0 22px -16px rgba(60,40,10,.5),6px 6px 0 -2px #e6dcc4,9px 10px 0 -3px #cfc2a3,var(--schatten-blatt)}
@@ -363,8 +363,8 @@ html[data-welt="buch"] .fertig .handy::before{content:"";position:absolute;z-ind
 html[data-welt="buch"] .fertig .rahmen::after{content:"";position:absolute;z-index:2;bottom:-8px;right:-8px;width:26px;height:26px;background:#1d1a14;clip-path:polygon(100% 0,100% 100%,0 100%);rotate:2deg}
 html[data-welt="buch"] .fertig h1{color:var(--tinte);text-shadow:none}
 html[data-welt="buch"] .fertig .unter{color:#4a4034;text-shadow:none}
-html[data-welt="buch"] .fertig .wieder{color:#5d4f3c}
-html[data-welt="buch"] .fertig .danach :is(a,button),html[data-welt="buch"] .fertig .fuss{color:var(--tinte)}
+html[data-welt="buch"] .fertig .hand{color:#5d4f3c}
+html[data-welt="buch"] .fertig .danach :is(a,button),html[data-welt="buch"] .fertig .spaeter{color:var(--tinte)}
 html[data-welt="buch"] .stempel-gross{right:-34%;bottom:-6%;background:rgba(245,238,223,.6);box-shadow:none;mix-blend-mode:multiply}
 /* Nebelmeer: das Sperrbild schwebt als Tafel vor der aufgehenden Sonne, ohne Gerät drum herum */
 html[data-welt="nebel"] .fertig .handy{border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 40px 60px -26px rgba(0,0,0,.8),0 70px 80px -50px rgba(255,170,90,.45)}
@@ -420,3 +420,38 @@ html[data-welt="buch"] .eintraege .kasten{border:1.4px solid #1d1a14;border-radi
 html[data-welt="buch"] .buchseite{margin-bottom:56px}
 .vh-fuss{position:relative;margin:34px 0 0;text-align:center;font-size:13px;color:rgba(242,236,224,.62)}.vh-fuss a{color:inherit;text-underline-offset:3px;display:inline-block;padding:6px 2px}.vh-fuss a:focus-visible{outline:2px solid #fff3df;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-property:opacity,color,background-color,border-color,box-shadow!important}}
+
+/* ── Erstbesuch mitnehmen (Sebi 17.12.: „ich seh nirgends dass ich bilder hochladen kann“) */
+#stufe .zaehler{display:block;margin-top:3px;font:500 12px/1.3 var(--text);font-style:normal;letter-spacing:.01em;opacity:.86}
+/* Der Bildplatz sagt selbst, dass hier dein Foto hingehört; das ganze Bild ist die Fläche (Eingabe liegt darüber) */
+.abzug .foto-zettel{position:absolute;z-index:2;left:9%;right:9%;bottom:8%;padding:7px 8px 6px;text-align:center;font:italic 500 13px/1.2 var(--display);color:var(--tinte);
+  background:#f4ecda url(material/papier-huette.webp) 0 0/300px;rotate:-2.5deg;box-shadow:0 1px 1px rgba(0,0,0,.25),0 7px 12px -5px rgba(0,0,0,.55);pointer-events:none;transition:translate .3s var(--ease-quart)}
+.abzug .foto-zettel::before{content:"";position:absolute;top:-7px;left:50%;width:44px;height:14px;margin-left:-22px;rotate:4deg;background:rgba(236,226,200,.8);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.abzug:has(.foto[data-vb-stand$=":eigen"]) .foto-zettel{display:none}
+@media (hover:hover){.abzug:hover .foto-zettel{translate:0 -2px}}
+html[data-welt="nebel"] .abzug .foto-zettel{rotate:0deg;border-radius:10px;color:#f4eee2;font-style:normal;background:rgba(14,22,38,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 1px rgba(255,255,255,.14),0 10px 20px -10px rgba(0,0,0,.7)}
+html[data-welt="nebel"] .abzug .foto-zettel::before{display:none}
+html[data-welt="buch"] .abzug .foto-zettel{rotate:0deg;font-style:normal;color:#045927;background:#f5eedf url(material/papier-buch.webp) center/300px;outline:1px solid #045927;outline-offset:-4px;padding:9px 10px 8px}
+html[data-welt="buch"] .abzug .foto-zettel::before{display:none}
+@media (max-height:700px) and (max-width:899px){.abzug .foto-zettel{font-size:11.5px;padding:5px 5px 4px;left:6%;right:6%}}
+.karte-hinweis{margin:0 0 12px;font:italic 400 15px/1.4 var(--display);opacity:.78}
+.fertig .spaeter{list-style:none;margin-top:12px;padding:0}
+.fertig .spaeter li+li{margin-top:6px}
+/* Solange der Zettel sagt, wohin das Foto kommt, bleibt die Bildunterschrift nur für Vorleseprogramme (kein doppelter Satz) */
+.abzug:not(:has(.foto[data-vb-stand$=":eigen"])) .foto .vb-foto-wahl span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.abzug:not(:has(.foto[data-vb-stand$=":eigen"])) .foto{padding-bottom:2px}
+/* Beispiel eines fertigen Bereichs (nur Bereich 1): ein kleiner Abzug mit Foto und Satz, daneben was man gleich selbst macht */
+.beispiel{display:flex;gap:14px;align-items:center;margin:0 0 14px}
+.mini-abzug{flex:0 0 auto;width:92px;margin:0;padding:5px 5px 6px;background:#f7f2e8;rotate:3deg;box-shadow:0 1px 1px rgba(0,0,0,.25),0 6px 12px -6px rgba(0,0,0,.5)}
+.mini-abzug img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.mini-abzug figcaption{margin-top:4px;font:italic 400 10.5px/1.25 var(--display);color:#3b3328}
+.beispiel-text p{margin:0;font:italic 400 15px/1.4 var(--display)}.beispiel-text .karte-hinweis{margin:6px 0 0;font-size:14px}
+html[data-welt="nebel"] .mini-abzug{background:none;padding:0;rotate:0deg;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 10px 20px -10px rgba(0,0,0,.7)}
+html[data-welt="nebel"] .mini-abzug figcaption{padding:5px 6px 6px;background:rgba(14,22,38,.7);color:#f4eee2;font-style:normal;margin:0}
+html[data-welt="buch"] .mini-abzug{rotate:-2deg;outline:1px solid rgba(4,89,39,.35)}
+@media (max-height:700px) and (max-width:899px){.mini-abzug{width:72px}.beispiel-text p{font-size:14px}.beispiel-text .karte-hinweis{font-size:13px}}
+.fertig .was{margin-top:12px;max-width:36ch;font-size:16px;line-height:1.45}
+.fertig .gespeichert{margin-top:12px;font-weight:600;opacity:1}
+@media (max-width:899px){.fertig .was,.fertig .gespeichert{margin-left:auto;margin-right:auto}}
+html[data-welt="huette"] .fertig .was{margin-left:0}html[data-welt="huette"] .fertig .gespeichert{margin-left:0}

@@ -620,6 +620,64 @@ async function wegRandfaelle() {
   await pruefe(null, 'Weg-Randfälle: keine Skriptfehler', fehler.length === 0, fehler.join(' | ')); await b.close();
 }
 
+/* Erstbesuch ohne Vorwissen (Sebi 17.12.: „ich seh nirgends dass ich bilder hochladen kann … wie macht er jz progress“):
+   nur was man sieht und liest wird angetippt, kein Selektor auf Innereien. Ziel: Board mit eigenem Foto und gespeichertem Sperrbild,
+   in höchstens 10 Tipps (Tür 1 · Foto 1 · Weiter 7 · Speichern 1). */
+async function erstbesuch() {
+  const fehler = [];
+  const LAEUFE = [['webkit-iphone-se', webkit, devices['iPhone SE'], 'huette'], ['webkit-iphone-se', webkit, devices['iPhone SE'], 'nebel'], ['webkit-iphone-se', webkit, devices['iPhone SE'], 'buch'], ['chromium-1440', chromium, { viewport: { width: 1440, height: 900 } }, 'huette']];
+  for (const [g, engine, opts, welt] of LAEUFE) {
+    if (WELT && WELT !== welt) continue;
+    const b = await engine.launch(); const ctx = await b.newContext({ ...opts, acceptDownloads: true, recordVideo: { size: FILM, dir: join(AUS, 'film-erstbesuch') } }); await verdrahten(ctx);
+    const p = await ctx.newPage(); p.on('pageerror', (e) => fehler.push(`${g} ${welt}: ${e.message}`));
+    let tipps = 0, weiter = true;
+    // erst tippen, wenn sich nichts mehr bewegt (endlose Animationen ausgenommen): ein Mensch tippt nach dem Hereinkommen, nicht währenddessen
+    const ruhig = () => p.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect.getComputedTiming().iterations === Infinity), null, { timeout: 15000 });
+    const tippe = async (loc, ohneScrollen) => { tipps++; if (!ohneScrollen) await loc.scrollIntoViewIfNeeded(); await ruhig(); const r = await loc.boundingBox(); if (!r) throw new Error('nicht sichtbar');
+      if (opts.hasTouch) await p.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2); else await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); };
+    const imBild = async (loc) => { await ruhig(); return loc.evaluate((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight; }); };
+    const es = async (name, fn) => { if (!weiter) return; if (await schritt(p, `Erstbesuch ${g} ${welt}: ${name}`, fn) === false) weiter = false; };
+    await es('Start sagt, dass eigene Fotos hineinkommen und was am Ende bleibt', async () => { await p.goto(BASIS + '/vision-board/'); await p.waitForLoadState('load');
+      const t = await p.locator('main .unter').first().textContent(); if (!/eigenen Fotos/.test(t) || !/Handy/.test(t)) throw new Error(t); });
+    await es('Tür antippen führt in Bereich 1, „Bereich 1 von 6“ steht sichtbar oben', async () => { await tippe(p.locator(`.zimmer[data-welt="${welt}"]`)); await p.waitForURL(/weg\.html/); await wartenVB(p);
+      const z = p.getByText('Bereich 1 von 6', { exact: true }); await z.waitFor(); if (!(await imBild(z))) throw new Error('Fortschritt nicht im Bild'); });
+    await es('Bereich 1 zeigt, wie ein fertiger Bereich aussieht (Foto + Satz)', async () => { const s = p.getByText(/So sieht ein fertiger Bereich aus/); await s.waitFor();
+      if (!(await p.locator('.beispiel .mini-abzug img').isVisible())) throw new Error('kein Beispielfoto'); });
+    await es('der Bildplatz sagt „Dein Foto kommt hier hin“, ist im Bild, und Antippen öffnet die Fotoauswahl', async () => {
+      const zettel = p.getByText('Dein Foto kommt hier hin', { exact: true }); await zettel.waitFor(); if (!(await imBild(zettel))) throw new Error('Zettel nicht im Bild');
+      // ein Tipp auf den Zettel muss die Fotoauswahl treffen (gemessen am Punkt, nicht am Selektor)
+      const trifft = () => zettel.evaluate((e) => { const r = e.getBoundingClientRect(); const o = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!o && o.matches('input[type=file]'); });
+      if (!(await bis(p, () => !!document.querySelector('.abzug input[type=file]'))) || !(await trifft())) throw new Error('Tipp auf den Zettel trifft nicht die Fotoauswahl');
+      // Der Zettel ist oben schon „im Bild“ gemessen; im Nebel schwebt das Foto dauernd (6 px), Playwrights Scrollen wartet auf Stillstand, der nie kommt → Tipp auf den Punkt
+      const [wahl] = await Promise.all([p.waitForEvent('filechooser', { timeout: 8000 }), tippe(zettel, true)]);
+      await wahl.setFiles(BILD.hoch); await fotoDa(p, 'berg'); });
+    await es('nach dem Foto ist der Zettel weg und „Anderes Foto wählen“ steht da', async () => {
+      await p.getByText('Anderes Foto wählen', { exact: true }).waitFor({ timeout: 8000 });
+      if (await p.getByText('Dein Foto kommt hier hin', { exact: true }).isVisible()) throw new Error('Zettel noch sichtbar'); });
+    await es('nur mit Weiter/Überspringen bis Angekommen, Bucket List sagt „Danach wartet dein Sperrbild“', async () => {
+      for (let i = 0; i < 7; i++) { if (i === 6) await p.getByText('Danach wartet dein Sperrbild', { exact: true }).waitFor();
+        await tippe(p.getByRole('button', { name: i === 6 ? /Überspringen|Weiter/ : 'Weiter', exact: i !== 6 })); await p.waitForTimeout(350); }
+      await p.waitForSelector('#speichern'); await p.waitForFunction(() => !document.querySelector('.handy.malt'), null, { timeout: 30000 }); });
+    await es('Angekommen sagt, wo das Board liegt und was später geht (drei Zeilen)', async () => {
+      await p.getByText(/wartet hier in diesem Browser auf dich/).waitFor(); await p.getByText(/jedes Mal, wenn du draufschaust/).waitFor(); const n = await p.locator('.fertig .spaeter li').count();
+      const t = await p.locator('.fertig .spaeter').textContent(); if (n !== 3 || !/hakst/.test(t) || !/Foto/.test(t) || !/Welt wechseln/.test(t)) throw new Error(n + ' ' + t); });
+    await es('Sperrbild speichern liefert ein PNG 1179×2556 mit dem eigenen Foto', async () => { await p.evaluate(() => scrollTo(0, 0));
+      const knopf = p.getByRole('button', { name: 'Sperrbild speichern' }); if (!(await imBild(knopf))) throw new Error('Sperrbild speichern unter dem Falz');
+      const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 20000 }), tippe(knopf, true)]);
+      const m = pngMasse(readFileSync(await dl.path())); if (m !== '1179x2556') throw new Error(m);
+      const g = p.getByText(/Gespeichert, es liegt in deinen Fotos/); await g.waitFor({ timeout: 8000 }); if (!(await g.isVisible())) throw new Error('keine Bestätigung'); });
+    await es('höchstens 10 Tipps bis zum Sperrbild', async () => { if (tipps > 10) throw new Error(tipps + ' Tipps'); console.log('    Tipps bis zum Sperrbild: ' + tipps); });
+    await es('„Dein Board ansehen“ zeigt das eigene Foto, leere Bereiche sagen, dass man sie antippt', async () => {
+      await tippe(p.getByRole('link', { name: 'Dein Board ansehen' })); await p.waitForURL(new RegExp(welt + '\\.html')); await wartenVB(p);
+      if (welt === 'buch') { await p.getByRole('button', { name: /Berg & Sport/ }).first().waitFor(); await tippe(p.getByRole('button', { name: /Berg & Sport/ }).first()); }   // das Buch öffnet im Inhalt, das Foto steht auf der Seite des Bereichs
+      const ok = await bis(p, () => VB.bereich('berg').eigenesFoto && [...document.querySelectorAll('img,[style*="blob:"]')].some((e) => (e.currentSrc || e.src || e.getAttribute('style') || '').includes('blob:')));
+      if (!ok) throw new Error('kein eigenes Foto auf dem Board');
+      if (welt !== 'buch' && !(await p.getByText('Antippen und ausfüllen').first().count())) throw new Error('leere Bereiche ohne Hinweis'); });
+    await ctx.close(); await b.close();
+  }
+  await pruefe(null, 'Erstbesuch: keine Skriptfehler', fehler.length === 0, fehler.join(' | '));
+}
+
 /* ---------- Ablauf ---------- */
 const PROFILE = [
   ['chromium-1440-de', chromium, { viewport: { width: 1440, height: 900 } }, false],
@@ -631,6 +689,7 @@ const PROFILE = [
 for (const [name, engine, opts, en] of PROFILE) { profil = name; if (TEIL !== 'board') await wegDurch(engine, opts, en); if (TEIL !== 'weg' && !WELT) await ganzerWeg(engine, opts, en); }
 if (!NUR || NUR === 'chromium' || NUR === 'randfaelle') { profil = 'randfaelle'; await randfaelle(); }
 if (!NUR || NUR === 'chromium' || NUR === 'randfaelle' || NUR === 'weg') { profil = 'weg-randfaelle'; await wegRandfaelle(); }
+if (!NUR || NUR === 'erstbesuch') { profil = 'erstbesuch'; await erstbesuch(); }
 server.close();
 let weg = 0; for (const v of filmeAufraeumen) { try { unlinkSync(await v.path()); weg++; } catch (e) { console.log('Film nicht entfernt: ' + e.message.slice(0, 80)); } }
 writeFileSync(join(AUS, 'ergebnis.json'), JSON.stringify({ schritte, profile: PROFILE.length, rot, zeit: new Date().toISOString() }, null, 1));

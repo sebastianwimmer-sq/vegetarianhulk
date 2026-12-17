@@ -9,7 +9,7 @@
   function zeichnen(){
     raum.innerHTML=VB.bereiche().map(function(b,i){var l=LAGE[i];
       return '<button type="button" class="kachel'+(l.z<.4?' fern':'')+(VB.voll(b)?' voll':'')+'" data-id="'+b.id+'" data-z="'+l.z+'" style="--x:'+l.x+';--y:'+l.y+';--z:'+l.z+';--rx:'+l.rx+'deg;--ry:'+l.ry+'deg;--rz:'+l.rz+'deg;z-index:'+Math.round(l.z*10)+'">'+
-        '<span class="innen"><span class="bild"><img src="'+b.bild+'" alt="" width="400" height="500" decoding="async"><span class="sonne'+(VB.voll(b)?' da':'')+'"></span><span class="name">'+esc(b.name)+'</span></span></span>'+
+        '<span class="innen"><span class="bild"><img src="'+b.bild+'" alt="" width="400" height="500" decoding="async"><span class="sonne'+(VB.voll(b)?' da':'')+'"></span><span class="name">'+esc(b.name)+(VB.voll(b)?'':'<small class="offen">'+L('Antippen und ausfüllen','Tap to fill in')+'</small>')+'</span></span></span>'+
         '<span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">'+(VB.voll(b)?L('Plan steht','Plan in place'):L('Plan fehlt noch','Plan still missing'))+'</span></button>';}).join('');
     stand();
   }

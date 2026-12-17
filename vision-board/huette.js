@@ -9,7 +9,7 @@
       var ok=VB.voll(b);
       return '<button type="button" class="abzug" data-id="'+b.id+'"><span class="nadel"></span>'+
         '<span class="foto"><img src="'+b.bild+'" alt="" width="600" height="750" loading="lazy" decoding="async"></span>'+
-        '<span class="unter"><span class="name">'+esc(b.name)+'</span><span class="haken'+(ok?' da':'')+'">'+(ok?L('Plan steht','Plan in place'):L('Rückseite leer','Back still empty'))+'</span></span>'+
+        '<span class="unter"><span class="name">'+esc(b.name)+'</span><span class="haken'+(ok?' da':'')+'">'+(ok?L('Plan steht','Plan in place'):L('Antippen und ausfüllen','Tap to fill in'))+'</span></span>'+
         '<span class="wunsch">'+esc(b.wunsch||L('Noch kein Wunsch.','No wish yet.'))+'</span></button>';
     }).join('');
     stand();

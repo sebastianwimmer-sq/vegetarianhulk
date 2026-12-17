@@ -11,13 +11,19 @@
     weltTitel: 'Where should your board hang?', weltUnter: 'All three carry what you just wrote. You can switch later.',
     welten: { huette: 'Prints on the wooden wall of a hut', nebel: 'Pictures floating above the valley', buch: 'A linen book with a stamp for each area' },
     malt: 'Painting your lock screen …',
-    fertigTitel: 'Your year is set.', fertigUnter: 'To make it your wallpaper on an iPhone: open the image, Share, Use as Wallpaper. On Android: open the image, Set as wallpaper.',
+    fertigTitel: 'Your year is set.',
+    was: 'Put it on your lock screen and you see your six areas every time you pick up your phone.',
+    gespeichertJetzt: 'Saved, it is in your photos. One more step: on an iPhone open it, Share, Use as Wallpaper. On Android: open it, Set as wallpaper.',
     speichern: 'Save lock screen', zumBoard: 'Open your board', andereWelt: 'Switch world', waehlen: 'Hang it here',
-    wieder: 'Come back when you have done something. Then you tick it off on your board.',
-    alle: 'All six areas have a plan.', teils: function (n) { return n + ' of 6 areas have a plan.'; }, keine: 'Your six areas are still empty, you can fill them in on your board.',
+    alle: 'All six areas have a plan.', teils: function (n) { return n + ' of 6 areas have a plan.'; }, keine: 'Your six areas are still waiting for you, you can fill them in on your board any time.',
     listeZahl: function (n) { return n === 1 ? ' One thing is on your bucket list.' : n ? ' ' + n + ' things are on your bucket list.' : ''; },
-    aendern: 'You can change everything later on your board, under More.', fragen: 'Questions and answers', start: 'Back to the start',
-    leer: 'still open', schritt: 'Step', liste: 'Bucket List', welt: 'World', fertig: 'Arrived'
+    start: 'Back to the start',
+    leer: 'still open', schritt: 'Step', liste: 'Bucket List', welt: 'World', fertig: 'Arrived',
+    zaehler: function (n) { return 'Area ' + n + ' of 6'; }, letzter: 'Then your lock screen is ready',
+    zettel: 'Your photo goes here', karteHinweis: 'One sentence per line is enough, and you can leave any of it empty.',
+    beispiel: 'This is what a finished area looks like: your photo in front, your plan on the back.', beispielSatz: 'Three nights in a hut I have never been to.',
+    hand: 'Your board waits for you in this browser. Open this address again and everything is there.',
+    spaeter: ['Done something? Tick it off on your board.', 'Other photo or text: tap a picture on your board.', 'Another world: Switch world, here or on your board under More.']
   } : {
     bereich: 'Bereich', von: 'von', weiter: 'Weiter', zurueck: 'Zurück', ueberspringen: 'Überspringen',
     listeTitel: 'Was willst du 2027 erleben?', listeUnter: 'Dinge, die du einmal machen willst. Du hakst sie ab, wenn es passiert ist.',
@@ -25,13 +31,19 @@
     weltTitel: 'Wo soll dein Board hängen?', weltUnter: 'Alle drei tragen, was du gerade geschrieben hast. Wechseln kannst du später.',
     welten: { huette: 'Abzüge an der Holzwand einer Hütte', nebel: 'Bilder schweben über dem Tal', buch: 'Ein Leinenbuch mit Stempel je Bereich' },
     malt: 'Dein Sperrbild wird gemalt …',
-    fertigTitel: 'Dein Jahr steht.', fertigUnter: 'So wird es dein Hintergrund am iPhone: Bild öffnen, Teilen, Als Hintergrund. Bei Android: Bild öffnen, Als Hintergrund festlegen.',
+    fertigTitel: 'Dein Jahr steht.',
+    was: 'Leg es als Sperrbild aufs Handy, dann siehst du deine sechs Bereiche jedes Mal, wenn du draufschaust.',
+    gespeichertJetzt: 'Gespeichert, es liegt in deinen Fotos. Jetzt noch setzen: am iPhone Bild öffnen, Teilen, Als Hintergrundbild. Bei Android: Bild öffnen, Als Hintergrund festlegen.',
     speichern: 'Sperrbild speichern', zumBoard: 'Dein Board ansehen', andereWelt: 'Welt wechseln', waehlen: 'Hier aufhängen',
-    wieder: 'Komm wieder, wenn du etwas geschafft hast. Dann hakst du es auf deinem Board ab.',
-    alle: 'Alle sechs Bereiche haben einen Plan.', teils: function (n) { return n + ' von 6 Bereichen haben einen Plan.'; }, keine: 'Deine sechs Bereiche sind noch leer, du kannst sie auf deinem Board ausfüllen.',
+    alle: 'Alle sechs Bereiche haben einen Plan.', teils: function (n) { return n + ' von 6 Bereichen haben einen Plan.'; }, keine: 'Deine sechs Bereiche warten noch auf dich, ausfüllen kannst du sie jederzeit auf deinem Board.',
     listeZahl: function (n) { return n === 1 ? ' Auf deiner Bucket List steht eine Sache.' : n ? ' Auf deiner Bucket List stehen ' + n + ' Dinge.' : ''; },
-    aendern: 'Ändern kannst du alles später auf deinem Board, unter Mehr.', fragen: 'Fragen und Antworten', start: 'Zurück zum Anfang',
-    leer: 'noch offen', schritt: 'Schritt', liste: 'Bucket List', welt: 'Welt', fertig: 'Angekommen'
+    start: 'Zurück zum Anfang',
+    leer: 'noch offen', schritt: 'Schritt', liste: 'Bucket List', welt: 'Welt', fertig: 'Angekommen',
+    zaehler: function (n) { return 'Bereich ' + n + ' von 6'; }, letzter: 'Danach wartet dein Sperrbild',
+    zettel: 'Dein Foto kommt hier hin', karteHinweis: 'Ein Satz je Zeile reicht, und leer lassen geht auch.',
+    beispiel: 'So sieht ein fertiger Bereich aus: vorn dein Foto, hinten dein Plan.', beispielSatz: 'Drei Nächte auf einer Hütte, die ich noch nicht kenne.',
+    hand: 'Dein Board wartet hier in diesem Browser auf dich. Öffne dieselbe Adresse wieder, und alles ist da.',
+    spaeter: ['Etwas geschafft? Auf deinem Board hakst du es ab.', 'Anderes Foto oder anderer Text: tipp auf dem Board ein Bild an.', 'Andere Welt: Welt wechseln, hier oder auf dem Board unter Mehr.']
   };
   // Beispiele als graue Platzhalter (Plan: „Beispiel als grauer Platzhalter“), nie als vorausgefüllter Text
   var PLATZ = EN ? {
@@ -104,7 +116,9 @@
   function stufeZeigen() {
     var name = schritt <= BEREICHE ? VB.bereiche()[schritt - 1].name : schritt === LISTE ? T.liste : schritt === WELT ? T.welt : T.fertig;
     stufe.textContent = name;
-    if (schritt <= BEREICHE) stufe.appendChild(el('span', 'unsichtbar', ', ' + T.bereich + ' ' + schritt + ' ' + T.von + ' ' + BEREICHE));
+    // Fortschritt als Zahl sichtbar (Sebi 17.12.: „wie macht er jz progress“), nicht nur als Nägel/Spur/Reiter
+    if (schritt <= BEREICHE) stufe.appendChild(el('span', 'zaehler', T.zaehler(schritt)));
+    else if (schritt === LISTE) stufe.appendChild(el('span', 'zaehler', T.letzter));
     var x = haltX[schritt - 1];
     document.documentElement.style.setProperty('--p', (x / 120).toFixed(3));
     linieGegangen.setAttribute('d', pfad(x));
@@ -116,11 +130,21 @@
   function bereichSchirm(b) {
     var s = el('section', 'bereich'), p = PLATZ[b.id] || ['', '', ''];
     var abzug = el('figure', 'abzug'), bild = el('div', 'bild'), img = el('img'); img.src = b.bild; img.alt = ''; img.width = 900; img.height = 900;
-    bild.appendChild(img); abzug.appendChild(bild);
+    bild.appendChild(img);
+    // Der Bildplatz selbst sagt, dass hier dein Foto hingehört (wie ein leerer Rahmen bei Canva/Fotobuch); getippt wird aufs ganze Bild
+    var zettel = el('span', 'foto-zettel', T.zettel); zettel.setAttribute('aria-hidden', 'true'); bild.appendChild(zettel);
+    abzug.appendChild(bild);
     var cap = el('figcaption'), h = el('h1', '', b.name); h.id = 'titel'; cap.appendChild(h);
     var foto = el('div', 'foto'); foto.setAttribute('data-vb-foto', b.id); cap.appendChild(foto);
     abzug.appendChild(cap); s.appendChild(abzug);
     var k = el('div', 'karte');
+    if (b.id === VB.bereiche()[0].id) {
+      // Einmal zeigen, worauf man hinarbeitet (cc 17.12.): ein fertiger Abzug im Kleinen, Foto vorn, Satz dahinter
+      var bsp = el('div', 'beispiel'), mini = el('figure', 'mini-abzug'), mi = el('img'); mi.src = VB.bereiche()[3].bild; mi.alt = ''; mi.width = 120; mi.height = 120;
+      mini.appendChild(mi); mini.appendChild(el('figcaption', '', T.beispielSatz)); bsp.appendChild(mini);
+      var bt = el('div', 'beispiel-text'); bt.appendChild(el('p', '', T.beispiel)); bt.appendChild(el('p', 'karte-hinweis', T.karteHinweis)); bsp.appendChild(bt);
+      k.appendChild(bsp);
+    }
     VB.felder.forEach(function (f, i) {
       var id = 'f-' + f.id, z = el('label', 'zeile'); z.htmlFor = id;
       z.appendChild(el('span', 'frage', f.titel)); z.appendChild(el('span', 'hilfe', f.hilfe));
@@ -213,20 +237,27 @@
     var text = el('div', 'text');
     var h = el('h1', '', T.fertigTitel); h.id = 'titel'; text.appendChild(h);
     var n = VB.fortschritt(), l = VB.liste().length;
-    text.appendChild(el('p', 'unter bilanz', (n === 6 ? T.alle : n ? T.teils(n) : T.keine) + T.listeZahl(l)));
+    text.appendChild(el('p', 'was', T.was));
     var sp = el('button', 'haupt', T.speichern); sp.type = 'button'; sp.id = 'speichern';
+    // Nach dem Speichern bleibt sichtbar, dass es geklappt hat und was jetzt noch zu tun ist (cc 17.12.)
+    var bestaetigt = el('p', 'hinweis gespeichert'); bestaetigt.setAttribute('aria-live', 'polite'); bestaetigt.hidden = true;
     sp.addEventListener('click', function () {
       sp.disabled = true; sp.textContent = T.malt;
-      VB.sperrbildSpeichern(w.id).then(function (t) { sp.textContent = t; setTimeout(function () { sp.textContent = T.speichern; sp.disabled = false; }, 2400); });
+      VB.sperrbildSpeichern(w.id).then(function (t) { var ok = /^(Gespeichert|Saved)$/.test(t); sp.textContent = t;
+        if (ok) { bestaetigt.textContent = T.gespeichertJetzt; bestaetigt.hidden = false; }
+        setTimeout(function () { sp.textContent = T.speichern; sp.disabled = false; }, 2400); });
     });
     text.appendChild(sp);
-    text.appendChild(el('p', 'hinweis', T.fertigUnter));
+    text.appendChild(bestaetigt);
+    // Stand unter der Haupthandlung, damit „Sperrbild speichern“ auch am iPhone SE ohne Scrollen erreichbar bleibt (E2E 17.12.)
+    text.appendChild(el('p', 'unter bilanz', (n === 6 ? T.alle : n ? T.teils(n) : T.keine) + T.listeZahl(l)));
     var danach = el('div', 'danach');
     var zum = el('a', 'zweit', T.zumBoard); zum.href = w.datei; danach.appendChild(zum);
     var andere = el('button', 'leise', T.andereWelt); andere.type = 'button'; andere.addEventListener('click', function () { gehe(WELT); }); danach.appendChild(andere);
     text.appendChild(danach);
-    text.appendChild(el('p', 'wieder', T.wieder));
-    var fuss = el('p', 'fuss', T.aendern + ' '); var fr = el('a', '', T.fragen); fr.href = './#fragen'; fuss.appendChild(fr); text.appendChild(fuss);
+    // Was du jetzt in der Hand hast und was später geht (Sebi 17.12.: Erstbesucher mitnehmen), statt Fußnote
+    text.appendChild(el('p', 'hand', T.hand));
+    var sp2 = el('ul', 'spaeter'); T.spaeter.forEach(function (s) { sp2.appendChild(el('li', '', s)); }); text.appendChild(sp2);
     k.appendChild(rahmen); k.appendChild(text);
     VB.wegSetze({ fertig: true });
     return k;
