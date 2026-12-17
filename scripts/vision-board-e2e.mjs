@@ -678,6 +678,25 @@ async function erstbesuch() {
   await pruefe(null, 'Erstbesuch: keine Skriptfehler', fehler.length === 0, fehler.join(' | '));
 }
 
+/* ---------- Eigenes Foto übersteht einen abgebrochenen Speicher-Zugriff (Firefox 17.12.: Foto fehlte einmal auf dem Board) ---------- */
+async function fotoAbbruch() {
+  for (const [name, engine] of [['firefox', firefox], ['chromium', chromium]]) {
+    const b = await engine.launch(); const c = await b.newContext({ viewport: { width: 1280, height: 800 } }); await verdrahten(c); const p = await c.newPage();
+    await schritt(p, `Foto ${name}: erster Speicher-Zugriff bricht ab, das eigene Foto steht trotzdem auf dem Board`, async () => {
+      await p.goto(BASIS + '/vision-board/huette.html'); await wartenVB(p);
+      const gesichert = await p.evaluate(async () => { const cv = document.createElement('canvas'); cv.width = 400; cv.height = 600; cv.getContext('2d').fillRect(0, 0, 400, 600);
+        const blob = await new Promise((ja) => cv.toBlob(ja, 'image/jpeg')); return VB.fotoSetzen('arbeit', new File([blob], 'probe.jpg', { type: 'image/jpeg' })); });
+      if (!gesichert) throw new Error('Foto gar nicht gespeichert');
+      // nächste Seite: der erste Zugriff auf den Foto-Speicher wird abgebrochen, wie es ein Browser unter Last tun kann
+      await p.addInitScript(() => { const orig = IDBDatabase.prototype.transaction; let erster = true;
+        IDBDatabase.prototype.transaction = function (...a) { const t = orig.apply(this, a); if (erster) { erster = false; queueMicrotask(() => { try { t.abort(); } catch (e) {} }); } return t; }; });
+      await p.reload(); await wartenVB(p);
+      if (await bis(p, () => VB.bereich('arbeit').eigenesFoto)) return true;
+      throw new Error('kein eigenes Foto nach abgebrochenem Zugriff'); });
+    await c.close(); await b.close();
+  }
+}
+
 /* ---------- Ablauf ---------- */
 const PROFILE = [
   ['chromium-1440-de', chromium, { viewport: { width: 1440, height: 900 } }, false],
@@ -690,6 +709,7 @@ for (const [name, engine, opts, en] of PROFILE) { profil = name; if (TEIL !== 'b
 if (!NUR || NUR === 'chromium' || NUR === 'randfaelle') { profil = 'randfaelle'; await randfaelle(); }
 if (!NUR || NUR === 'chromium' || NUR === 'randfaelle' || NUR === 'weg') { profil = 'weg-randfaelle'; await wegRandfaelle(); }
 if (!NUR || NUR === 'erstbesuch') { profil = 'erstbesuch'; await erstbesuch(); }
+if (!NUR || NUR === 'randfaelle' || NUR === 'foto') { profil = 'foto-abbruch'; await fotoAbbruch(); }
 server.close();
 let weg = 0; for (const v of filmeAufraeumen) { try { unlinkSync(await v.path()); weg++; } catch (e) { console.log('Film nicht entfernt: ' + e.message.slice(0, 80)); } }
 writeFileSync(join(AUS, 'ergebnis.json'), JSON.stringify({ schritte, profile: PROFILE.length, rot, zeit: new Date().toISOString() }, null, 1));

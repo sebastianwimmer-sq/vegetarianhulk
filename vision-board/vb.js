@@ -128,21 +128,32 @@
   function sicht(b) { var s = kopie(b); s.eigenesFoto = !!fotos[b.id]; return s; }
 
   /* Eigene Fotos: IndexedDB, Schlüssel = Bereich. Ohne IndexedDB (privater Modus) bleibt die Bildwelt. */
+  // Eine Verbindung je Seite statt einer je Zugriff; geht sie verloren, wird neu geöffnet.
+  // Ein abgebrochener Vorgang (onabort) zählt als Fehler, sonst hinge das Laden still (Firefox 17.12.: eigenes Foto fehlte einmal auf dem Board).
+  var dbOffen = null;
   function db() {
-    return new Promise(function (ja, nein) {
+    if (dbOffen) return dbOffen;
+    dbOffen = new Promise(function (ja, nein) {
       if (!window.indexedDB) return nein(new Error('kein IndexedDB'));
       var r = indexedDB.open('vb2027-fotos', 1);
       r.onupgradeneeded = function () { r.result.createObjectStore('fotos'); };
-      r.onsuccess = function () { ja(r.result); }; r.onerror = function () { nein(r.error); };
+      r.onsuccess = function () { var d = r.result; d.onclose = function () { dbOffen = null; }; d.onversionchange = function () { d.close(); dbOffen = null; }; ja(d); };
+      r.onerror = function () { nein(r.error); }; r.onblocked = function () { nein(new Error('IndexedDB blockiert')); };
     });
+    dbOffen.catch(function () { dbOffen = null; });
+    return dbOffen;
   }
-  function tx(art, f) {
+  function txEinmal(art, f) {
     return db().then(function (d) {
       return new Promise(function (ja, nein) {
-        var t = d.transaction('fotos', art), q = f(t.objectStore('fotos'));
-        t.oncomplete = function () { ja(q && q.result); }; t.onerror = function () { nein(t.error); };
+        var t; try { t = d.transaction('fotos', art); } catch (e) { dbOffen = null; return nein(e); }
+        var q = f(t.objectStore('fotos'));
+        t.oncomplete = function () { ja(q && q.result); }; t.onerror = function () { nein(t.error); }; t.onabort = function () { nein(t.error || new Error('abgebrochen')); };
       });
     });
+  }
+  function tx(art, f) {   // ein zweiter Versuch nach kurzer Pause, dann erst aufgeben
+    return txEinmal(art, f).catch(function () { return new Promise(function (w) { setTimeout(w, 250); }).then(function () { return txEinmal(art, f); }); });
   }
   function verkleinern(datei) {
     return new Promise(function (ja, nein) {
