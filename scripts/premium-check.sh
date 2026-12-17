@@ -127,6 +127,7 @@ lauf "E-Mail-Vorlagen"               node scripts/mail-check.mjs --selbsttest
 lauf "Sicherungs-Werkzeug"           ./scripts/sicherung.sh --selbsttest
 lauf "Uebergaenge (Fixtures)"        node scripts/vt-check.mjs --selbsttest
 lauf "Sichtbarkeit (Fixtures)"       node scripts/sichtbar-check.mjs --selbsttest
+lauf "Sicherheit + Recht (Fixtures)" node scripts/sicherheits-loop.mjs --selbsttest
 lauf "Radar: Termin-Leser + Daten-Tor" bash -c "cd scripts/markt && python3 -m unittest test_datum test_pruefen test_kuratiert test_bezirk test_bauen"
 lauf "Radar: Daten"                  python3 scripts/markt/pruefen.py
 # 17.11.2026: radar.css/js standen nie in bump-asset-versions.sh, die Seiten trugen ?v=0 – alter Stil im Zwischenspeicher
@@ -175,6 +176,8 @@ if [ "$SCHNELL" -eq 0 ]; then
   lauf "Darstellung, 4 Engines"        node scripts/tour-visual.mjs --site
   lauf "Bildbeschnitt der Kacheln"     node scripts/foto-check.mjs
   lauf "Nav beim Scrollen"             node scripts/nav-check.mjs
+  # Sicherheit + Recht je Seite (17.12.2026: lag in keiner Kette, ein Fehlalarm auf der Hochalm-Tour fiel niemandem auf)
+  lauf "Sicherheit + Recht je Seite"    node scripts/sicherheits-loop.mjs
 fi
 sperre_frei   # sofort nach dem Browser-Block, nicht erst am Skriptende
 

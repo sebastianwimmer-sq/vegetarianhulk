@@ -61,7 +61,13 @@ const GEDULDET = {
   'mail-templates/': 'Vorlagen der Willkommensstrecke',
 };
 
-const HAENDLER = /amazon\.|alpinloacker|nature-heart|lidl\.|awin|digistore/i;
+/* Händler am HOST erkennen, nie irgendwo in der Adresse: am 17.12.2026 hielt „awin“ den Lawinenbericht
+   lawine.salzburg.at („l-awin-e“) für einen Partnerlink, zwei Tourenseiten standen grundlos rot. */
+const HAENDLER = /(^|\.)(amazon\.(de|com|co\.uk|at)|amzn\.(to|eu)|alpinloacker\.com|nature-heart\.de|lidl\.[a-z]{2,3}|awin1\.com|digistore24\.com)$/i;
+function istPartnerlink(u) {
+  if (/\/go\//.test(u)) return true;
+  try { return HAENDLER.test(new URL(u, 'https://vegetarianhulk.de/').hostname); } catch { return false; }
+}
 const KENNZEICHEN = /werbung|anzeige|affiliate|provision|partnerlink|werbelink/i;
 
 const TYPEN = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
@@ -159,7 +165,7 @@ async function seitePruefen(browser, basis, datei) {
   }
 
   const partner = [...quelle.matchAll(/href\s*=\s*["']([^"']+)["']/g)]
-    .map((m) => m[1]).filter((u) => HAENDLER.test(u) || /\/go\//.test(u));
+    .map((m) => m[1]).filter(istPartnerlink);
   if (partner.length && !KENNZEICHEN.test(quelle))
     rot.push(`${partner.length} Partnerlink(s) ohne Werbekennzeichnung (§ 5a Abs. 4 UWG)`);
 
@@ -286,9 +292,13 @@ if (SELBSTTEST) {
   const kaputt = '<html><body><a href="https://www.amazon.de/dp/X?tag=y">Kauf</a></body></html>';
   const sauber = '<html><body><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></body></html>';
   const hatPartner = (q) => [...q.matchAll(/href\s*=\s*["']([^"']+)["']/g)]
-    .map((m) => m[1]).filter((u) => HAENDLER.test(u)).length > 0 && !KENNZEICHEN.test(q);
+    .map((m) => m[1]).filter(istPartnerlink).length > 0 && !KENNZEICHEN.test(q);
   if (!hatPartner(kaputt)) { console.error('✗ SELBSTTEST: Partnerlink ohne Kennzeichnung nicht erkannt.'); process.exit(1); }
   if (hatPartner(sauber)) { console.error('✗ SELBSTTEST: Fehlalarm auf sauberer Seite.'); process.exit(1); }
+  /* Host statt Teilwort: Lawinenbericht ist kein Händler (grün), ein echter awin-Link schon (rot) */
+  if (hatPartner('<html><body><a href="https://lawine.salzburg.at/">Lawinenbericht</a></body></html>')) { console.error('✗ SELBSTTEST: lawine.salzburg.at als Partnerlink gezählt.'); process.exit(1); }
+  if (!hatPartner('<html><body><a href="https://www.awin1.com/cread.php?awinmid=1">Shop</a></body></html>')) { console.error('✗ SELBSTTEST: awin-Partnerlink nicht erkannt.'); process.exit(1); }
+  if (!hatPartner('<html><body><a href="/go/amazon/?a=1">Shop</a></body></html>')) { console.error('✗ SELBSTTEST: /go/-Weiterleitung nicht erkannt.'); process.exit(1); }
   if (!istBestaetigung('google-site-verification: google44187d5a4a7fe3f1.html')
       || istBestaetigung('<html><body>google-site-verification: google1.html</body></html>')) {
     console.error('✗ SELBSTTEST: Bestaetigungsdatei falsch erkannt.'); process.exit(1);
