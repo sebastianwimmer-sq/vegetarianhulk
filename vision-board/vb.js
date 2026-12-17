@@ -198,12 +198,15 @@
     document.body.appendChild(nav);
     // Impressum und Datenschutz von jeder Welt aus erreichbar (§ 5 DDG: unmittelbar erreichbar), am Ende der Leiste:
     // dort verdecken sie nie Inhalt (10.12.: oben rechts lagen sie auf dem iPhone SE über dem Buchtitel)
-    var recht = document.createElement('span'); recht.className = 'vb-recht';
-    recht.innerHTML = '<a href="/impressum.html">' + (EN ? 'Imprint' : 'Impressum') + '</a><a href="/datenschutz.html#vision-board">' + (EN ? 'Privacy' : 'Datenschutz') + '</a>';
+    // Die Links stehen fest im HTML (#vb-recht), damit sie auch ohne Skript und für jede Prüfung am Quelltext da sind; hier werden sie nur verteilt
+    var fest = document.getElementById('vb-recht'), recht;
+    if (fest) { recht = fest.cloneNode(true); recht.removeAttribute('id'); recht.className = 'vb-recht'; }
+    else { recht = document.createElement('span'); recht.className = 'vb-recht';
+      recht.innerHTML = '<a href="/impressum.html">' + (EN ? 'Imprint' : 'Impressum') + '</a><a href="/datenschutz.html#vision-board">' + (EN ? 'Privacy' : 'Datenschutz') + '</a>'; }
     nav.insertBefore(recht, null);
     // Breit: oben rechts statt in der Leiste (dort würde sie breiter und läge über Bildunterschriften der Hüttenwand).
     // Zwei Orte, je Breite ist genau einer sichtbar (display:none nimmt den anderen auch dem Vorleser).
-    var oben = recht.cloneNode(true); oben.className = 'vb-recht vb-recht-oben'; document.body.appendChild(oben);
+    var oben = fest || recht.cloneNode(true); oben.className = 'vb-recht vb-recht-oben'; document.body.appendChild(oben);
   }
   /* Eigene Fotos sichtbar machen, in jeder Welt gleich: jedes Bild eines Bereichs (img oder Hintergrund) zeigt das eigene Foto.
      Die Welten bauen ihre Bilder aus VB.bereich().bild; was vor dem Laden der Fotos gebaut wurde, holt dieser Abgleich nach. */
