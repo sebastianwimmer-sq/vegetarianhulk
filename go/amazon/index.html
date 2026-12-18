@@ -12,31 +12,31 @@
 <link rel="preload" as="image" href="/hero.jpg?v=44fe1756">
 <style>
   /* Premium „Forest Editorial"-Bridge — full-bleed Foto + Editorial-Typo, kein Karten-Slop. */
-  :root { --paper:#F3EBD9; --dim:rgba(243,235,217,0.72); --leaf:#7ED09B; --royal:#045927;
-    --gold:#E4B824; --ease:cubic-bezier(0.16,1,0.3,1);
+  :root { --paper:#F3EBD9; --dim:rgba(243,235,217,0.72); --leaf:#D37B84; --royal:#5C010A;
+    --gold:#E44A24; --ease:cubic-bezier(0.16,1,0.3,1);
     --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E"); }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; }
   body { min-height: 100dvh; display: flex; flex-direction: column; color: var(--paper);
-    font-family: 'Inter', -apple-system, system-ui, sans-serif; background: #06120C; overflow: hidden; }
-  .bg { position: fixed; inset: 0; z-index: 0; background: #06120C; }
+    font-family: 'Inter', -apple-system, system-ui, sans-serif; background: #120607; overflow: hidden; }
+  .bg { position: fixed; inset: 0; z-index: 0; background: #120607; }
   .bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.5; animation: bgZoom 8s var(--ease) forwards; }
   @keyframes bgZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
   .bg::after { content: ""; position: absolute; inset: 0;
     background:
-      linear-gradient(180deg, rgba(6,18,12,0.6) 0%, rgba(6,20,13,0.35) 34%, rgba(4,16,10,0.78) 78%, rgba(3,12,8,0.96) 100%),
-      radial-gradient(80% 60% at 50% 42%, transparent, rgba(4,16,10,0.5)); }
+      linear-gradient(180deg, rgba(18,6,7,0.6) 0%, rgba(21,5,7,0.35) 34%, rgba(16,4,5,0.78) 78%, rgba(12,3,4,0.96) 100%),
+      radial-gradient(80% 60% at 50% 42%, transparent, rgba(16,4,5,0.5)); }
   .bg .grain { position: absolute; inset: 0; background-image: var(--grain); opacity: 0.28; mix-blend-mode: overlay; }
   .stage { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column;
     align-items: center; justify-content: space-between; text-align: center; padding: clamp(30px,6vh,64px) 24px; }
   .wm { font-family: ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--dim); }
   .wm b { color: var(--leaf); }
   .core { max-width: 620px; display: flex; flex-direction: column; align-items: center; margin: auto 0; }
-  .mark { width: 60px; height: 44px; color: var(--leaf); margin-bottom: 22px; filter: drop-shadow(0 6px 20px rgba(4,89,39,0.5)); }
+  .mark { width: 60px; height: 44px; color: var(--leaf); margin-bottom: 22px; filter: drop-shadow(0 6px 20px rgba(92,1,10,0.5)); }
   .mark path { stroke-dasharray: 200; stroke-dashoffset: 200; animation: draw 1100ms var(--ease) 120ms forwards; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
   .head { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; letter-spacing: -0.5px;
-    font-size: clamp(30px, 6.4vw, 52px); line-height: 1.04; text-shadow: 0 2px 24px rgba(3,12,8,0.7);
+    font-size: clamp(30px, 6.4vw, 52px); line-height: 1.04; text-shadow: 0 2px 24px rgba(12,3,4,0.7);
     opacity: 0; animation: rise 800ms var(--ease) 320ms forwards; }
   .head em { font-style: italic; color: var(--leaf); }
   .reassure { margin: 18px auto 0; max-width: 42ch; font-size: 15.5px; line-height: 1.6; color: var(--dim);

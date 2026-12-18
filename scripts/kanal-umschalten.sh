@@ -12,7 +12,7 @@ node scripts/en-flaechen.mjs >/dev/null
 node scripts/sprachen-bauen.mjs >/dev/null
 # Neutrale EN-Seiten entstehen aus demselben Baustein wie ihre DE-Schwester: Stempel setzen (Originale tragen ihren eigenen).
 for p in en/partner-picks/index.html en/brands/index.html en/brand-inquiry/index.html; do
-  grep -q data-kanal-pausiert "$p" && node scripts/sprachen-stempel.mjs "/${p%index.html}" >/dev/null
+  grep -qE 'data-kanal-pausiert|data-welt="rot"' "$p" && node scripts/sprachen-stempel.mjs "/${p%index.html}" >/dev/null
 done
 python3 scripts/sitemap-bauen.py >/dev/null
 bash scripts/bump-asset-versions.sh >/dev/null

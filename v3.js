@@ -90,7 +90,7 @@
     return a;
   }
   var sec = document.createElement('section');
-  sec.className = 'closing closing--pfahl closing--weiter rv';
+  sec.className = ROT ? 'closing closing--rot closing--weiter rv' : 'closing closing--pfahl closing--weiter rv';
   sec.setAttribute('aria-label', Z.kicker);
   var kopf = document.createElement('div');
   kopf.className = 'shead';
@@ -514,7 +514,8 @@ var VH_KAMM = [0.893, 0.886, 0.859, 0.787, 0.731, 0.709, 0.697, 0.704, 0.758, 0.
   'use strict';
   var fuss = document.querySelector('body > footer');
   var inner = fuss && fuss.querySelector('.inner');
-  if (!inner || !('getContext' in document.createElement('canvas'))) return;
+  /* Rot (@vegetarianhulk): kein Watzmann-Kamm, die Welt kommt aus /rot/seiten.css. */
+  if (!inner || !('getContext' in document.createElement('canvas')) || document.documentElement.getAttribute('data-welt') === 'rot') return;
 
   var KAMM = VH_KAMM;
   /* fern -> nah: Ausschnitt des Kamms, Hoehe, Fusslinie, Farbe, Schnee-
