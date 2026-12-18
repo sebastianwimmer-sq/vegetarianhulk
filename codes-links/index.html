@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Sebi – Codes &amp; Empfehlungen</title>
-<meta name="description" content="Rabattcodes und Empfehlungen von Sebi, Partner und Kooperationen. Enthält Werbung.">
+<title>Working Hulk – Codes &amp; Partner</title>
+<meta name="description" content="Rabattcodes, Partner und Zusammenarbeit mit Sebi, Business Account @workinghulk. Enthält Werbung.">
 <!-- Rote Link-Seite fürs Geschäftskonto (Kanaltrennung 18.12.2026, scripts/kanal.mjs):
      nur Codes, Brands und Recht. Kein Weg zur grünen Link-Seite und von dort hierher.
      Kein eigener Suchinhalt, deshalb noindex; die Zielseiten tragen den Inhalt. -->
@@ -23,182 +23,74 @@
 <link rel="stylesheet" href="/fonts.css?v=6dafcfa7">
 <link rel="stylesheet" href="/v3.css?v=4c19d2f5">
 <script src="/uebergang.js?v=4002aa79"></script>
-<link rel="preload" href="/links/img/sebi-freigestellt.webp?v=de3716ba" as="image" fetchpriority="high">
-<link rel="preload" href="/links/img/grat-sonnenaufgang.webp" as="image">
+<link rel="preload" href="/go/img/sebi-gym.jpg" as="image" fetchpriority="high">
 <style>
-  /* ROT: dieselben drei Ebenen wie /links/, aber in der Werkstatt-Welt des Geschäftskontos.
-     Der Grat liegt als Farbauszug in Signalrot unter einer Abendglut, Sebi steht im
-     roten Gegenlicht, der Nebel ist Glut statt Dunst, die Schilder sind rot lackiert.
-     Grundlage (unverändert aus /links/):
-     Link-Seite (Instagram-Bio). Drei Ebenen, die ineinanderlaufen:
-       1  der echte Sonnenaufgang an der Hörndlwand (hinten, steht fest)
-       2  Sebi, freigestellt, die Sonne sitzt als Gegenlicht hinter ihm
-       3  Nebel — er schluckt den Oberkörper und trägt den Wegweiser
-     Das Porträt ist hero-cutout.webp mit entferntem Grünsaum an den Kanten
-     (Studio-Hintergrund strahlte in die Locken, 5.739 Kantenpixel).
-     Schild- und Pfahl-Material sind Fotos (Higgsfield, 29.09.2026), keine
-     CSS-Verläufe: lackiertes Blech mit Rostkante, verzinktes Rohr.
+  /* ROT: Linkseite des Business Accounts (Kanaltrennung 18.12.2026, scripts/kanal.mjs).
+     Eigene Welt, nichts aus /links/: kein Grat, kein Porträt aus dem Studio, kein Pfahl, kein Blech.
+     Ebenen: roter Verlauf im Fluss, ein großes Dreieck als Lichtfläche (das 🔺 von @workinghulk),
+     ein echtes Foto aus der Umkleide als gekipptes Abzugsbild, zwei lackierte Platten.
      Kein JavaScript — die CSP erlaubt keine Inline-Skripte. */
-  :root { --warm: #FFD9C2; --spalte: 28rem; --pfahl-x: 34px; --pfahl-b: 14px; --rot-lack: #B3202E; --grund: #1F070B; }
+  :root { --rot: #B3202E; --rot-hell: #E8463A; --glut: #FFB8A0; --grund: #1A0508; --hell: #FFEDE4; --hell-dim: rgba(255,237,228,.74); --spalte: 26rem; }
   html { background: var(--grund); }
-  body { padding-bottom: 0; min-height: 100svh; background: var(--grund); overflow-x: clip; }
+  body { padding-bottom: 0; min-height: 100svh; background: var(--grund); overflow-x: clip; color: var(--hell); }
   body::after { z-index: 5; }
-
-  /* ===== Ebene 1: der Grat im Morgenlicht ===== */
-  /* Farbauszug: das Foto gibt nur Helligkeit (luminosity), die Farbe kommt aus dem Grund */
-  .grat { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-color: #5A1018;
-    background:
-      linear-gradient(180deg, rgba(31,7,11,.2) 0%, rgba(31,7,11,0) 30%, rgba(31,7,11,.6) 58%, #1F070B 82%),
-      radial-gradient(46% 26% at 62% 26%, rgba(255,120,80,.34), transparent 70%),
-      url("/links/img/grat-sonnenaufgang.webp") 46% 73% / auto 160% no-repeat #5A1018;
-    background-blend-mode: normal, screen, luminosity; }
-  /* breite Schirme: Bild muss die Fläche decken, die Sonne bleibt mittig */
-  @media (min-aspect-ratio: 3/4) { .grat { background-size: auto, auto, cover; background-position: 0 0, 0 0, 50% 58%; } }
-
-  .weg { position: relative; z-index: 2; width: min(100%, var(--spalte)); margin-inline: auto;
-    padding: 0 18px calc(env(safe-area-inset-bottom, 0px) + 26px); }
-
-  /* ===== Ebene 2: Sebi ===== */
-  /* Nach HÖHE skaliert, nicht nach Breite: Safari am iPhone hat mit Leisten nur
-     ~660 px — breitenbasiert lag der Kopf 70–110 px über dem Rand und der erste
-     Knopf unter dem Falz. So bleibt der Kopf ganz im Bild (Abstand zur Notch)
-     und das erste Schild auf dem ersten Schirm. */
-  .person { position: relative; height: clamp(300px, 50svh, 480px); margin: 0 -18px; }
-  .person img { position: absolute; left: 50%; bottom: 0; height: calc(100% - env(safe-area-inset-top, 0px) - 14px); width: auto; max-width: none; transform: translateX(-50%);
-    /* Gegenlicht: die Sonne sitzt hinter dem Kopf, eine warme Kante am Rand */
-    filter: drop-shadow(0 0 1px rgba(255,150,120,.6)) drop-shadow(0 0 28px rgba(230,60,50,.3)) saturate(.96);
-    -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 99%);
-            mask-image: linear-gradient(180deg, #000 76%, transparent 99%); }
-  /* Nebel und Porträt ragen bewusst über die Spalte — seitlich abschneiden,
-     sonst wächst die Seite in die Breite */
-  @media (max-width: 640px) { .kopf { overflow-x: clip; margin: 0 -18px; padding: 0 18px; } }
-
-  /* ===== Ebene 3: Nebel ===== */
-  .nebel { position: absolute; left: -30%; right: -30%; bottom: -60px; height: 260px; pointer-events: none; z-index: 1; }
-  .nebel i { position: absolute; inset: 0; display: block; border-radius: 50%; filter: blur(22px); }
-  .nebel i:nth-child(1) { background: radial-gradient(50% 42% at 30% 60%, rgba(255,140,110,.26), transparent 70%); }
-  .nebel i:nth-child(2) { background: radial-gradient(46% 38% at 72% 52%, rgba(230,80,70,.22), transparent 70%); }
-  .nebel i:nth-child(3) { background: radial-gradient(70% 30% at 50% 80%, rgba(40,8,12,.92), transparent 75%); }
-  @media (prefers-reduced-motion: no-preference) {
-    .nebel i:nth-child(1) { animation: drift 38s ease-in-out infinite alternate; }
-    .nebel i:nth-child(2) { animation: drift 52s ease-in-out infinite alternate-reverse; }
-  }
-  @keyframes drift { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
-
-  .name { position: relative; z-index: 2; margin-top: -22px; text-align: center; }
-  .name h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(58px, 18vw, 80px);
-    line-height: .9; letter-spacing: -.02em; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
-  .name__handle { display: inline-block; margin-top: 2px; font-family: 'Caveat', cursive; font-size: 28px; line-height: 1;
-    color: var(--warm); transform: rotate(-2deg); }
-  .name__zeile { margin-top: 10px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
-    font-size: clamp(11px, 3.3vw, 13px); font-weight: 600; letter-spacing: clamp(.1em, .6vw, .16em); text-transform: uppercase; color: var(--paper-dim); white-space: nowrap; }
-
-  /* ===== Der Wegweiser ===== */
-  .pfahl { position: relative; list-style: none; margin-top: 44px; padding: 0 0 34px; display: grid; gap: 12px; perspective: 900px; }
-  .pfahl::before { content: ""; position: absolute; top: -20px; bottom: 0; left: calc(var(--pfahl-x) - var(--pfahl-b) / 2);
-    width: var(--pfahl-b); border-radius: 7px 7px 2px 2px;
-    background:
-      linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 30%, rgba(255,255,255,.18) 46%, rgba(0,0,0,0) 62%, rgba(0,0,0,.6) 100%),
-      url("/links/img/pfahl-zink.webp") 0 0 / 100% auto repeat-y;
-    box-shadow: 6px 14px 22px rgba(0,0,0,.45); }
-  /* wo der Pfahl im Boden steckt: Schatten statt einer harten Kante */
-  .pfahl::after { content: ""; position: absolute; bottom: -6px; left: calc(var(--pfahl-x) - 60px); width: 120px; height: 20px;
-    border-radius: 50%; background: radial-gradient(closest-side, rgba(2,14,9,.85), transparent); }
-
-
-  /* Ein Schild: Blech-Foto, im Lack der Marke eingefärbt, Pfeilform, Schraube am Pfahl */
-  .schild { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px;
-    margin-left: calc(var(--pfahl-x) - 22px); min-height: 60px; padding: 10px 44px 10px 30px;
-    color: #1B1404; text-decoration: none;
-    /* multiply wie am Saison-Schild von /links/: das Blech gibt Struktur, der Lack bleibt tiefrot */
-    background: var(--rot-lack) url("/links/img/schild-blech.webp") 50% 50% / cover;
-    background-blend-mode: multiply; color: #FFF4EC;
-    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 0 100%);
-    filter: drop-shadow(0 0 .6px rgba(70,0,10,.9)) drop-shadow(0 2px 1px rgba(50,0,8,.55)) drop-shadow(0 12px 16px rgba(0,0,0,.45));
-    transform: rotateY(-8deg) rotateZ(var(--neig, -.6deg)); transform-origin: 0 50%;
-    transition: transform 500ms var(--ease-lux), filter 500ms var(--ease-lux); }
-  .pfahl > li:nth-child(odd) .schild { --neig: .5deg; }
-  /* Kantenlicht oben, Kantenschatten unten: umgeschlagenes Blech */
-  .schild::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, rgba(255,220,200,.32) 0, rgba(255,220,200,0) 3px, rgba(0,0,0,0) calc(100% - 4px), rgba(70,0,10,.4) 100%); }
-  /* die Schraube, mit der das Schild am Pfahl sitzt */
-  .schild::after { content: ""; position: absolute; left: 14px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #d7dbd8, #6d736f 60%, #3b403d);
-    box-shadow: 0 1px 1px rgba(0,0,0,.45); }
-  .schild__ziel { position: relative; flex: 1 1 auto; min-width: 0; font-size: 17px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; line-height: 1.15; }
-  .schild__marke { position: relative; flex: 0 0 auto; padding-left: 12px; border-left: 1.5px solid rgba(255,244,236,.45);
-    font-size: 13px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
-  .schild:hover { transform: rotateY(-2deg) rotateZ(var(--neig, -.6deg)) translateX(6px);
-    filter: drop-shadow(0 0 .6px rgba(70,0,10,.9)) drop-shadow(0 2px 1px rgba(50,0,8,.55)) drop-shadow(0 18px 22px rgba(0,0,0,.5)); }
-  .schild:active { transform: rotateY(-2deg) translateX(3px) scale(.985); }
-  .schild:focus-visible { outline: none;
-    filter: drop-shadow(0 0 1.5px var(--mint)) drop-shadow(0 0 1.5px var(--mint)) drop-shadow(0 0 1.5px var(--mint)) drop-shadow(0 12px 16px rgba(0,0,0,.42)); }
-
-  /* Der Einstieg: größer, mit Hinweis in Handschrift */
-  .start { position: relative; }
-  .schild--start { min-height: 74px; }
-  .schild--start .schild__ziel { font-size: clamp(16px, 5.2vw, 20px); white-space: nowrap; }
-  .hinweis { position: absolute; right: 30px; top: -32px; z-index: 3; font-family: 'Caveat', cursive; font-size: 25px; color: var(--warm);
-    transform: rotate(-4deg); pointer-events: none; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
-  .hinweis svg { width: 26px; height: 22px; vertical-align: -10px; margin-left: 2px; }
-
-  /* Gegenrichtung: dunkel lackiert, zeigt nach links — ein anderer Weg */
-  .schild--dunkel { margin-left: 0; padding: 10px 30px 10px 44px; flex-direction: row-reverse; text-align: right; color: var(--paper);
-    background: #3A0D14 url("/links/img/schild-blech.webp") 50% 50% / cover; background-blend-mode: luminosity;
-    clip-path: polygon(24px 0, 100% 0, 100% 100%, 24px 100%, 0 50%);
-    transform: rotateY(8deg) rotateZ(.5deg); transform-origin: 100% 50%;
-    filter: drop-shadow(0 0 .6px rgba(243,235,217,.45)) drop-shadow(0 2px 1px rgba(0,0,0,.6)) drop-shadow(0 12px 16px rgba(0,0,0,.45)); }
-  /* Dunkle Lackschicht über dem Blech als eigene Lage */
-  .schild--dunkel::before { background: linear-gradient(180deg, rgba(243,235,217,.16) 0, rgba(40,8,14,.84) 3px, rgba(28,5,9,.92) 100%); }
-  .schild--dunkel::after { left: auto; right: 14px; }
-  .schild--dunkel .schild__marke { padding-left: 0; padding-right: 12px; border-left: 0; border-right: 1.5px solid rgba(243,235,217,.3); color: var(--warm); }
-  .schild--dunkel:hover { transform: rotateY(2deg) rotateZ(.5deg) translateX(-6px); }
-
-  .person img { --x: -50%; }
-  @media (prefers-reduced-motion: no-preference) {
-    .name { animation: auftauchen 1100ms var(--ease-lux) both; }
-    .person img { animation: auftauchen 1400ms var(--ease-lux) both; }
-    .pfahl > li { animation: einschwingen 900ms var(--ease-lux) both; animation-delay: calc(var(--i, 0) * 70ms + 250ms); }
-  }
-  @keyframes auftauchen { from { opacity: 0; transform: translate(var(--x, 0), 14px); } }
-  @keyframes einschwingen { from { opacity: 0; transform: translateX(-14px) rotateY(-40deg); } }
-
-  /* Werbekennzeichnung: gleich unter dem Namen, vor dem ersten Schild, nicht im Kleingedruckten */
-  .werbung { margin: 16px auto 0; max-width: 30ch; text-align: center; font-size: 15px; line-height: 1.5; color: var(--paper-dim); }
-  .werbung strong { display: inline-block; margin-right: 6px; padding: 1px 8px 2px; border: 1.5px solid rgba(255,217,194,.7); border-radius: 4px;
-    color: var(--warm); font-weight: 800; letter-spacing: .04em; }
-  .fuss { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; font-size: 13px; }
-  .fuss a { color: var(--paper-faint); padding: 12px 2px; min-height: 44px; display: inline-flex; align-items: center; }
-  .fuss a:hover { color: var(--paper); }
-  .fuss a:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; border-radius: 4px; }
+  .welt { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(60% 40% at 78% 14%, rgba(255,150,120,.32), transparent 70%),
+      linear-gradient(150deg, #1A0508 0%, #4A0A14 38%, #8E1420 70%, #5A0C16 100%); }
+  .welt::before { content: ""; position: absolute; left: -18vmax; right: -30vmax; top: 6vh; height: 120vmax;
+    background: linear-gradient(200deg, rgba(255,110,90,.42), rgba(179,32,46,.16) 55%, transparent 80%);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .welt::after { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 50% at 50% 110%, rgba(8,1,3,.8), transparent 70%); }
+  .seite { position: relative; z-index: 1; max-width: var(--spalte); margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 34px) 20px calc(env(safe-area-inset-bottom, 0px) + 18px); }
+  .abzug { position: relative; width: min(62vw, 236px); margin: 0 0 0 6%; transform: rotate(-4deg); }
+  .abzug img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px;
+    border: 6px solid #F6E9E2; box-shadow: 0 2px 0 rgba(255,255,255,.4) inset, 0 26px 44px rgba(8,0,3,.6), 0 6px 12px rgba(8,0,3,.4); }
+  .abzug::after { content: ""; position: absolute; right: -26px; bottom: 18px; width: 58px; height: 50px;
+    background: linear-gradient(160deg, var(--rot-hell), var(--rot)); clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    filter: drop-shadow(0 8px 10px rgba(8,0,3,.55)); transform: rotate(4deg); }
+  .titel { margin-top: 30px; }
+  .titel h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(46px, 14vw, 62px); line-height: .98; letter-spacing: -.02em; color: var(--hell); }
+  .titel .wer { margin-top: 10px; font-size: 16px; color: var(--hell-dim); }
+  .titel .wer b { color: var(--hell); font-weight: 700; }
+  .haltung { margin-top: 18px; font-size: 18px; line-height: 1.45; max-width: 24ch; }
+  .werbung { margin-top: 16px; max-width: 34ch; font-size: 14px; line-height: 1.5; color: var(--hell-dim); }
+  .werbung strong { display: inline-block; margin-right: 6px; padding: 1px 8px 2px; border: 1.5px solid rgba(255,184,160,.75); border-radius: 4px; color: var(--hell); font-weight: 700; }
+  .platten { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; }
+  .platte { position: relative; display: block; padding: 18px 54px 18px 20px; border-radius: 14px; color: var(--hell); text-decoration: none;
+    background: linear-gradient(170deg, #D22A36, #9A1824); box-shadow: inset 0 1px 0 rgba(255,220,205,.45), inset 0 -2px 0 rgba(60,0,8,.4), 0 18px 30px rgba(8,0,3,.5);
+    transition: transform 260ms cubic-bezier(.22,1,.36,1), box-shadow 260ms cubic-bezier(.22,1,.36,1); }
+  .platte b { display: block; font-size: 20px; font-weight: 800; line-height: 1.2; }
+  .platte span { display: block; margin-top: 3px; font-size: 14px; color: rgba(255,237,228,.82); }
+  .platte::after { content: ""; position: absolute; right: 20px; top: 50%; width: 18px; height: 16px; margin-top: -8px; background: var(--hell);
+    clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .platte--zwei { background: linear-gradient(170deg, #3E0A12, #260509); box-shadow: inset 0 1px 0 rgba(255,184,160,.22), 0 16px 28px rgba(8,0,3,.5); margin-left: 8%; }
+  .platte:hover { transform: translateY(-2px); }
+  .platte:active { transform: translateY(1px) scale(.99); }
+  .platte:focus-visible { outline: 2px solid var(--glut); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .platte { transition: none; } }
+  .fuss { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 13px; }
+  .fuss a { color: var(--hell-dim); padding: 12px 2px; min-height: 44px; display: inline-flex; align-items: center; }
+  .fuss a:hover { color: var(--hell); }
+  .fuss a:focus-visible { outline: 2px solid var(--glut); outline-offset: 2px; border-radius: 4px; }
+  @media (min-width: 720px) { .seite { padding-top: 64px; max-width: 30rem; } }
 </style>
 </head>
 <body>
-<div class="grat" aria-hidden="true"></div>
-<main class="weg">
-  <header class="kopf">
-    <div class="person">
-      <img src="/links/img/sebi-freigestellt.webp?v=de3716ba" alt="Sebi" width="880" height="1011" fetchpriority="high">
-      <div class="nebel" aria-hidden="true"><i></i><i></i><i></i></div>
-    </div>
-    <div class="name">
-      <h1>Sebi</h1>
-      <span class="name__handle">@workinghulk</span>
-      <p class="name__zeile">Codes<span class="hsep" aria-hidden="true"></span>Partner<span class="hsep" aria-hidden="true"></span>ehrlich getestet</p>
-      <p class="werbung"><strong>Werbung</strong>Über meine Codes kaufst du zum selben Preis, ich bekomme eine Provision.</p>
-    </div>
+<div class="welt" aria-hidden="true"></div>
+<main class="seite">
+  <figure class="abzug"><img src="/go/img/sebi-gym.jpg" alt="Sebi in der Umkleide nach dem Training" width="360" height="480" fetchpriority="high"></figure>
+  <header class="titel">
+    <h1>Working Hulk</h1>
+    <p class="wer"><b>@workinghulk</b>, Business Account von Sebi</p>
+    <p class="haltung">Macher Mentalität. Projekte, Partner und was ich selbst nutz und teste.</p>
+    <p class="werbung"><strong>Werbung</strong>Über meine Codes kaufst du zum selben Preis, ich bekomme eine Provision.</p>
   </header>
-
-  <nav aria-label="Codes und Kooperationen">
-    <ul class="pfahl">
-      <li class="start" style="--i:1">
-        <span class="hinweis" aria-hidden="true">fang hier an<svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3c9 1 15 7 14 16"/><path d="M12 14l6 6 5-6"/></svg></span>
-        <a class="schild schild--start" href="/partner-picks/"><span class="schild__ziel">Partner &amp; Codes</span><span class="schild__marke">Rabatt</span></a>
-      </li>
-      <li style="--i:2"><a class="schild schild--dunkel" href="/kooperationen.html"><span class="schild__ziel">Kooperation</span><span class="schild__marke">Brands</span></a></li>
+  <nav aria-label="Codes und Zusammenarbeit">
+    <ul class="platten">
+      <li><a class="platte" href="/partner-picks/"><b>Codes &amp; Partner</b><span>aktuelle Rabatte und was ich nutze</span></a></li>
+      <li><a class="platte platte--zwei" href="/kooperationen.html"><b>Mit mir arbeiten</b><span>für Brands und Anfragen</span></a></li>
     </ul>
   </nav>
-
   <footer class="fuss">
     <a href="/impressum.html">Impressum</a>
     <a href="/datenschutz.html">Datenschutz</a>

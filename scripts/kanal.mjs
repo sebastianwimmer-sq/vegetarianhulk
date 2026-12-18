@@ -22,7 +22,7 @@
  * Datenschutz bleibt bewusst ausgenommen: Rechtstext geht nur mit Sebis Blick
  * (Entwurf: docs/kanaltrennung/datenschutz-entwurf.md).
  */
-import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync, readdirSync, statSync, rmSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -50,6 +50,56 @@ export const PAUSIERT_SEITEN = Object.freeze([
 ]);
 export const PAUSIERT_DATEN = Object.freeze(['codes/partners.js', 'lieblingsprodukte/products.js', 'js/partner-picks.js']);
 export const PAUSE_ORDNER = '_pausiert'; // Unterstrich: Jekyll liefert ihn nie aus, Abnahme-Tor zählt ihn nicht als Seite
+/* Grün und Rot (Sebi 18.12.2026 abends: „link bei vh bleibt ja für die seiten die ohne business sind,
+   der rest wird abgetrennt und verschoben easy zu wh“). Rot = die Seiten oben samt Daten: nur die
+   WH-Bio führt hin, sie tragen KANAL.handle. Grün = alles andere: trägt GRUEN_KONTO und verlinkt Rot
+   nie, unabhängig vom Partner-Schalter. Tor: von /links/ aus in zwei Klicks nichts Rotes. */
+export const GRUEN_KONTO = 'vegetarianhulk';
+export const istRot = (rel) => PAUSIERT_SEITEN.includes(rel) || PAUSIERT_DATEN.includes(rel);
+export const sollKonto = (rel) => (istRot(rel) ? KANAL.handle : GRUEN_KONTO);
+/* Rote Seiten haben einen eigenen Rahmen (cc 18.12.2026, Sebi: „streng getrennt … nicht miteinander
+   erreichbar“): rotes Menü, Wortmarke WORKING HULK, die zur roten Linkseite führt, und kein Link auf Grün
+   außer Impressum und Datenschutz. */
+const ROT_MENUE = {
+  de: [['/partner-picks/', 'P&amp;P'], ['/kooperationen.html', 'Brands'], ['/codes-links/', 'Working&nbsp;Hulk'], ['/anfrage.html', 'Anfrage'], ['/impressum.html', 'Recht']],
+  en: [['/en/partner-picks/', 'P&amp;P'], ['/en/brands/', 'Brands'], ['/en/codes-links/', 'Working&nbsp;Hulk'], ['/en/brand-inquiry/', 'Inquiry'], ['/impressum.html', 'Legal']],
+};
+const DREIECK = '<span class="mtn"><svg viewBox="0 0 72 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M36 7 63 50H9z"/><path d="M36 21 51 45H21z" opacity="0.45"/></svg></span>';
+/** Setzt den roten Rahmen in eine rote Seite (idempotent). Seiten ohne Hauptmenü bleiben, wie sie sind. */
+export function rotRahmen(html, rel) {
+  if (!/<nav class="nav"/.test(html)) return html;
+  const en = rel.startsWith('en/');
+  const hier = '/' + rel.replace(/index\.html$/, '');
+  const links = ROT_MENUE[en ? 'en' : 'de'].map(([href, text], i) => {
+    const aktuell = href === hier ? ' aria-current="page"' : '';
+    return i === 2 ? `  <a class="center" href="${href}"${aktuell}>\n    ${DREIECK}\n    ${text}\n  </a>` : `  <a href="${href}"${aktuell}>${text}</a>`;
+  }).join('\n');
+  const heim = en ? '/en/codes-links/' : '/codes-links/';
+  return html
+    .replace(/<nav class="nav" aria-label="([^"]+)">[\s\S]*?<\/nav>/, `<nav class="nav" aria-label="$1" data-kanal-rot>\n${links}\n</nav>`)
+    .replace(/<a class="wordmark" href="[^"]*">[\s\S]*?<\/a>/g, `<a class="wordmark" href="${heim}">WORKING<b>HULK</b></a>`)
+    .replace(/(<span class="wordmark wordmark--invert"[^>]*>)[\s\S]*?<\/span>/g, '$1WORKING<b>HULK</b></span>')
+    .replace('<p class="claim">Builder &amp; Creator. Disziplin über Hype.</p>', '<p class="claim">Macher Mentalität.</p>')
+    .replace('<p class="claim">Builder &amp; creator. Discipline over hype.</p>', '<p class="claim">Doer mindset.</p>');
+}
+
+/** Grüne Ziele, auf die eine rote Seite zeigt (Impressum, Datenschutz und Fremdes ausgenommen). */
+export function gruenAufRot(wurzel = WURZEL) {
+  const funde = [];
+  for (const rel of PAUSIERT_SEITEN) {
+    const p = join(wurzel, rel);
+    if (!existsSync(p) || istNeutral(p)) continue;
+    const html = readFileSync(p, 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/<link\b[^>]*>/g, '');
+    for (const m of html.matchAll(RE_HREF)) {
+      const ziel = hrefDatei(m[1], rel, wurzel);
+      if (ziel && !istRot(ziel) && !/^(impressum|datenschutz)\.html$/.test(ziel)) funde.push(`${rel} → ${ziel}`);
+    }
+  }
+  return [...new Set(funde)];
+}
+
+/** Seiten, die nur Menü und Rechtstext sind, gemeinsam für beide Bereiche: Links werden grün, Text bleibt. */
+const NUR_LINKS = Object.freeze(['datenschutz.html']);
 const EN_SEITEN = new Set(['en/partner-picks/index.html', 'en/brands/index.html', 'en/brand-inquiry/index.html']);
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -138,8 +188,9 @@ export function offeneLinks(html) {
 }
 
 /** Setzt `var PARTNER_AN = …;` in einem Skript. */
-export function schalterSetzen(js, an = KANAL.partnerAn) {
-  return js.replace(/var PARTNER_AN = (?:true|false);/, `var PARTNER_AN = ${an};`);
+export function schalterSetzen(js, an = KANAL.partnerAn, rot = KANAL.handle) {
+  return js.replace(/var PARTNER_AN = (?:true|false);/, `var PARTNER_AN = ${an};`)
+    .replace(/var IG_ROT = '[a-z0-9_.]+';/, `var IG_ROT = '${rot}';`);
 }
 
 /** Pfad einer (evtl. beiseitegelegten) Partner-Datei, für Tore wie produkte-sync und ig-zahlen. */
@@ -276,13 +327,60 @@ export function anwenden(wurzel = WURZEL) {
   for (const rel of dateien(wurzel)) {
     const p = join(wurzel, rel);
     const alt = readFileSync(p, 'utf8');
-    let neu = stempeln(alt);
-    if (/\.html$/.test(rel) && !PAUSIERT_SEITEN.includes(rel)) neu = linksSchalten(neu);
-    if (/\.html$/.test(rel)) neu = zahlenSchalten(neu);
+    let neu = stempeln(alt, sollKonto(rel));
+    if (/\.html$/.test(rel) && !istRot(rel)) neu = linksSchalten(neu, false);
+    if (/\.html$/.test(rel) && istRot(rel) && !istNeutral(p)) neu = rotRahmen(neu, rel);
+    if (/\.html$/.test(rel)) neu = zahlenSchalten(neu, sollKonto(rel) === ZAHLEN_KONTO);
     if (/\.js$/.test(rel)) neu = schalterSetzen(neu);
     if (neu !== alt) { writeFileSync(p, neu); n++; }
   }
+  for (const rel of NUR_LINKS) {
+    const p = join(wurzel, rel);
+    const alt = readFileSync(p, 'utf8');
+    const neu = linksSchalten(alt, false);
+    if (neu !== alt) { writeFileSync(p, neu); n++; }
+  }
   return n;
+}
+
+const RE_HREF = /\bhref="([^"#?]*)/g;
+/** Datei zu einem internen href (null = extern oder nicht vorhanden). */
+function hrefDatei(href, von, wurzel) {
+  let h = href.replace(/^https:\/\/vegetarianhulk\.de/, '');
+  if (/^[a-z]+:/i.test(h) || h.startsWith('//')) return null;
+  if (!h.startsWith('/')) h = '/' + join(dirname(von), h);
+  h = h.slice(1);
+  for (const k of [h, join(h, 'index.html'), h + '.html']) {
+    if (k && existsSync(join(wurzel, k)) && statSync(join(wurzel, k)).isFile() && /\.html$/.test(k)) return k;
+  }
+  return null;
+}
+
+const RE_BILD = /\/[^"'()\s]+?\.(?:webp|jpe?g|png|avif)/g;
+/** Bilder, die beide Linkseiten zeigen (Favicons ausgenommen): die Konten sollen nicht über ein Foto zusammenhängen. */
+export function gemeinsameBilder(wurzel = WURZEL, gruen = 'links/index.html', rot = 'codes-links/index.html') {
+  const bilder = (rel) => new Set((readFileSync(join(wurzel, rel), 'utf8').match(RE_BILD) || []).filter((b) => !/favicon|apple-touch/.test(b)));
+  const g = bilder(gruen);
+  return [...bilder(rot)].filter((b) => g.has(b));
+}
+
+/** Tor: rote Ziele, die von `start` aus in `tiefe` Klicks erreichbar sind (Impressum/Datenschutz sind Wege, keine Funde). */
+export function rotErreichbar(wurzel = WURZEL, start = 'links/index.html', tiefe = 2) {
+  const funde = []; let rand = [start]; const gesehen = new Set(rand);
+  for (let s = 1; s <= tiefe; s++) {
+    const neu = [];
+    for (const von of rand) {
+      const html = readFileSync(join(wurzel, von), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+      for (const m of html.matchAll(RE_HREF)) {
+        const ziel = hrefDatei(m[1], von, wurzel);
+        if (!ziel || gesehen.has(ziel)) continue;
+        gesehen.add(ziel);
+        if (istRot(ziel)) funde.push(`${von} → ${ziel} (Klick ${s})`); else neu.push(ziel);
+      }
+    }
+    rand = neu;
+  }
+  return funde;
 }
 
 /** Tor: Befunde, an denen der Baum nicht dem KANAL entspricht. */
@@ -290,16 +388,22 @@ export function pruefen(wurzel = WURZEL) {
   const befunde = [];
   for (const rel of dateien(wurzel)) {
     const t = readFileSync(join(wurzel, rel), 'utf8');
-    for (const f of fremdeNennungen(t)) befunde.push(`${rel}: Konto ${f} statt @${KANAL.handle}`);
-    if (KANAL.handle !== ZAHLEN_KONTO && /\.html$/.test(rel)) for (const z of offeneZahlen(t)) befunde.push(`${rel}: Zahl ${z} von @${ZAHLEN_KONTO} sichtbar unter @${KANAL.handle}`);
+    const soll = sollKonto(rel);
+    for (const f of fremdeNennungen(t, soll)) befunde.push(`${rel}: Konto ${f} statt @${soll}`);
+    if (soll !== ZAHLEN_KONTO && /\.html$/.test(rel)) for (const z of offeneZahlen(t)) befunde.push(`${rel}: Zahl ${z} von @${ZAHLEN_KONTO} sichtbar unter @${soll}`);
     for (const f of rotNennungen(t)) befunde.push(`${rel}: altes Konto ${f}`);
-    if (!KANAL.partnerAn && /\.html$/.test(rel) && !PAUSIERT_SEITEN.includes(rel)) {
-      for (const f of offeneLinks(t)) befunde.push(`${rel}: offener Partner-Link ${f.slice(0, 80)}`);
+    if (/\.html$/.test(rel) && !istRot(rel)) {
+      for (const f of offeneLinks(t)) befunde.push(`${rel}: grüne Seite verlinkt Rot ${f.slice(0, 80)}`);
     }
     if (/\.js$/.test(rel) && /var PARTNER_AN = (true|false);/.test(t) && !t.includes(`var PARTNER_AN = ${KANAL.partnerAn};`)) {
       befunde.push(`${rel}: PARTNER_AN steht nicht auf ${KANAL.partnerAn}`);
     }
   }
+  for (const rel of NUR_LINKS) for (const f of offeneLinks(readFileSync(join(wurzel, rel), 'utf8'))) befunde.push(`${rel}: verlinkt Rot ${f.slice(0, 80)}`);
+  for (const f of rotErreichbar(wurzel)) befunde.push(`von /links/ in zwei Klicks Rot: ${f}`);
+  for (const f of gruenAufRot(wurzel)) befunde.push(`rote Seite verlinkt Grün: ${f}`);
+  for (const b of gemeinsameBilder(wurzel)) befunde.push(`/links/ und /codes-links/ teilen ein Bild: ${b}`);
+  if (!readFileSync(join(wurzel, 'v3.js'), 'utf8').includes(`var IG_ROT = '${KANAL.handle}';`)) befunde.push(`v3.js: IG_ROT steht nicht auf ${KANAL.handle}`);
   for (const s of ['nav.js', 'v3.js']) {
     if (!readFileSync(join(wurzel, s), 'utf8').includes('var PARTNER_AN = ')) befunde.push(`${s}: Schalter PARTNER_AN fehlt`);
   }
@@ -347,6 +451,28 @@ function setzen(args) {
   console.log(`KANAL gesetzt: @${handle}, Partner ${partnerAn ? 'an' : 'pausiert'} — jetzt anwenden`);
 }
 
+/** Zwei Mini-Bäume: Rot über Menü der zweiten Seite erreichbar (rot) und eingepackt (grün). */
+function zweiKlickFaelle(fall) {
+  const baum = (menue) => {
+    const w = join(WURZEL, '..', `.kanal-probe-${process.pid}-${menue.length}`);
+    for (const [rel, html] of Object.entries({
+      'links/index.html': '<a href="/touren/">T</a><a href="/impressum.html">I</a>',
+      'touren/index.html': `<nav>${menue}</nav>`,
+      'impressum.html': '<p>Impressum</p>',
+      'partner-picks/index.html': '<p>rot</p>',
+    })) { mkdirSync(dirname(join(w, rel)), { recursive: true }); writeFileSync(join(w, rel), html); }
+    return w;
+  };
+  const kaputt = baum('<a href="/partner-picks/">P&amp;P</a>');
+  const sauber = baum(linksSchalten('<a href="/partner-picks/">P&amp;P</a>', false));
+  const r1 = rotErreichbar(kaputt), r2 = rotErreichbar(sauber);
+  for (const w of [kaputt, sauber]) rmSync(w, { recursive: true, force: true });
+  return [
+    fall(`Zwei Klicks: Rot im Menü der Tourenseite wird gefunden (${r1.join('; ')})`, r1.length === 1 && r1[0].includes('Klick 2')),
+    fall('Zwei Klicks: eingepacktes Menü ist sauber', r2.length === 0),
+  ];
+}
+
 function selbsttest() {
   const h = 'vegetarianhulkbusiness';
   const fall = (titel, ok) => { console.log(ok ? '🟢' : '🔴', titel); return ok; };
@@ -378,6 +504,14 @@ function selbsttest() {
     fall('Schalter Handle zurück: workinghulk → vegetarianhulk', stempeln('@workinghulk', 'vegetarianhulk') === '@vegetarianhulk'),
     fall('Konstante setzen', konstanteSetzen("export const KANAL = Object.freeze({ handle: 'vegetarianhulk', partnerAn: false });", 'workinghulk', true) === "export const KANAL = Object.freeze({ handle: 'workinghulk', partnerAn: true });"),
     fall('Schalter im Skript', schalterSetzen('var PARTNER_AN = true;', false) === 'var PARTNER_AN = false;'),
+    fall('IG_ROT im Skript', schalterSetzen("var IG_ROT = 'x';", true, 'workinghulk') === "var IG_ROT = 'workinghulk';"),
+    fall('Grün trägt VH, Rot den Kanal', sollKonto('touren/index.html') === GRUEN_KONTO && sollKonto('codes-links/index.html') === KANAL.handle && sollKonto('codes/partners.js') === KANAL.handle),
+    ...zweiKlickFaelle(fall),
+    fall('Roter Rahmen: Menü ohne Grün, Wortmarke rot', (() => {
+      const vor = '<a class="wordmark" href="/">VEGETARIAN<b>HULK</b></a><nav class="nav" aria-label="Hauptnavigation">\n  <a href="/">Start</a>\n  <a href="/touren/">T</a>\n</nav>';
+      const nach = rotRahmen(vor, 'kooperationen.html');
+      return !/href="\/(touren\/)?"/.test(nach) && nach.includes('WORKING<b>HULK</b>') && nach.includes('href="/kooperationen.html" aria-current="page"') && rotRahmen(nach, 'kooperationen.html') === nach;
+    })()),
   ];
   return ok.every(Boolean) ? 0 : 1;
 }
