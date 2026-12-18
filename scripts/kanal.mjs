@@ -15,6 +15,7 @@
  *   node scripts/kanal.mjs --pruefen    Tor: Stand entspricht KANAL (Exit 1 sonst)
  *   node scripts/kanal.mjs --liste      zeigt, was der Schalter wegnimmt (Zahlen)
  *   node scripts/kanal.mjs --selbsttest
+ *   node scripts/kanal.mjs --setzen handle=artificialhulk partner=an   schreibt die Konstante und wendet an
  *
  * Danach: node scripts/en-flaechen.mjs && node scripts/sprachen-bauen.mjs &&
  *         python3 scripts/sitemap-bauen.py && ./scripts/premium-check.sh
@@ -28,13 +29,13 @@ import { fileURLToPath } from 'node:url';
 export const KANAL = Object.freeze({ handle: 'vegetarianhulk', partnerAn: false });
 
 /** Alle Konten, die je für VH genannt wurden; jedes wird auf KANAL.handle gestempelt. */
-export const BEKANNT = Object.freeze(['vegetarianhulk', 'vegetarianhulkbusiness']);
+export const BEKANNT = Object.freeze(['vegetarianhulk', 'vegetarianhulkbusiness', 'artificialhulk']);
 
-/** Konten des Geschäftskanals (ROT, Sebi 18.12.2026: @artificialhulk). Sie kommen auf GRÜN nie vor. */
-export const ROT_KONTEN = Object.freeze(['artificialhulk', 'sebastiansidequest']);
+/** Alte Namen, die nach dem Umbenennen nirgends mehr stehen dürfen (sidequest wird @artificialhulk). */
+export const ROT_KONTEN = Object.freeze(['sebastiansidequest']);
 const RE_ROT = new RegExp(`(?:instagram\\.com/|@)(?:${ROT_KONTEN.join('|')})(?![A-Za-z0-9_])`, 'gi');
 
-/** Nennungen eines ROT-Kontos (für das Tor). */
+/** Nennungen eines alten Kontos (für das Tor). */
 export function rotNennungen(text) {
   return [...text.matchAll(RE_ROT)].map((m) => m[0]);
 }
@@ -88,6 +89,11 @@ export function linksSchalten(html, an = KANAL.partnerAn) {
   const teile = offen.replace(RE_LI, huelle).split(RE_HUELLE);
   // split mit Fanggruppe: ungerade Stellen sind schon eingepackt.
   return teile.map((t, i) => (i % 2 ? huelle(t) : t.replace(RE_A, huelle))).join('');
+}
+
+/** Text so, wie er mit beiden Schaltern auf Ausgang aussähe: Sprach-Stempel bleiben beim Umschalten gültig. */
+export function schalterNeutral(html) {
+  return stempeln(html.replace(RE_HUELLE, '$1'), BEKANNT[0]);
 }
 
 /** Offene (nicht eingepackte) Links auf Partner-Ziele. */
@@ -240,7 +246,7 @@ export function pruefen(wurzel = WURZEL) {
   for (const rel of dateien(wurzel)) {
     const t = readFileSync(join(wurzel, rel), 'utf8');
     for (const f of fremdeNennungen(t)) befunde.push(`${rel}: Konto ${f} statt @${KANAL.handle}`);
-    for (const f of rotNennungen(t)) befunde.push(`${rel}: Geschäftskanal ${f} auf GRÜN`);
+    for (const f of rotNennungen(t)) befunde.push(`${rel}: altes Konto ${f}`);
     if (!KANAL.partnerAn && /\.html$/.test(rel) && !PAUSIERT_SEITEN.includes(rel)) {
       for (const f of offeneLinks(t)) befunde.push(`${rel}: offener Partner-Link ${f.slice(0, 80)}`);
     }
@@ -277,6 +283,24 @@ export function liste(wurzel = WURZEL) {
   return { seiten: PAUSIERT_SEITEN.length, daten: PAUSIERT_DATEN.length, links: summe, dateienMitLinks: Object.keys(links).length, je: links };
 }
 
+/** Schreibt die Konstante KANAL in den Quelltext dieses Skripts. */
+export function konstanteSetzen(quelle, handle, partnerAn) {
+  const re = /export const KANAL = Object\.freeze\(\{ handle: '[a-z0-9_.]+', partnerAn: (?:true|false) \}\);/;
+  if (!re.test(quelle)) throw new Error('KANAL-Zeile nicht gefunden');
+  return quelle.replace(re, `export const KANAL = Object.freeze({ handle: '${handle}', partnerAn: ${partnerAn} });`);
+}
+
+function setzen(args) {
+  const w = Object.fromEntries(args.map((a) => a.split('=')));
+  const handle = w.handle ?? KANAL.handle;
+  const partnerAn = w.partner === undefined ? KANAL.partnerAn : w.partner === 'an';
+  if (!BEKANNT.includes(handle)) throw new Error(`handle ${handle} unbekannt (erlaubt: ${BEKANNT.join(', ')})`);
+  if (w.partner !== undefined && !['an', 'aus', 'pausiert'].includes(w.partner)) throw new Error('partner=an|aus');
+  const datei = fileURLToPath(import.meta.url);
+  writeFileSync(datei, konstanteSetzen(readFileSync(datei, 'utf8'), handle, partnerAn));
+  console.log(`KANAL gesetzt: @${handle}, Partner ${partnerAn ? 'an' : 'pausiert'} — jetzt anwenden`);
+}
+
 function selbsttest() {
   const h = 'vegetarianhulkbusiness';
   const fall = (titel, ok) => { console.log(ok ? '🟢' : '🔴', titel); return ok; };
@@ -297,8 +321,11 @@ function selbsttest() {
     fall('li wird ganz eingepackt', linksSchalten('<ul><li style="--i:5"><a class="s" href="/partner-picks/"><span>P</span></a></li></ul>', false) === '<ul><!--kanal:partner <li style="--i:5"><a class="s" href="/partner-picks/"><span>P</span></a></li> --></ul>'),
     fall('Mail-Trenner mit eingepackt', linksSchalten('X &nbsp;·&nbsp; <a href="https://vegetarianhulk.de/kooperationen.html" style="a">K</a>', false) === 'X <!--kanal:partner &nbsp;·&nbsp; <a href="https://vegetarianhulk.de/kooperationen.html" style="a">K</a> -->'),
     fall('Tourenlink bleibt offen', linksSchalten('<a href="/touren/">T</a>', false) === '<a href="/touren/">T</a>'),
-    fall('Tor: ROT-Konto auf GRÜN rot', rotNennungen('folg <a href="https://www.instagram.com/artificialhulk/">').length === 1),
-    fall('Tor: ähnlicher Name nicht rot', rotNennungen('@artificialhulkfan').length === 0),
+    fall('Tor: alter sidequest-Name rot', rotNennungen('folg <a href="https://www.instagram.com/sebastiansidequest/">').length === 1),
+    fall('Tor: ähnlicher Name nicht rot', rotNennungen('@sebastiansidequestfan').length === 0),
+    fall('Schalter Handle: vegetarianhulk → artificialhulk', stempeln('@vegetarianhulk https://instagram.com/vegetarianhulk', 'artificialhulk') === '@artificialhulk https://www.instagram.com/artificialhulk/'),
+    fall('Schalter Handle zurück: artificialhulk → vegetarianhulk', stempeln('@artificialhulk', 'vegetarianhulk') === '@vegetarianhulk'),
+    fall('Konstante setzen', konstanteSetzen("export const KANAL = Object.freeze({ handle: 'vegetarianhulk', partnerAn: false });", 'artificialhulk', true) === "export const KANAL = Object.freeze({ handle: 'artificialhulk', partnerAn: true });"),
     fall('Schalter im Skript', schalterSetzen('var PARTNER_AN = true;', false) === 'var PARTNER_AN = false;'),
   ];
   return ok.every(Boolean) ? 0 : 1;
@@ -311,6 +338,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const b = pruefen();
     if (b.length) { for (const x of b.slice(0, 40)) console.error('✗ ' + x); console.error(`✗ kanal: ${b.length} Befunde (Soll @${KANAL.handle}, Partner ${KANAL.partnerAn ? 'an' : 'pausiert'})`); process.exit(1); }
     console.log(`✓ kanal: alles auf @${KANAL.handle}, Partner ${KANAL.partnerAn ? 'an' : 'pausiert'}`);
+    process.exit(0);
+  }
+  if (arg === '--setzen') {
+    setzen(process.argv.slice(3));
+    const { execFileSync } = await import('node:child_process');
+    execFileSync(process.execPath, [fileURLToPath(import.meta.url)], { stdio: 'inherit' });
     process.exit(0);
   }
   if (arg === '--liste') { console.log(JSON.stringify(liste(), null, 2)); process.exit(0); }
