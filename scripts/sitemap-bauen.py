@@ -41,7 +41,8 @@ RE_NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\'
 def seiten(wurzel):
     for pfad in sorted(wurzel.rglob("*.html")):
         teile = pfad.relative_to(wurzel).parts
-        if teile[0] in AUSGESCHLOSSEN or any(t.startswith(".") for t in teile):
+        # "_"-Ordner (z. B. _pausiert/ aus scripts/kanal.mjs) liefert Jekyll nie aus.
+        if teile[0] in AUSGESCHLOSSEN or any(t.startswith((".", "_")) for t in teile):
             continue
         text = pfad.read_text(encoding="utf-8", errors="replace")
         if RE_NOINDEX.search(text):
@@ -107,13 +108,14 @@ def selbsttest():
         seite("geheim/index.html", f'<meta name="robots" content="noindex,follow"><link rel="canonical" href="{HOST}geheim/">')
         seite("archive/alt.html", f'<link rel="canonical" href="{HOST}alt.html">')
         seite("ohne.html", "<title>ohne canonical</title>")
+        seite("_pausiert/kooperationen.html", f'<link rel="canonical" href="{HOST}kooperationen.html">')
         seite("fremd.html", '<link href="https://example.org/" rel="canonical">')
         got = locs(bauen(w))
         soll = {HOST, f"{HOST}touren/neu/"}
         if got != soll:
             print(f"✗ Selbsttest: erwartet {sorted(soll)}, bekommen {sorted(got)}")
             return 1
-    print("✓ Selbsttest: noindex, Archiv, fehlender und fremder Canonical korrekt ausgeschlossen")
+    print("✓ Selbsttest: noindex, Archiv, _pausiert, fehlender und fremder Canonical korrekt ausgeschlossen")
     return 0
 
 
