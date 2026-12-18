@@ -18,6 +18,7 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
+import { schalterNeutral } from './kanal.mjs';
 
 export const DOMAIN = 'https://vegetarianhulk.de';
 
@@ -86,7 +87,8 @@ export function sichtbarerText(html) {
 }
 
 export const textHash = (html) =>
-  createHash('sha256').update(sichtbarerText(html)).digest('hex').slice(0, 16);
+  // Schalter aus scripts/kanal.mjs (Handle, Partner) ändern beide Sprachen gleich: der Stempel sieht sie nicht.
+  createHash('sha256').update(sichtbarerText(schalterNeutral(html))).digest('hex').slice(0, 16);
 
 /** Meta-Zeile, die jede EN-Seite traegt: gegen welchen DE-Stand sie geschrieben ist. */
 export const stempelZeile = (dePfad, deHtml) =>
