@@ -95,3 +95,43 @@ html[data-welt="rot"] .zitat-szene svg { display: none; }
 
 /* ---- Höhenmesser mit Gipfelkreuz an den Rändern (Desktop) gehört zum Berg: aus ---- */
 html[data-welt="rot"] .rail { display: none; }
+
+/* ---- Partner-Picks: Code-Karte statt Bergfoto (cc 18.12.: kein Motiv aus der grünen Bildwelt) ----
+   Gestanzter Coupon aus rotem Lack, leicht gekippt, das Dreieck als Prägung. */
+.pp-ticket { position: relative; justify-self: center; width: min(300px, 86%); padding: 22px 22px 20px 26px;
+  border-radius: 16px; transform: rotate(-3deg); color: var(--wh-hell);
+  background: radial-gradient(120% 80% at 18% 0%, rgba(255,184,160,.28), transparent 60%), linear-gradient(165deg, #D22A36, #8E1420);
+  box-shadow: inset 0 1px 0 rgba(255,220,205,.5), inset 0 -3px 0 rgba(60,0,8,.45), 0 30px 50px rgba(8,0,3,.55), 0 8px 14px rgba(8,0,3,.4); }
+.pp-ticket::after { content: ""; position: absolute; right: 16px; top: 14px; width: 30px; height: 26px;
+  background: linear-gradient(160deg, rgba(255,237,228,.9), rgba(255,184,160,.6)); clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: .85; }
+.pp-ticket__k { margin: 0; font-size: 14px; font-weight: 700; color: rgba(255,237,228,.86); max-width: 15ch; }
+.pp-ticket__code { margin: 14px 0 12px; padding: 12px 0; border-top: 1.5px dashed rgba(255,237,228,.45); border-bottom: 1.5px dashed rgba(255,237,228,.45);
+  font-family: var(--mono); font-size: clamp(17px, 5.2vw, 21px); font-weight: 800; letter-spacing: .06em; overflow-wrap: anywhere; }
+.pp-ticket__fuss { margin: 0; font-size: 13px; line-height: 1.45; color: rgba(255,237,228,.8); }
+@media (max-width: 860px) { .pp-ticket.pp-hero__photo { order: 0; width: min(290px, 84%); margin: 18px auto 0; } }
+html[data-welt="rot"] .pp-hero .pp-disclosure { width: auto; margin: 18px 0 0; }
+
+/* ---- Brands: Reel-Bildschirm ohne Foto, Schluss-Karte im roten Raum ---- */
+html[data-welt="rot"] .koop-phone__screen { background:
+  radial-gradient(70% 40% at 50% 30%, rgba(255,150,120,.35), transparent 70%), linear-gradient(170deg, #5A0C16, #1A0508); }
+html[data-welt="rot"] .koop-phone__screen::before { content: ""; position: absolute; left: 50%; top: 24%; width: 46%; aspect-ratio: 1 / .87;
+  transform: translateX(-50%); background: linear-gradient(160deg, var(--wh-rot-hell), var(--wh-rot)); clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 14px 18px rgba(8,0,3,.6)); }
+html[data-welt="rot"] .koop-close__card { background:
+  radial-gradient(70% 60% at 85% 0%, rgba(255,150,120,.28), transparent 70%), linear-gradient(160deg, #5A0C16, #22060A); }
+
+/* ---- Anfrage: Namensschild statt Bergfoto ---- */
+.anf-plakette { position: relative; display: inline-flex; flex-direction: column; gap: 4px; margin: 10px 0 26px; padding: 16px 22px 16px 70px;
+  border-radius: 14px; transform: rotate(-2deg); color: var(--wh-hell);
+  background: linear-gradient(170deg, #3E0A12, #260509);
+  box-shadow: inset 0 1px 0 rgba(255,184,160,.25), 0 22px 36px rgba(8,0,3,.5), 0 5px 10px rgba(8,0,3,.35); }
+.anf-plakette::before { content: ""; position: absolute; left: 18px; top: 50%; width: 36px; height: 31px; margin-top: -16px;
+  background: linear-gradient(160deg, var(--wh-rot-hell), var(--wh-rot)); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.anf-plakette span { font-family: 'Caveat', cursive; font-size: 22px; line-height: 1.1; color: var(--wh-glut); }
+.anf-plakette b { font-size: 15px; font-weight: 800; }
+
+/* ---- Trenner: Dreieck statt Berg-Silhouette (.hsep aus v3.css, .pp-meta i auf Partner-Picks) ---- */
+html[data-welt="rot"] .hsep,
+html[data-welt="rot"] .pp-meta i { -webkit-mask: none; mask: none; clip-path: polygon(50% 0, 100% 100%, 0 100%); width: 9px; height: 8px; }
+html[data-welt="rot"] .pp-divider svg { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+html[data-welt="rot"] .pp-divider svg path { d: path("M0 22 15 0 30 22z"); }
