@@ -54,6 +54,7 @@
     wo: ['Im Einsatz', 'Hulk Hikes', '/touren/'],
     insta: 'Unterwegs', kicker: 'Wie es weitergeht', label: 'Weiter von hier'
   };
+  var PARTNER_AN = false; /* setzt scripts/kanal.mjs aus KANAL.partnerAn */
   var paar =
     /^\/(touren|en\/hikes)\/[^/]+\/$/.test(weg) ? ['touren', 'picks'] :
     /^\/(touren|en\/hikes)\/$/.test(weg) ? ['picks', 'berg3d'] :
@@ -63,6 +64,15 @@
     /^\/(partner-picks|en\/partner-picks)\/$/.test(weg) ? ['wo', 'nl'] :
     /^\/(danke\.html|en\/thanks\/)$/.test(weg) ? ['erste', 'start'] :
     ['start', 'touren'];
+  // Partner & Brands pausiert (scripts/kanal.mjs): deren Schilder zeigen auf Newsletter, Start oder Touren.
+  if (!PARTNER_AN) {
+    var nlHier = /^\/(newsletter|en\/newsletter)\/?$/.test(weg);
+    for (var j = 0; j < paar.length; j++) {
+      if (paar[j] === 'picks' || paar[j] === 'brands' || paar[j] === 'anfrage') {
+        paar[j] = (nlHier || paar.indexOf('nl') >= 0) ? (paar.indexOf('start') >= 0 ? 'touren' : 'start') : 'nl';
+      }
+    }
+  }
   function schild(k, art) {
     var a = document.createElement('a');
     a.className = 'gab-schild gab-schild--' + art;

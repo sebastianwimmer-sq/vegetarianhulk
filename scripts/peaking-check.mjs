@@ -13,6 +13,7 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { KANAL } from './kanal.mjs';
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MUSTER = /\bpeaking\b/i;
@@ -28,12 +29,12 @@ export function funde(name, text) {
 
 function selbsttest() {
   const faelle = [
-    ['„always peaking“ in einer Mail rot', funde('a.html', '@vegetarianhulk · always peaking · always growing').length === 1],
+    ['„always peaking“ in einer Mail rot', funde('a.html', `@${KANAL.handle} · always peaking · always growing`).length === 1],
     ['PEAKING-Worker-Adresse rot', funde('b.js', "fetch('https://x.peaking.workers.dev/')").length === 1],
     ['„German-speaking“ grün', funde('c.html', 'Young, German-speaking — and they buy too.').length === 0],
     ['Rückfall-Adresse vh-forms grün', funde('e.js', "holen('https://vh-forms.peaking.workers.dev' + pfad)").length === 0],
     ['Rückfall-Adresse + always peaking rot', funde('f.html', 'vh-forms.peaking.workers.dev · always peaking').length === 1],
-    ['VH-Schluss grün', funde('d.html', '@vegetarianhulk · seit 10 Jahren vegetarisch').length === 0],
+    ['VH-Schluss grün', funde('d.html', `@${KANAL.handle} · seit 10 Jahren vegetarisch`).length === 0],
   ];
   for (const [titel, ok] of faelle) console.log(ok ? '🟢' : '🔴', titel);
   return faelle.every(([, ok]) => ok) ? 0 : 1;
