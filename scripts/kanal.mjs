@@ -86,6 +86,7 @@ export function rotRahmen(html, rel) {
     .replace(/\s*<img class="(pp|koop)-sign__mascot"[^>]*>/g, '') // Smashy ist grün; rot steht dort das Dreieck (rot/seiten.css)
     .replace(/([|·]) VegetarianHulk<\/title>/, '$1 Working Hulk</title>')
     .replace(/(og:site_name" content=")VegetarianHulk"/, '$1Working Hulk"')
+    .replace(/(og:title" content="[^"]*?[|·]) VegetarianHulk"/, '$1 Working Hulk"')
     .replace(/<title>Smash Partners? &amp; Picks/, (m) => m.replace(/Smash /, ''))
     .replace(/(og:title" content=")Smash (Partners? &amp; Picks)/, '$1$2')
     .replace(/(<p class="kicker st st1">)Smash (Partners? &amp; Picks)/, '$1$2')
