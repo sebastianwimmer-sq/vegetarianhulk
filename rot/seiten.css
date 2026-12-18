@@ -1,0 +1,97 @@
+/* Rote Seiten (@workinghulk): eine Welt mit /codes-links/, nichts vom Berg.
+   Lädt nach /rot/rot.v3.css (aus v3.css erzeugt) nur auf Seiten mit html[data-welt="rot"],
+   gesetzt von scripts/kanal.mjs › rotRahmen. Rückholbar: Kanal auf grün, die Seiten laden wieder /v3.css.
+   Material: Weinrot im Verlauf, das große Dreieck als Lichtfläche (das 🔺 des Kontos),
+   lackierte rote Platten statt Bergschilder, Abzüge mit Dreieck-Marke. */
+html[data-welt="rot"] {
+  --wh-rot: #B3202E; --wh-rot-hell: #E8463A; --wh-glut: #FFB8A0; --wh-grund: #1A0508; --wh-hell: #FFEDE4;
+  --bg-deep: var(--wh-grund);
+  --paper: var(--wh-hell); --paper-dim: rgba(255,237,228,0.74); --paper-faint: rgba(255,237,228,0.62);
+  --leaf: var(--wh-glut);
+  background: var(--wh-grund);
+}
+
+/* ---- Raum: Verlauf, Dreieck, Bodenschatten (ersetzt Mesh + Lava) ---- */
+html[data-welt="rot"] .bg {
+  background-color: var(--wh-grund);
+  background-image:
+    radial-gradient(60% 22% at 80% 6%, rgba(255,150,120,0.30), transparent 70%),
+    radial-gradient(70% 26% at 14% 34%, rgba(179,32,46,0.55), transparent 72%),
+    radial-gradient(64% 22% at 84% 62%, rgba(142,20,32,0.6), transparent 72%),
+    radial-gradient(80% 24% at 30% 92%, rgba(90,12,22,0.7), transparent 75%),
+    linear-gradient(170deg, #1A0508 0%, #3C0910 40%, #5A0C16 72%, #22060A 100%);
+  background-size: 100% 100%;
+}
+html[data-welt="rot"] .bg2 {
+  background-image: linear-gradient(200deg, rgba(255,110,90,0.36), rgba(179,32,46,0.14) 55%, transparent 80%);
+  clip-path: polygon(62% 4%, 108% 46%, 30% 46%);
+  mix-blend-mode: screen; opacity: 0.8;
+}
+html[data-welt="rot"] .zs-licht { background: radial-gradient(closest-side, rgba(255,150,120,0.22), transparent); }
+html[data-welt="rot"] ::selection { background: var(--wh-rot-hell); color: var(--wh-hell); }
+
+/* ---- Menü: rote Platte statt Papier, Dreieck in der Mitte ---- */
+html[data-welt="rot"] .nav[data-kanal-rot] {
+  background: linear-gradient(170deg, #3E0A12, #260509);
+  box-shadow: inset 0 1px 0 rgba(255,184,160,0.25), 0 18px 34px rgba(8,0,3,0.55), 0 4px 10px rgba(8,0,3,0.35);
+  border-color: rgba(255,184,160,0.18);
+}
+html[data-welt="rot"] .nav[data-kanal-rot] a { color: rgba(255,237,228,0.78); }
+html[data-welt="rot"] .nav[data-kanal-rot] a[aria-current] { color: var(--wh-hell); }
+html[data-welt="rot"] .nav[data-kanal-rot] .center { color: var(--wh-glut); }
+html[data-welt="rot"] .nav[data-kanal-rot] .center .mtn { color: var(--wh-rot-hell); filter: drop-shadow(0 6px 10px rgba(8,0,3,0.6)); }
+
+/* ---- Grün raus: Maskottchen, Smashies-Dank ---- */
+html[data-welt="rot"] .pp-sign::before,
+html[data-welt="rot"] .koop-sign::before {
+  content: ""; flex: none; width: 46px; height: 40px; align-self: center;
+  background: linear-gradient(160deg, var(--wh-rot-hell), var(--wh-rot));
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 8px 10px rgba(8,0,3,0.55));
+}
+html[data-welt="rot"] .koop-sign { display: flex; gap: 14px; }
+html[data-welt="rot"] .pp-danke { display: none; }
+html[data-welt="rot"] .hand { color: var(--wh-glut); }
+
+/* ---- Weiter: lackierte Platten statt Pfahl mit Bergschildern ---- */
+html[data-welt="rot"] .closing--rot .gabelung { perspective: none; width: min(460px, 90vw); gap: 12px; margin: 30px auto 0; }
+html[data-welt="rot"] .closing--rot .gab-schild {
+  margin: 0; width: auto; max-width: none; transform: none; clip-path: none; text-align: left; white-space: normal;
+  padding: 17px 52px 17px 20px; border-radius: 14px; color: var(--wh-hell); text-shadow: none;
+  font-family: inherit; font-size: 17px; font-weight: 800; letter-spacing: 0; text-transform: none;
+  background: linear-gradient(170deg, #D22A36, #9A1824);
+  box-shadow: inset 0 1px 0 rgba(255,220,205,0.45), inset 0 -2px 0 rgba(60,0,8,0.4), 0 18px 30px rgba(8,0,3,0.5);
+  filter: none; opacity: 1;
+  transition: transform 260ms cubic-bezier(.22,1,.36,1);
+}
+html[data-welt="rot"] .closing--rot .gab-schild::after {
+  content: ""; position: absolute; right: 20px; top: 50%; width: 16px; height: 14px; margin-top: -7px;
+  background: var(--wh-hell); clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+html[data-welt="rot"] .closing--rot .gab-schild--dunkel { margin-left: 8%; background: linear-gradient(170deg, #3E0A12, #260509);
+  box-shadow: inset 0 1px 0 rgba(255,184,160,0.22), 0 16px 28px rgba(8,0,3,0.5); }
+html[data-welt="rot"] .closing--rot .gab-schild--klein { margin-left: 16%; font-size: 15px; font-weight: 700;
+  background: rgba(255,237,228,0.06); box-shadow: inset 0 0 0 1.5px rgba(255,184,160,0.4); }
+html[data-welt="rot"] .closing--rot .gab-schild:hover { transform: translateY(-2px); }
+html[data-welt="rot"] .closing--rot .gab-schild:active { transform: translateY(1px) scale(.99); }
+html[data-welt="rot"] .closing--rot .gab-schild:focus-visible { outline: 2px solid var(--wh-glut); outline-offset: 3px; }
+
+/* ---- Fuß: Dreieck aus Licht statt Watzmann ---- */
+html[data-welt="rot"] body > footer { padding-top: 120px; margin-top: 40px; overflow: clip; }
+html[data-welt="rot"] body > footer::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 0; width: min(560px, 130vw); height: 100%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(232,70,58,0.42), rgba(142,20,32,0.18) 60%, transparent);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+html[data-welt="rot"] footer .wordmark b { color: var(--wh-rot-hell); }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-welt="rot"] .closing--rot .gab-schild { transition: none; }
+}
+
+/* ---- Kopf-Szene: der Kamm (SVG aus v3.js) bleibt grün und gehört zum Berg, also aus; das Licht bleibt ---- */
+html[data-welt="rot"] .zitat-szene svg { display: none; }
+
+/* ---- Höhenmesser mit Gipfelkreuz an den Rändern (Desktop) gehört zum Berg: aus ---- */
+html[data-welt="rot"] .rail { display: none; }

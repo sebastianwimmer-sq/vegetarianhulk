@@ -76,11 +76,79 @@ export function rotRahmen(html, rel) {
   }).join('\n');
   const heim = en ? '/en/codes-links/' : '/codes-links/';
   return html
+    .replace(/<html lang="([a-z]+)"(?! data-welt)/, '<html lang="$1" data-welt="rot"')
+    .replace(/href="\/v3\.css\?v=/g, 'href="/rot/rot.v3.css?v=')
+    .replace(/(<link rel="stylesheet" href="\/rot\/rot\.v3\.css\?v=[0-9a-f]+">)(?!\s*<link rel="stylesheet" href="\/rot\/seiten\.css)/, '$1\n<link rel="stylesheet" href="/rot/seiten.css?v=00000000">')
     .replace(/<nav class="nav" aria-label="([^"]+)">[\s\S]*?<\/nav>/, `<nav class="nav" aria-label="$1" data-kanal-rot>\n${links}\n</nav>`)
     .replace(/<a class="wordmark" href="[^"]*">[\s\S]*?<\/a>/g, `<a class="wordmark" href="${heim}">WORKING<b>HULK</b></a>`)
     .replace(/(<span class="wordmark wordmark--invert"[^>]*>)[\s\S]*?<\/span>/g, '$1WORKING<b>HULK</b></span>')
+    .replace(/<p class="date">VegetarianHulk · /g, '<p class="date">Working Hulk · ')
+    .replace(/\s*<img class="(pp|koop)-sign__mascot"[^>]*>/g, '') // Smashy ist grün; rot steht dort das Dreieck (rot/seiten.css)
+    .replace(/([|·]) VegetarianHulk<\/title>/, '$1 Working Hulk</title>')
+    .replace(/(og:site_name" content=")VegetarianHulk"/, '$1Working Hulk"')
+    .replace(/<title>Smash Partners? &amp; Picks/, (m) => m.replace(/Smash /, ''))
+    .replace(/(og:title" content=")Smash (Partners? &amp; Picks)/, '$1$2')
+    .replace(/(<p class="kicker st st1">)Smash (Partners? &amp; Picks)/, '$1$2')
+    .replace(/<p class="date">vegetarianhulk · @workinghulk<\/p>/g, '<p class="date">@workinghulk</p>')
     .replace('<p class="claim">Builder &amp; Creator. Disziplin über Hype.</p>', '<p class="claim">Macher Mentalität.</p>')
     .replace('<p class="claim">Builder &amp; creator. Discipline over hype.</p>', '<p class="claim">Doer mindset.</p>');
+}
+
+/* Farben der roten Seiten: Grün (Ton 75–190°) wird zum Rot von @workinghulk, das Wegweiser-Gold zu Glut.
+   Helligkeit bleibt, damit Kontraste stehen bleiben. Idempotent: Rot und Glut liegen außerhalb der Bereiche. */
+function hsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  if (!d) return [0, 0, l];
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(h * 60 + 360) % 360, s, l];
+}
+function rgb(h, s, l) {
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
+  const [a, b, d] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return [a, b, d].map((v) => Math.round((v + m) * 255));
+}
+/** Neuer Farbton oder null (bleibt). */
+function rotTon(h, s, l) {
+  if (s < 0.12) return null;
+  if (h > 75 && h < 190) return l > 0.8 ? [16, s * 0.55] : [354, Math.min(1, s * 1.08)]; // helles Mint wird warmes Weiß, kein Rosa
+  if (h >= 38 && h <= 62 && s > 0.45 && l > 0.3 && l < 0.75) return [12, s]; // Gold, nie Creme oder Papier
+  return null;
+}
+const hex2 = (n) => n.toString(16).padStart(2, '0').toUpperCase();
+export function rotFarbe(css) {
+  return css
+    .replace(/#([0-9A-Fa-f]{6})\b/g, (m, h) => {
+      const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+      const [hh, s, l] = hsl(r, g, b); const t = rotTon(hh, s, l);
+      return t ? '#' + rgb(t[0], t[1], l).map(hex2).join('') : m;
+    })
+    .replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,\s*[\d.]+\s*)?\)/g, (m, r, g, b, a) => {
+      const [hh, s, l] = hsl(+r, +g, +b); const t = rotTon(hh, s, l);
+      if (!t) return m;
+      const [x, y, z] = rgb(t[0], t[1], l);
+      return a ? `rgba(${x},${y},${z}${a.replace(/\s/g, '')})` : `rgb(${x},${y},${z})`;
+    });
+}
+/** Wendet rotFarbe auf Stil-Blöcke und style-Attribute einer Seite an (nie auf Text, Skripte oder Daten). */
+export function rotFarben(html) {
+  return html
+    .replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/g, (m, a, css, z) => a + rotFarbe(css) + z)
+    .replace(/(\sstyle=")([^"]*)(")/g, (m, a, css, z) => a + rotFarbe(css) + z)
+    .replace(/(\s(?:fill|stroke|stop-color)=")(#[0-9A-Fa-f]{6})(")/g, (m, a, c, z) => a + rotFarbe(c) + z);
+}
+/** Rotes Stylesheet: v3.css durch rotFarbe, Mesh-Bild aus rot/ (eigener Farbauszug). Erzeugt, nie von Hand. */
+export const ROT_CSS = 'rot/rot.v3.css'; // Name enthält „v3.css“ (a11y-check findet die Seite), Basisname eindeutig (bump-asset-versions)
+export function rotCss(v3) {
+  const neu = rotFarbe(v3).replace(/url\(mesh-bg-dark\.webp\)/g, 'url(/mesh-bg-dark.webp)'); // rot/seiten.css ersetzt die Ebene, nie geladen
+  return '/* ERZEUGT von scripts/kanal.mjs aus v3.css (rotFarbe): nie von Hand ändern, v3.css ändern und anwenden. */\n' + neu;
+}
+
+/** Grüne Farbwerte in Stilen einer roten Seite (für das Tor). */
+export function gruenInStil(html) {
+  const css = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+  return [...css.matchAll(/#[0-9A-Fa-f]{6}\b|rgba?\([^)]*\)/g)].map((m) => m[0]).filter((c) => rotFarbe(c) !== c);
 }
 
 /** Grüne Ziele, auf die eine rote Seite zeigt (Impressum, Datenschutz und Fremdes ausgenommen). */
@@ -329,10 +397,15 @@ export function anwenden(wurzel = WURZEL) {
     const alt = readFileSync(p, 'utf8');
     let neu = stempeln(alt, sollKonto(rel));
     if (/\.html$/.test(rel) && !istRot(rel)) neu = linksSchalten(neu, false);
-    if (/\.html$/.test(rel) && istRot(rel) && !istNeutral(p)) neu = rotRahmen(neu, rel);
+    if (/\.html$/.test(rel) && istRot(rel) && !istNeutral(p)) neu = rotFarben(rotRahmen(neu, rel));
     if (/\.html$/.test(rel)) neu = zahlenSchalten(neu, sollKonto(rel) === ZAHLEN_KONTO);
     if (/\.js$/.test(rel)) neu = schalterSetzen(neu);
     if (neu !== alt) { writeFileSync(p, neu); n++; }
+  }
+  {
+    const ziel = join(wurzel, ROT_CSS);
+    const soll = rotCss(readFileSync(join(wurzel, 'v3.css'), 'utf8'));
+    if (!existsSync(ziel) || readFileSync(ziel, 'utf8') !== soll) { mkdirSync(dirname(ziel), { recursive: true }); writeFileSync(ziel, soll); n++; }
   }
   for (const rel of NUR_LINKS) {
     const p = join(wurzel, rel);
@@ -401,6 +474,16 @@ export function pruefen(wurzel = WURZEL) {
   }
   for (const rel of NUR_LINKS) for (const f of offeneLinks(readFileSync(join(wurzel, rel), 'utf8'))) befunde.push(`${rel}: verlinkt Rot ${f.slice(0, 80)}`);
   for (const f of rotErreichbar(wurzel)) befunde.push(`von /links/ in zwei Klicks Rot: ${f}`);
+  for (const rel of PAUSIERT_SEITEN) {
+    const q = join(wurzel, rel);
+    if (existsSync(q) && !istNeutral(q)) { const g = gruenInStil(readFileSync(q, 'utf8')); if (g.length) befunde.push(`${rel}: ${g.length} grüne Farbwerte im Stil, z. B. ${g[0]}`); }
+  }
+  if (!existsSync(join(wurzel, ROT_CSS)) || readFileSync(join(wurzel, ROT_CSS), 'utf8') !== rotCss(readFileSync(join(wurzel, 'v3.css'), 'utf8'))) befunde.push(`${ROT_CSS}: nicht aus v3.css erzeugt (anwenden)`);
+  for (const b of ['rot/seiten.css']) if (!existsSync(join(wurzel, b))) befunde.push(`${b} fehlt`);
+  for (const rel of PAUSIERT_SEITEN) {
+    const q = join(wurzel, rel);
+    if (existsSync(q) && !istNeutral(q) && /<nav class="nav"/.test(readFileSync(q, 'utf8')) && !readFileSync(q, 'utf8').includes('href="/rot/rot.v3.css?v=')) befunde.push(`${rel}: lädt nicht das rote Stylesheet`);
+  }
   for (const f of gruenAufRot(wurzel)) befunde.push(`rote Seite verlinkt Grün: ${f}`);
   for (const b of gemeinsameBilder(wurzel)) befunde.push(`/links/ und /codes-links/ teilen ein Bild: ${b}`);
   if (!readFileSync(join(wurzel, 'v3.js'), 'utf8').includes(`var IG_ROT = '${KANAL.handle}';`)) befunde.push(`v3.js: IG_ROT steht nicht auf ${KANAL.handle}`);
@@ -507,6 +590,11 @@ function selbsttest() {
     fall('IG_ROT im Skript', schalterSetzen("var IG_ROT = 'x';", true, 'workinghulk') === "var IG_ROT = 'workinghulk';"),
     fall('Grün trägt VH, Rot den Kanal', sollKonto('touren/index.html') === GRUEN_KONTO && sollKonto('codes-links/index.html') === KANAL.handle && sollKonto('codes/partners.js') === KANAL.handle),
     ...zweiKlickFaelle(fall),
+    fall('Rotfarbe: Smaragd wird Rot, Gold wird Glut, Creme und Schwarz bleiben, zweimal = einmal', (() => {
+      const a = rotFarbe('#50C878 rgba(126,208,155,0.4) #E4B824 #F3EBD9 rgba(0,0,0,0.7)');
+      const [g, gr, go, cr, sw] = a.split(' ').length === 5 ? a.split(' ') : [];
+      return g !== '#50C878' && !/^#50/.test(g) && go !== '#E4B824' && cr === '#F3EBD9' && sw === 'rgba(0,0,0,0.7)' && rotFarbe(a) === a && gruenInStil(`<style>${a}</style>`).length === 0 && gruenInStil('<style>#50C878</style>').length === 1;
+    })()),
     fall('Roter Rahmen: Menü ohne Grün, Wortmarke rot', (() => {
       const vor = '<a class="wordmark" href="/">VEGETARIAN<b>HULK</b></a><nav class="nav" aria-label="Hauptnavigation">\n  <a href="/">Start</a>\n  <a href="/touren/">T</a>\n</nav>';
       const nach = rotRahmen(vor, 'kooperationen.html');

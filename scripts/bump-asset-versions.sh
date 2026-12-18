@@ -24,6 +24,8 @@ ASSETS=(
   style.css
   fonts.css
   v3.css
+  rot/rot.v3.css
+  rot/seiten.css
   v3.js
   uebergang.js
   touren/tour.css
