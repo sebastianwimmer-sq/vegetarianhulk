@@ -229,6 +229,14 @@ export function anwenden(wurzel = WURZEL) {
       verschieben(wurzel, rel, false); n++;
     }
   }
+  // Beiseitegelegte Originale tragen denselben Kanal: sonst ändert jedes Zurückholen sie.
+  for (const rel of [...PAUSIERT_SEITEN, ...PAUSIERT_DATEN]) {
+    const p = join(wurzel, PAUSE_ORDNER, rel);
+    if (!existsSync(p)) continue;
+    const alt = readFileSync(p, 'utf8');
+    const neu = stempeln(alt);
+    if (neu !== alt) { writeFileSync(p, neu); n++; }
+  }
   for (const rel of dateien(wurzel)) {
     const p = join(wurzel, rel);
     const alt = readFileSync(p, 'utf8');
