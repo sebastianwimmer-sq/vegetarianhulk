@@ -98,6 +98,8 @@ lauf "Quellen (Fixtures)"            python3 scripts/quellen-einbauen.py --selbs
 lauf "Schild (Fixtures)"             python3 scripts/schild-check.py --selbsttest
 lauf "Saison-Schilder (Fixtures)"    python3 scripts/saison-schilder.py --selbsttest
 lauf "DNS-Abgleich (Fixtures)"     node --test scripts/dns-zone.test.mjs
+lauf "Kanal + Partner-Schalter (Fixtures)" node scripts/kanal.mjs --selbsttest
+lauf "Kanal + Partner-Schalter"       node scripts/kanal.mjs --pruefen
 lauf "PEAKING getrennt (Fixtures)" node scripts/peaking-check.mjs --selbsttest
 lauf "Kein PEAKING in VH-Ausgaben"   node scripts/peaking-check.mjs
 lauf "Formular-Rückfall (DNS)"        node scripts/formular-rueckfall-test.mjs

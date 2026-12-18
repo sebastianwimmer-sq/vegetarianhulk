@@ -22,6 +22,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pfad } from './kanal.mjs';
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const SEITEN = ['kooperationen.html', 'anfrage.html', 'en/brands/index.html', 'en/brand-inquiry/index.html'];
@@ -121,14 +122,14 @@ const arg = process.argv.slice(2);
 if (import.meta.url === `file://${process.argv[1]}`) {
   if (arg.includes('--selbsttest')) selbsttest();
   else if (arg.includes('--pruefen')) {
-    const befunde = pruefen(SEITEN.map((s) => [s, readFileSync(join(WURZEL, s), 'utf8')]));
+    const befunde = pruefen(SEITEN.map((s) => [s, readFileSync(pfad(s, WURZEL), 'utf8')]));
     if (befunde.length) { befunde.forEach((b) => console.error('✗ ' + b)); process.exit(1); }
     console.log(`✓ ig-zahlen: ${SEITEN.length} Seiten, Stand frisch`);
   } else {
     const i = arg.indexOf('--json');
     const z = pruefeZahlen(i >= 0 ? JSON.parse(readFileSync(arg[i + 1], 'utf8')) : holen());
     for (const s of SEITEN) {
-      const p = join(WURZEL, s);
+      const p = pfad(s, WURZEL); // pausierte Brands-Seite liegt unter pausiert/ (scripts/kanal.mjs)
       const { html, treffer } = einsetzen(readFileSync(p, 'utf8'), z);
       if (!treffer) throw new Error(`${s}: keine data-ig-Stelle gefunden`);
       writeFileSync(p, html);
