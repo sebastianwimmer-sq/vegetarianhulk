@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Ein Schalter für Kanal und Partner (Sebi 18.12.2026): setzt KANAL in scripts/kanal.mjs und baut alles nach,
 # was davon abhängt. Danach muss `git status` die ganze Änderung zeigen und premium-check grün sein.
-#   ./scripts/kanal-umschalten.sh handle=artificialhulk          Instagram-Verweise auf den Geschäftskanal
+#   ./scripts/kanal-umschalten.sh handle=workinghulk             Instagram-Verweise auf den Geschäftskanal
 #   ./scripts/kanal-umschalten.sh partner=an                     Partner-Seiten, Codes, Brands zurück
 #   ./scripts/kanal-umschalten.sh handle=vegetarianhulk partner=aus
 set -euo pipefail

@@ -49,7 +49,7 @@
 
   /* --- Nav-Markup (EINE Quelle für alle Seiten) ------------- */
   /* Partner & Brands an/aus: setzt scripts/kanal.mjs aus KANAL.partnerAn (pausiert = Slots fehlen). */
-  var PARTNER_AN = false;
+  var PARTNER_AN = true;
   var NAV_HTML =
     '<nav class="vh-nav" aria-label="Hauptnavigation" data-vh-nav>' +
       '<a class="vh-nav__slot" href="/" data-slot="/" aria-label="Startseite"><span class="vh-nav__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5"/><path d="M6 10.5V19h12v-8.5"/><path d="M10 19v-4h4v4"/></svg></span><span class="vh-nav__label">Start</span></a>' +

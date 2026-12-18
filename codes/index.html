@@ -2,145 +2,19 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gerade Pause — VegetarianHulk</title>
-<meta name="description" content="Partner-Picks und Kooperationen machen gerade Pause.">
-<meta name="theme-color" content="#06231A">
-<meta name="robots" content="noindex,follow" data-kanal-pausiert>
-
+<title>Weiterleitung → Smash Partner &amp; Picks</title>
+<link rel="canonical" href="https://vegetarianhulk.de/partner-picks/">
+<meta http-equiv="refresh" content="0; url=/partner-picks/">
+<meta name="robots" content="noindex,follow">
+<script>location.replace('/partner-picks/' + location.hash);</script>
+<style>body{font-family:'Inter',system-ui,sans-serif;background:#f7efde;color:#122d1c;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px}a{color:#045927;font-weight:700}</style>
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/playfair-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts.css?v=6dafcfa7">
-<link rel="stylesheet" href="/v3.css?v=4c19d2f5">
-<script src="/uebergang.js?v=4002aa79"></script>
-
-<style>
-  /* ── 404 · Verstiegen — dark editorial, Wegweiser-Sprache ── */
-  .err-hero { margin: clamp(56px, 12vh, 120px) 0 8px; }
-  .err-hero .kicker { font-family: var(--mono); font-size: var(--t-label); font-weight: 600;
-    letter-spacing: 2.4px; text-transform: uppercase; color: var(--leaf);
-    display: flex; align-items: center; gap: 12px; }
-  .err-hero .kicker::after { content: ""; flex: 1; height: 1px; background: rgba(126,208,155,0.24); }
-  .err-hero h1 { margin: 20px 0 22px; font-family: 'Playfair Display', 'Playfair Fallback', serif; font-weight: 700;
-    font-size: clamp(48px, 12vw, 92px); line-height: 0.96; color: var(--paper); letter-spacing: -0.6px; }
-  .err-hero h1 em { font-style: italic; color: var(--leaf); }
-
-  /* DAV-Wegweiser mit durchgestrichenem, tot geglaubtem Steig */
-  .err-sign { display: inline-flex; align-items: center; gap: 9px; max-width: 100%;
-    font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 1.8px;
-    text-transform: uppercase; color: var(--auf-gold);
-    background:
-      radial-gradient(circle at 11px 50%, var(--auf-gold) 2.2px, transparent 3px),
-      var(--schild-flaeche);
-    padding: 6px 26px 6px 22px; transform: rotate(-1.4deg);
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%);
-    filter: drop-shadow(0 2px 3px rgba(2,10,6,0.6)) drop-shadow(0 8px 18px rgba(0,0,0,0.35)); }
-  .err-sign .err-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    max-width: min(52vw, 320px); text-decoration: line-through; text-decoration-thickness: 1.6px;
-    opacity: 0.82; }
-
-  .err-lead { margin-top: 26px; font-size: 16.5px; line-height: 1.7; color: var(--paper-dim); max-width: 46ch; }
-
-  .err-cta { margin-top: 34px; }
-  .err-links { margin-top: 26px; display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap;
-    font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 1.6px;
-    text-transform: uppercase; color: var(--paper-faint); }
-  .err-links b { color: var(--paper-faint); font-weight: 700; }
-  .err-links a { color: var(--leaf); border-bottom: 1px solid rgba(126,208,155,0.34); padding-bottom: 2px;
-    transition: color 400ms var(--ease-lux), border-color 400ms var(--ease-lux); }
-  .err-links a:hover { color: var(--mint); border-color: var(--mint); }
-  .err-links i { color: rgba(126,208,155,0.4); font-style: normal; }
-
-  /* Anker-Vers = hellste Fläche, der Licht-Moment (data-light für Wordmark-Invert) */
-  .err-anker { width: min(560px, 92vw); margin: 60px 0 40px;
-    margin-left: calc((100% - min(560px, 92vw)) / 2);
-    text-align: center; border-radius: var(--r-karte); position: relative; overflow: hidden;
-    padding: 46px 32px 40px;
-    background:
-      radial-gradient(90% 80% at 50% -20%, rgba(186,155,95,0.18), transparent 60%),
-      linear-gradient(175deg, var(--papier-hell) 0%, var(--papier-mitte) 100%);
-    box-shadow: var(--shadow-paper); }
-  .err-anker::after { content: ""; position: absolute; inset: 0; background-image: var(--grain);
-    opacity: 0.65; pointer-events: none; }
-  .err-anker > * { position: relative; z-index: 1; }
-  .err-anker__label { font-family: var(--mono); font-size: var(--t-label); font-weight: 600;
-    letter-spacing: 2.4px; text-transform: uppercase; color: var(--gold-ink); }
-  .err-anker blockquote { margin: 22px auto 16px; max-width: 24ch;
-    font-family: 'Playfair Display', 'Playfair Fallback', serif; font-style: italic; font-weight: 500;
-    font-size: clamp(21px, 4.4vw, 27px); line-height: 1.36; color: var(--forest); }
-  .err-anker__note { font-size: 13.5px; font-weight: 600; color: var(--royal);
-    display: flex; align-items: center; justify-content: center; gap: 12px; }
-  .err-anker__note::before, .err-anker__note::after { content: ""; width: 28px; height: 1px;
-    background: rgba(19,43,35,0.25); }
-
-  @media (max-width: 560px) {
-    .err-hero { margin-top: 40px; }
-  }
-</style>
 </head>
 <body>
-
-<main>
-  <div class="wrap">
-    <header class="topbar">
-      <span class="brandbox">
-        <a class="wordmark" href="/">VEGETARIAN<b>HULK</b></a>
-        <span class="wordmark wordmark--invert" aria-hidden="true" data-invert-layer>VEGETARIAN<b>HULK</b></span>
-      </span>
-    </header>
-    <section class="err-hero" aria-labelledby="pause-titel">
-      <p class="kicker st st1">Gerade Pause</p>
-      <h1 id="pause-titel" class="st st2">Partner und Brands<br><em>machen gerade Pause.</em></h1>
-      <p class="err-lead st st4">Ich konzentrier mich gerade auf die Touren und den Newsletter. Partner-Codes, Picks und Kooperationen ruhen bis auf Weiteres.</p>
-      <div class="err-cta st st4">
-        <a class="th-btn th-btn--gelb th-btn--lg" href="/touren/">→ Zu den Touren</a>
-      </div>
-      <p class="err-links st st5">
-        <b>Wegweiser</b><i>·</i>
-        <a href="/touren/">Hulk Hikes</a><i>·</i>
-        <a href="/newsletter">Newsletter</a><i>·</i>
-        <a href="https://www.instagram.com/vegetarianhulk/" target="_blank" rel="noopener">@vegetarianhulk</a>
-      </p>
-    </section>
-  </div>
-</main>
-
-<footer>
-  <div class="inner">
-    <a class="wordmark" href="/">VEGETARIAN<b>HULK</b></a>
-    <p class="claim">Builder &amp; Creator. Disziplin über Hype.</p>
-    <nav class="legal" aria-label="Rechtliches">
-      <a href="/impressum.html">Impressum</a>
-      <a href="/datenschutz.html">Datenschutz</a>
-      <span>© 2026 Sebastian Wimmer</span>
-    </nav>
-  </div>
-</footer>
-
-<nav class="nav" aria-label="Hauptnavigation">
-  <a href="/">Start</a>
-  <!--kanal:partner <a href="/partner-picks/">P&amp;P</a> -->
-  <a class="center" href="/touren/">
-    <span class="mtn"><svg viewBox="0 0 72 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M6 50 26 16l10 16 8-12 22 30"/>
-      <path d="M22 23.5 26 20l4 5" opacity="0.85"/>
-      <path d="M40.5 25.5 44 21.5l3.5 5" opacity="0.85"/>
-      <circle cx="58" cy="11" r="4.5" opacity="0.9"/>
-      <path d="M12 50c8-4 16-3.4 22 0" opacity="0.45"/>
-    </svg></span>
-    Hulk&nbsp;Hikes
-  </a>
-  <a href="/newsletter">News</a>
-  <!--kanal:partner <a href="/kooperationen.html">Brands</a> -->
-</nav>
-
-<script src="/v3.js?v=204c2957" defer></script>
+<p>Codes &amp; Partner sind umgezogen zu<br><a href="/partner-picks/">Smash Partner &amp; Picks →</a></p>
 </body>
 </html>
