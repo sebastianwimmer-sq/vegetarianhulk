@@ -14,6 +14,7 @@
  *   --selbsttest liefert ein leeres uebergang.js aus — das Tor MUSS rot werden.
  */
 import { createServer } from 'node:http';
+import { KANAL } from './kanal.mjs';
 import { readFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
 
@@ -88,10 +89,18 @@ pruefen('Pin -> Hochalm', await lesen(), 'hoch', 'tour-hochalm-heutal');
 
 // 4) gleiche Ebene ueber die Nav
 await seite.waitForTimeout(700);
-await seite.goto(`${BASIS}/partner-picks/`, { waitUntil: 'load' });
-await seite.waitForTimeout(600);
-await Promise.all([seite.waitForURL(/kooperationen/), seite.locator('.nav a[href*="kooperationen"]').first().click()]);
-pruefen('Picks -> Kooperationen (Nav)', await lesen(), 'quer', null);
+// Partner pausiert (scripts/kanal.mjs): Picks und Brands haben keinen Nav-Eintrag, dann Newsletter -> Touren.
+if (KANAL.partnerAn) {
+  await seite.goto(`${BASIS}/partner-picks/`, { waitUntil: 'load' });
+  await seite.waitForTimeout(600);
+  await Promise.all([seite.waitForURL(/kooperationen/), seite.locator('.nav a[href*="kooperationen"]').first().click()]);
+  pruefen('Picks -> Kooperationen (Nav)', await lesen(), 'quer', null);
+} else {
+  await seite.goto(`${BASIS}/newsletter/`, { waitUntil: 'load' });
+  await seite.waitForTimeout(600);
+  await Promise.all([seite.waitForURL(/\/touren\/$/), seite.locator('.nav a[href="/touren/"]').first().click()]);
+  pruefen('Newsletter -> Touren (Nav)', await lesen(), 'quer', null);
+}
 
 await browser.close();
 server.close();
