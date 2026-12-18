@@ -621,6 +621,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exit(0);
   }
   if (arg === '--liste') { console.log(JSON.stringify(liste(), null, 2)); process.exit(0); }
+  if (arg !== undefined && arg !== '--anwenden') {
+    console.error(`kanal: unbekannte Option ${arg} (erlaubt: --pruefen, --selbsttest, --liste, --setzen, --anwenden oder ohne Option)`);
+    process.exit(2);
+  }
   const n = anwenden();
   console.log(`kanal: ${n} Dateien angepasst (@${KANAL.handle}, Partner ${KANAL.partnerAn ? 'an' : 'pausiert'})`);
 }
