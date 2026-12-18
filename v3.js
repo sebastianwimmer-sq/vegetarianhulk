@@ -55,6 +55,10 @@
     insta: 'Unterwegs', kicker: 'Wie es weitergeht', label: 'Weiter von hier'
   };
   var PARTNER_AN = true; /* setzt scripts/kanal.mjs aus KANAL.partnerAn */
+  var IG_ROT = 'workinghulk'; /* setzt scripts/kanal.mjs aus KANAL.handle */
+  // Rot (nur über die WH-Bio erreichbar) gegen Grün (VH): grüne Seiten zeigen nie auf Rot (scripts/kanal.mjs).
+  var ROT = /^\/(partner-picks|en\/partner-picks|codes|codes-links|en\/codes-links|go\/[^/]+|lieblingsprodukte|en\/brands|en\/brand-inquiry)\/$|^\/(kooperationen|anfrage|lieblingsprodukte)\.html$/.test(weg);
+  var IG = ROT ? IG_ROT : 'vegetarianhulk';
   var paar =
     /^\/(touren|en\/hikes)\/[^/]+\/$/.test(weg) ? ['touren', 'picks'] :
     /^\/(touren|en\/hikes)\/$/.test(weg) ? ['picks', 'berg3d'] :
@@ -65,7 +69,12 @@
     /^\/(danke\.html|en\/thanks\/)$/.test(weg) ? ['erste', 'start'] :
     ['start', 'touren'];
   // Partner & Brands pausiert (scripts/kanal.mjs): deren Schilder zeigen auf Newsletter, Start oder Touren.
-  if (!PARTNER_AN) {
+  // Rot: die Schilder bleiben im roten Bereich (Partner-Picks, Brands, Anfrage), nie ein grünes Ziel.
+  if (ROT) {
+    var rot = ['picks', 'brands', 'anfrage'].filter(function (s) { return Z[s][2] !== weg; });
+    paar = [rot[0], rot[1]];
+  }
+  if (!PARTNER_AN || !ROT) {
     var nlHier = /^\/(newsletter|en\/newsletter)\/?$/.test(weg);
     for (var j = 0; j < paar.length; j++) {
       if (paar[j] === 'picks' || paar[j] === 'brands' || paar[j] === 'anfrage') {
@@ -96,9 +105,9 @@
   nav.appendChild(schild(paar[1], 'dunkel'));
   var ig = document.createElement('a');
   ig.className = 'gab-schild gab-schild--gelb gab-schild--klein';
-  ig.href = 'https://www.instagram.com/workinghulk/';
+  ig.href = 'https://www.instagram.com/' + IG + '/';
   ig.target = '_blank'; ig.rel = 'noopener';
-  ig.textContent = Z.insta + ' · @workinghulk';
+  ig.textContent = Z.insta + ' · @' + IG;
   nav.appendChild(ig);
   sec.appendChild(kopf);
   sec.appendChild(nav);

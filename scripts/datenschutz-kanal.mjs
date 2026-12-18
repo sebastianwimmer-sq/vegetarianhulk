@@ -1,31 +1,33 @@
 #!/usr/bin/env node
 /**
- * Datenschutz-Entwurf zur Kanaltrennung (18.12.2026): Variante „Assistent aus auf dem Privatkonto, zieht später um“.
+ * Datenschutz-Entwurf zur Kanaltrennung, Variante „Assistent zieht auf @workinghulk um“ (Sebi 18.12.2026 abends,
+ * über cc). Ersetzt den früheren Entwurf „Assistent aus, zieht später um“.
  *
  * WARUM als Skript: datenschutz.html ist vom Kanal-Schalter ausgenommen (Rechtstext, Sebi entscheidet).
- * Dieser Entwurf ist fertig formuliert und wird erst eingesetzt, wenn Sebi den Assistenten auf
- * @vegetarianhulk wirklich ausgeschaltet hat (vh-assistent: werkzeug/schalter.sh). Davor stimmt der alte Text.
- * Jede Ersetzung muss genau einmal treffen, sonst bricht es ab (kein halber Rechtstext).
+ * Eingesetzt wird erst, wenn der Assistent wirklich auf @workinghulk hängt (Meta-Anmeldung mit WH, vh-assistent).
+ * Davor stimmt der alte Text. Jede feste Ersetzung muss genau einmal treffen, sonst bricht es ab (kein halber Rechtstext).
  *
  *   node scripts/datenschutz-kanal.mjs            zeigt, was sich ändern würde (schreibt nichts)
  *   node scripts/datenschutz-kanal.mjs --einsetzen schreibt datenschutz.html (danach bump + premium-check)
  *   node scripts/datenschutz-kanal.mjs --selbsttest
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { KANAL } from './kanal.mjs';
+import { KANAL, GRUEN_KONTO } from './kanal.mjs';
 
 const DATEI = 'datenschutz.html';
-const NEU = KANAL.handle; // Geschäftskanal, auf den die Website zeigt
+const NEU = KANAL.handle; // Geschäftskanal, auf dem der Assistent künftig antwortet
+const ALT = GRUEN_KONTO;   // privates Konto, auf dem er bisher lief
+
+const STAND_DE = `\n      <p>\n        <strong>Umzug:</strong> Bis zum Umzug lief der Assistent auf @${ALT}, heute Sebastians privates Konto. Dort ist er ausgeschaltet; Gespräche von dort löschen wir 30 Tage nach dem Umzug.\n      </p>`;
+const STAND_EN = `\n        <p>\n          <strong>Move:</strong> Until the move, the assistant ran on @${ALT}, today Sebastian's private account. It is switched off there; conversations from there are deleted 30 days after the move.\n        </p>`;
 
 export const ERSETZUNGEN = [
-  ['<h2 id="instagram">10. Kommentare und Nachrichten an @vegetarianhulk auf Instagram</h2>\n      <p>\n        Sobald die Funktion eingeschaltet ist, antwortet auf Direktnachrichten an unser Instagram-Konto @vegetarianhulk zunächst ein KI-Assistent.',
-    `<h2 id="instagram">10. KI-Assistent auf Instagram</h2>\n      <p>\n        <strong>Stand jetzt:</strong> @vegetarianhulk ist Sebastians privates Konto, der KI-Assistent ist dort ausgeschaltet. Gespräche, die er bis dahin geführt hat, löschen wir 30 Tage nach dem Ausschalten. Auf unserem Geschäftskonto @${NEU} ist er noch nicht eingeschaltet; bevor er dort antwortet, ergänzen wir diesen Abschnitt. Bis dahin beschreibt der Rest dieses Abschnitts, wie er gearbeitet hat.\n      </p>\n      <p>\n        Als die Funktion eingeschaltet war, antwortete auf Direktnachrichten an @vegetarianhulk zunächst ein KI-Assistent.`],
-  ['Diese Website verlinkt zu externen Diensten — insbesondere <strong>Instagram (@vegetarianhulk)</strong>',
-    `Diese Website verlinkt zu externen Diensten — insbesondere <strong>Instagram (@${NEU})</strong>`],
-  ['tragen wir dich in den Newsletter von @vegetarianhulk ein', 'tragen wir dich in den Newsletter von vegetarianhulk.de (Sebastian Wimmer) ein'],
-  ['<h2>Instagram comments and messages to @vegetarianhulk (English)</h2>\n        <p>\n          Once the feature is switched on, an AI assistant answers direct messages to our Instagram account @vegetarianhulk first.',
-    `<h2>AI assistant on Instagram (English)</h2>\n        <p>\n          <strong>Current status:</strong> @vegetarianhulk is Sebastian's private account and the AI assistant is switched off there. Conversations it had until then are deleted 30 days after switching it off. It is not yet switched on for our business account @${NEU}; before it answers there, we will update this section. Until then, the rest of this section describes how it worked.\n        </p>\n        <p>\n          While the feature was switched on, an AI assistant answered direct messages to @vegetarianhulk first.`],
+  [`<h2 id="instagram">10. Kommentare und Nachrichten an @${ALT} auf Instagram</h2>`, `<h2 id="instagram">10. Kommentare und Nachrichten an @${NEU} auf Instagram</h2>${STAND_DE}`],
+  [`<h2>Instagram comments and messages to @${ALT} (English)</h2>`, `<h2>Instagram comments and messages to @${NEU} (English)</h2>${STAND_EN}`],
+  [`Diese Website verlinkt zu externen Diensten — insbesondere <strong>Instagram (@${ALT})</strong>`,
+    `Diese Website verlinkt zu externen Diensten — insbesondere <strong>Instagram (@${ALT} und @${NEU})</strong>`],
 ];
+const BEREICH = ['<h2 id="instagram">', '</section>'];
 
 export function einsetzen(html) {
   let t = html;
@@ -34,13 +36,19 @@ export function einsetzen(html) {
     if (n !== 1) throw new Error(`trifft ${n}× statt 1×: „${alt.slice(0, 70)}…“`);
     t = t.replace(alt, neu);
   }
-  return t;
+  // Abschnitt 10 und 11 (DE + EN): jede weitere Nennung des alten Kontos zeigt auf den neuen Kanal, die Mailadresse und
+  // der eingefügte Umzugs-Satz bleiben.
+  const a = t.indexOf(BEREICH[0]); const b = t.indexOf(BEREICH[1], a);
+  if (a < 0 || b < 0) throw new Error('Abschnitt 10 nicht gefunden');
+  const teil = t.slice(a, b).split(/(<strong>(?:Umzug|Move):<\/strong>[^<]*)/)
+    .map((s, i) => (i % 2 ? s : s.replace(new RegExp(`@${ALT}(?![.\\w])`, 'g'), `@${NEU}`))).join('');
+  return t.slice(0, a) + teil + t.slice(b);
 }
 
 function selbsttest() {
   const html = readFileSync(DATEI, 'utf8');
   let ok = true;
-  try { const neu = einsetzen(html); ok = neu !== html && !/Sobald die Funktion eingeschaltet ist/.test(neu); console.log(`${ok ? '🟢' : '🔴'} Entwurf passt auf den heutigen Text`); }
+  try { const neu = einsetzen(html); const rest = neu.slice(neu.indexOf('<h2 id="instagram">'), neu.indexOf('</section>', neu.indexOf('<h2 id="instagram">'))).replace(/<strong>(?:Umzug|Move):<\/strong>[^<]*/g, ''); ok = neu !== html && !new RegExp(`@${ALT}(?![.\\w])`).test(rest) && neu.includes(`@${NEU} auf Instagram`); console.log(`${ok ? '🟢' : '🔴'} Entwurf passt auf den heutigen Text`); }
   catch (e) { ok = false; console.log(`🔴 ${e.message}`); }
   let rot = false;
   try { einsetzen(html.replace('Diese Website verlinkt', 'Die Website verlinkt')); } catch { rot = true; }
@@ -53,4 +61,4 @@ if (arg === '--selbsttest') process.exit(selbsttest() ? 0 : 1);
 const html = readFileSync(DATEI, 'utf8');
 const neu = einsetzen(html);
 if (arg === '--einsetzen') { writeFileSync(DATEI, neu); console.log(`✓ ${DATEI}: Entwurf eingesetzt (@${NEU})`); }
-else console.log(`Entwurf passt (${ERSETZUNGEN.length} Stellen). Einsetzen mit --einsetzen, erst wenn der Assistent auf @vegetarianhulk aus ist.`);
+else console.log(`Entwurf passt (${ERSETZUNGEN.length} Stellen). Einsetzen mit --einsetzen, erst wenn der Assistent auf @${NEU} hängt.`);
