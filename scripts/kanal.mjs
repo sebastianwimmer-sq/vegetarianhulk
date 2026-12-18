@@ -15,7 +15,7 @@
  *   node scripts/kanal.mjs --pruefen    Tor: Stand entspricht KANAL (Exit 1 sonst)
  *   node scripts/kanal.mjs --liste      zeigt, was der Schalter wegnimmt (Zahlen)
  *   node scripts/kanal.mjs --selbsttest
- *   node scripts/kanal.mjs --setzen handle=artificialhulk partner=an   schreibt die Konstante und wendet an
+ *   node scripts/kanal.mjs --setzen handle=workinghulk partner=an   schreibt die Konstante und wendet an
  *
  * Danach: node scripts/en-flaechen.mjs && node scripts/sprachen-bauen.mjs &&
  *         python3 scripts/sitemap-bauen.py && ./scripts/premium-check.sh
@@ -26,13 +26,13 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync, readdir
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const KANAL = Object.freeze({ handle: 'vegetarianhulk', partnerAn: false });
+export const KANAL = Object.freeze({ handle: 'workinghulk', partnerAn: true });
 
 /** Alle Konten, die je für VH genannt wurden; jedes wird auf KANAL.handle gestempelt. */
-export const BEKANNT = Object.freeze(['vegetarianhulk', 'vegetarianhulkbusiness', 'artificialhulk']);
+export const BEKANNT = Object.freeze(['vegetarianhulk', 'vegetarianhulkbusiness', 'workinghulk']);
 
-/** Alte Namen, die nach dem Umbenennen nirgends mehr stehen dürfen (sidequest wird @artificialhulk). */
-export const ROT_KONTEN = Object.freeze(['sebastiansidequest']);
+/** Alte und verworfene Namen, die nirgends stehen dürfen: sidequest (umbenannt), artificialhulk (Sebi 18.12. abends: Geschäftskanal heißt @workinghulk). */
+export const ROT_KONTEN = Object.freeze(['sebastiansidequest', 'artificialhulk']);
 const RE_ROT = new RegExp(`(?:instagram\\.com/|@)(?:${ROT_KONTEN.join('|')})(?![A-Za-z0-9_])`, 'gi');
 
 /** Nennungen eines alten Kontos (für das Tor). */
@@ -46,9 +46,10 @@ export const PAUSIERT_SEITEN = Object.freeze([
   'lieblingsprodukte.html', 'lieblingsprodukte/index.html',
   'go/nature-heart/index.html', 'go/alpin-loacker/index.html', 'go/amazon/index.html',
   'kooperationen.html', 'en/brands/index.html', 'anfrage.html', 'en/brand-inquiry/index.html',
+  'codes-links/index.html', 'en/codes-links/index.html',
 ]);
 export const PAUSIERT_DATEN = Object.freeze(['codes/partners.js', 'lieblingsprodukte/products.js', 'js/partner-picks.js']);
-const PAUSE_ORDNER = '_pausiert'; // Unterstrich: Jekyll liefert ihn nie aus, Abnahme-Tor zählt ihn nicht als Seite
+export const PAUSE_ORDNER = '_pausiert'; // Unterstrich: Jekyll liefert ihn nie aus, Abnahme-Tor zählt ihn nicht als Seite
 const EN_SEITEN = new Set(['en/partner-picks/index.html', 'en/brands/index.html', 'en/brand-inquiry/index.html']);
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -91,9 +92,44 @@ export function linksSchalten(html, an = KANAL.partnerAn) {
   return teile.map((t, i) => (i % 2 ? huelle(t) : t.replace(RE_A, huelle))).join('');
 }
 
+/* Zahlen der Brands-Seiten (Follower, Reichweite, Publikum) gehören zu @vegetarianhulk (ig-zahlen.mjs).
+   Steht der Kanal auf einem anderen Konto, stünden sie unter falschem Namen: dann ruhen die Blöcke mit
+   `data-kanal-zahlen` als Kommentar, bis das neue Konto eigene Werte hat (cc 18.12.2026). */
+export const ZAHLEN_KONTO = 'vegetarianhulk';
+const RE_ZAHLEN = /<!--kanal:zahlen ([\s\S]*?) -->/g;
+
+/** Ende des Elements, das bei `start` mit <tag …> beginnt (gleichnamige Kinder mitgezählt). */
+function elementEnde(html, start) {
+  const tag = /^<([a-z0-9]+)/i.exec(html.slice(start))[1];
+  const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'gi');
+  re.lastIndex = start;
+  let tiefe = 0;
+  for (let m; (m = re.exec(html));) {
+    tiefe += m[1] ? -1 : 1;
+    if (tiefe === 0) return m.index + m[0].length;
+  }
+  throw new Error(`data-kanal-zahlen: <${tag}> ohne Ende`);
+}
+
+export function zahlenSchalten(html, zeigen = KANAL.handle === ZAHLEN_KONTO) {
+  let offen = html.replace(RE_ZAHLEN, '$1');
+  if (zeigen) return offen;
+  let aus = '', i = 0;
+  const re = /<[a-z0-9]+\b[^>]*\bdata-kanal-zahlen\b[^>]*>/gi;
+  for (let m; (m = re.exec(offen));) {
+    const ende = elementEnde(offen, m.index);
+    aus += `${offen.slice(i, m.index)}<!--kanal:zahlen ${offen.slice(m.index, ende)} -->`;
+    i = ende; re.lastIndex = ende;
+  }
+  return aus + offen.slice(i);
+}
+
+/** Sichtbare Instagram-Zahlen (außerhalb der Hüllen). */
+export const offeneZahlen = (html) => (html.replace(RE_ZAHLEN, '').match(/data-ig="[a-z_]+"/g) || []);
+
 /** Text so, wie er mit beiden Schaltern auf Ausgang aussähe: Sprach-Stempel bleiben beim Umschalten gültig. */
 export function schalterNeutral(html) {
-  return stempeln(html.replace(RE_HUELLE, '$1'), BEKANNT[0]);
+  return stempeln(html.replace(RE_HUELLE, '$1').replace(RE_ZAHLEN, '$1'), BEKANNT[0]);
 }
 
 /** Offene (nicht eingepackte) Links auf Partner-Ziele. */
@@ -234,7 +270,7 @@ export function anwenden(wurzel = WURZEL) {
     const p = join(wurzel, PAUSE_ORDNER, rel);
     if (!existsSync(p)) continue;
     const alt = readFileSync(p, 'utf8');
-    const neu = stempeln(alt);
+    const neu = /\.html$/.test(rel) ? zahlenSchalten(stempeln(alt)) : stempeln(alt);
     if (neu !== alt) { writeFileSync(p, neu); n++; }
   }
   for (const rel of dateien(wurzel)) {
@@ -242,6 +278,7 @@ export function anwenden(wurzel = WURZEL) {
     const alt = readFileSync(p, 'utf8');
     let neu = stempeln(alt);
     if (/\.html$/.test(rel) && !PAUSIERT_SEITEN.includes(rel)) neu = linksSchalten(neu);
+    if (/\.html$/.test(rel)) neu = zahlenSchalten(neu);
     if (/\.js$/.test(rel)) neu = schalterSetzen(neu);
     if (neu !== alt) { writeFileSync(p, neu); n++; }
   }
@@ -254,6 +291,7 @@ export function pruefen(wurzel = WURZEL) {
   for (const rel of dateien(wurzel)) {
     const t = readFileSync(join(wurzel, rel), 'utf8');
     for (const f of fremdeNennungen(t)) befunde.push(`${rel}: Konto ${f} statt @${KANAL.handle}`);
+    if (KANAL.handle !== ZAHLEN_KONTO && /\.html$/.test(rel)) for (const z of offeneZahlen(t)) befunde.push(`${rel}: Zahl ${z} von @${ZAHLEN_KONTO} sichtbar unter @${KANAL.handle}`);
     for (const f of rotNennungen(t)) befunde.push(`${rel}: altes Konto ${f}`);
     if (!KANAL.partnerAn && /\.html$/.test(rel) && !PAUSIERT_SEITEN.includes(rel)) {
       for (const f of offeneLinks(t)) befunde.push(`${rel}: offener Partner-Link ${f.slice(0, 80)}`);
@@ -328,12 +366,17 @@ function selbsttest() {
     fall('Tor: offener Partner-Link rot', offeneLinks(nav).length === 1),
     fall('li wird ganz eingepackt', linksSchalten('<ul><li style="--i:5"><a class="s" href="/partner-picks/"><span>P</span></a></li></ul>', false) === '<ul><!--kanal:partner <li style="--i:5"><a class="s" href="/partner-picks/"><span>P</span></a></li> --></ul>'),
     fall('Mail-Trenner mit eingepackt', linksSchalten('X &nbsp;·&nbsp; <a href="https://vegetarianhulk.de/kooperationen.html" style="a">K</a>', false) === 'X <!--kanal:partner &nbsp;·&nbsp; <a href="https://vegetarianhulk.de/kooperationen.html" style="a">K</a> -->'),
+    fall('Zahlen aus: Block eingepackt, Kinder mitgezählt', zahlenSchalten('<p>a</p><div data-kanal-zahlen><div><b data-ig="views">1</b></div></div><p>b</p>', false) === '<p>a</p><!--kanal:zahlen <div data-kanal-zahlen><div><b data-ig="views">1</b></div></div> --><p>b</p>'),
+    fall('Zahlen aus zweimal = einmal', zahlenSchalten(zahlenSchalten('<div data-kanal-zahlen>1</div>', false), false) === zahlenSchalten('<div data-kanal-zahlen>1</div>', false)),
+    fall('Zahlen an: Original byte-gleich', zahlenSchalten(zahlenSchalten('x<span data-kanal-zahlen><span data-ig="f">2</span> F</span>y', false), true) === 'x<span data-kanal-zahlen><span data-ig="f">2</span> F</span>y'),
+    fall('Tor: offene Zahl gesehen, eingepackte nicht', offeneZahlen('<b data-ig="reach">1</b><!--kanal:zahlen <b data-ig="views">2</b> -->').length === 1),
     fall('Tourenlink bleibt offen', linksSchalten('<a href="/touren/">T</a>', false) === '<a href="/touren/">T</a>'),
     fall('Tor: alter sidequest-Name rot', rotNennungen('folg <a href="https://www.instagram.com/sebastiansidequest/">').length === 1),
+    fall('Tor: verworfener Name artificialhulk rot', rotNennungen('@artificialhulk').length === 1),
     fall('Tor: ähnlicher Name nicht rot', rotNennungen('@sebastiansidequestfan').length === 0),
-    fall('Schalter Handle: vegetarianhulk → artificialhulk', stempeln('@vegetarianhulk https://instagram.com/vegetarianhulk', 'artificialhulk') === '@artificialhulk https://www.instagram.com/artificialhulk/'),
-    fall('Schalter Handle zurück: artificialhulk → vegetarianhulk', stempeln('@artificialhulk', 'vegetarianhulk') === '@vegetarianhulk'),
-    fall('Konstante setzen', konstanteSetzen("export const KANAL = Object.freeze({ handle: 'vegetarianhulk', partnerAn: false });", 'artificialhulk', true) === "export const KANAL = Object.freeze({ handle: 'artificialhulk', partnerAn: true });"),
+    fall('Schalter Handle: vegetarianhulk → workinghulk', stempeln('@vegetarianhulk https://instagram.com/vegetarianhulk', 'workinghulk') === '@workinghulk https://www.instagram.com/workinghulk/'),
+    fall('Schalter Handle zurück: workinghulk → vegetarianhulk', stempeln('@workinghulk', 'vegetarianhulk') === '@vegetarianhulk'),
+    fall('Konstante setzen', konstanteSetzen("export const KANAL = Object.freeze({ handle: 'vegetarianhulk', partnerAn: false });", 'workinghulk', true) === "export const KANAL = Object.freeze({ handle: 'workinghulk', partnerAn: true });"),
     fall('Schalter im Skript', schalterSetzen('var PARTNER_AN = true;', false) === 'var PARTNER_AN = false;'),
   ];
   return ok.every(Boolean) ? 0 : 1;

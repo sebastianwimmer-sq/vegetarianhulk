@@ -9,6 +9,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/"/>
   </url>
   <url>
+    <loc>https://vegetarianhulk.de/anfrage.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/anfrage.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/brand-inquiry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/anfrage.html"/>
+  </url>
+  <url>
     <loc>https://vegetarianhulk.de/datenschutz.html</loc>
     <lastmod>2026-12-18</lastmod>
     <priority>0.3</priority>
@@ -20,6 +28,22 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/"/>
+  </url>
+  <url>
+    <loc>https://vegetarianhulk.de/en/brand-inquiry/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/anfrage.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/brand-inquiry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/anfrage.html"/>
+  </url>
+  <url>
+    <loc>https://vegetarianhulk.de/en/brands/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/kooperationen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/brands/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/kooperationen.html"/>
   </url>
   <url>
     <loc>https://vegetarianhulk.de/en/christmas-markets/</loc>
@@ -110,9 +134,25 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/newsletter/"/>
   </url>
   <url>
+    <loc>https://vegetarianhulk.de/en/partner-picks/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/partner-picks/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/partner-picks/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/partner-picks/"/>
+  </url>
+  <url>
     <loc>https://vegetarianhulk.de/impressum.html</loc>
     <lastmod>2026-12-18</lastmod>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://vegetarianhulk.de/kooperationen.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/kooperationen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/brands/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/kooperationen.html"/>
   </url>
   <url>
     <loc>https://vegetarianhulk.de/newsletter/</loc>
@@ -121,6 +161,14 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/newsletter/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/newsletter/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/newsletter/"/>
+  </url>
+  <url>
+    <loc>https://vegetarianhulk.de/partner-picks/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vegetarianhulk.de/partner-picks/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vegetarianhulk.de/en/partner-picks/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vegetarianhulk.de/partner-picks/"/>
   </url>
   <url>
     <loc>https://vegetarianhulk.de/touren/</loc>

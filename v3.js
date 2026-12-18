@@ -54,7 +54,7 @@
     wo: ['Im Einsatz', 'Hulk Hikes', '/touren/'],
     insta: 'Unterwegs', kicker: 'Wie es weitergeht', label: 'Weiter von hier'
   };
-  var PARTNER_AN = false; /* setzt scripts/kanal.mjs aus KANAL.partnerAn */
+  var PARTNER_AN = true; /* setzt scripts/kanal.mjs aus KANAL.partnerAn */
   var paar =
     /^\/(touren|en\/hikes)\/[^/]+\/$/.test(weg) ? ['touren', 'picks'] :
     /^\/(touren|en\/hikes)\/$/.test(weg) ? ['picks', 'berg3d'] :
@@ -96,9 +96,9 @@
   nav.appendChild(schild(paar[1], 'dunkel'));
   var ig = document.createElement('a');
   ig.className = 'gab-schild gab-schild--gelb gab-schild--klein';
-  ig.href = 'https://www.instagram.com/vegetarianhulk/';
+  ig.href = 'https://www.instagram.com/workinghulk/';
   ig.target = '_blank'; ig.rel = 'noopener';
-  ig.textContent = Z.insta + ' · @vegetarianhulk';
+  ig.textContent = Z.insta + ' · @workinghulk';
   nav.appendChild(ig);
   sec.appendChild(kopf);
   sec.appendChild(nav);

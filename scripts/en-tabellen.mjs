@@ -261,10 +261,31 @@ const NEUE_TOUR = [
   ['Du bekommst diese Mail, weil du dich für den Berg-Starter eingetragen hast.<br>', 'You’re getting this email because you signed up for the Hike Starter.<br>'],
 ];
 
+// Rote Link-Seite fürs Geschäftskonto (Kanaltrennung 18.12.2026). Pausiert mit den Partnern (scripts/kanal.mjs).
+const CODES_LINKS = [
+  ['<html lang="de">', '<html lang="en">'],
+  ['<title>Sebi – Codes &amp; Empfehlungen</title>', '<title>Sebi – Codes &amp; picks</title>'],
+  ['content="Rabattcodes und Empfehlungen von Sebi, Partner und Kooperationen. Enthält Werbung."', 'content="Discount codes and picks from Sebi, partners and collaborations. Contains ads."'],
+  ['<link rel="canonical" href="https://vegetarianhulk.de/codes-links/">', '<link rel="canonical" href="https://vegetarianhulk.de/en/codes-links/">'],
+  ['<p class="name__zeile">Codes<span class="hsep" aria-hidden="true"></span>Partner<span class="hsep" aria-hidden="true"></span>ehrlich getestet</p>',
+    '<p class="name__zeile">Codes<span class="hsep" aria-hidden="true"></span>Partners<span class="hsep" aria-hidden="true"></span>honestly tested</p>'],
+  ['<p class="werbung"><strong>Werbung</strong>Über meine Codes kaufst du zum selben Preis, ich bekomme eine Provision.</p>',
+    '<p class="werbung"><strong>Ad</strong>With my codes you pay the same price, I get a commission.</p>'],
+  ['<span class="hinweis" aria-hidden="true">fang hier an<svg', '<span class="hinweis" aria-hidden="true">start here<svg'],
+  ['<nav aria-label="Codes und Kooperationen">', '<nav aria-label="Codes and collaborations">'],
+  ['<a class="schild schild--start" href="/partner-picks/"><span class="schild__ziel">Partner &amp; Codes</span><span class="schild__marke">Rabatt</span></a>',
+    '<a class="schild schild--start" href="/en/partner-picks/"><span class="schild__ziel">Partners &amp; codes</span><span class="schild__marke">Discount</span></a>'],
+  ['<a class="schild schild--dunkel" href="/kooperationen.html"><span class="schild__ziel">Kooperation</span><span class="schild__marke">Brands</span></a>',
+    '<a class="schild schild--dunkel" href="/en/brands/"><span class="schild__ziel">Collaboration</span><span class="schild__marke">Brands</span></a>'],
+  ['<a href="/impressum.html">Impressum</a>', '<a href="/impressum.html">Legal notice</a>'],
+  ['<a href="/datenschutz.html">Datenschutz</a>', '<a href="/datenschutz.html">Privacy</a>'],
+];
+
 export const FLAECHEN = [
   { quelle: 'newsletter/index.html', ziel: 'en/newsletter/index.html', zeilen: NEWSLETTER, stempel: '/newsletter/' },
   { quelle: 'berg-starter/index.html', ziel: 'en/hike-starter/index.html', zeilen: STARTER },
   { quelle: 'danke.html', ziel: 'en/thanks/index.html', zeilen: DANKE },
+  { quelle: 'codes-links/index.html', ziel: 'en/codes-links/index.html', zeilen: CODES_LINKS, kanal: true },
   { quelle: 'email-templates/confirm-doi.html', ziel: 'email-templates/confirm-doi.en.html', zeilen: DOI, mail: true },
   { quelle: 'email-templates/welcome-berg-starter.html', ziel: 'email-templates/welcome-berg-starter.en.html', zeilen: WILLKOMMEN, mail: true },
   { quelle: 'email-templates/neue-tour.html', ziel: 'email-templates/neue-tour.en.html', zeilen: NEUE_TOUR, mail: true },

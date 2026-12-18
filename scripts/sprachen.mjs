@@ -40,6 +40,7 @@ export const PAARE = [
 export const GEFUEHRT = [
   { de: '/berg-starter/', en: '/en/hike-starter/' },
   { de: '/danke.html', en: '/en/thanks/' },
+  { de: '/codes-links/', en: '/en/codes-links/' },
 ];
 
 /**
