@@ -5,6 +5,9 @@
     python3 scripts/ig-zahlen-loop.py --trocken    # holt und zeigt, liefert nicht aus
     python3 scripts/ig-zahlen-loop.py --selbsttest
 
+SEIT 19.12.2026: @vegetarianhulk ist ein persoenliches Konto. Zeigt kanal.mjs auf ein anderes Konto,
+endet ein faelliger Lauf mit Exit 3 (Hinweis an cc, kein Rot), statt VH-Zahlen in die WH-Seiten zu schreiben.
+
 WARUM: Sebi 09.11.: "stats fuer die brands seite aktuell halten oder im loop?" — die Seite
 zeigte vier Monate alte Zahlen als "letzte 30 Tage". Jetzt: laeuft taeglich, handelt nur,
 wenn der Stand aelter als FAELLIG_TAGE ist (also etwa monatlich, und ein verpasster Tag
@@ -55,6 +58,18 @@ def stand_aus(html):
 
 def alter_tage(stand, heute):
     return 10**4 if stand is None else (heute - stand).days
+
+
+def handle_aus(kanal_mjs):
+    """KANAL.handle aus scripts/kanal.mjs; None, wenn es die Datei/Zeile (noch) nicht gibt."""
+    m = re.search(r"handle:\s*'([A-Za-z0-9_.]+)'", kanal_mjs or '')
+    return m.group(1) if m else None
+
+
+def vh_pausiert(handle):
+    """Seit 19.12.2026 ist @vegetarianhulk ein persoenliches Konto (keine Insights). Zeigen die Brands-Seiten
+    auf ein anderes Konto (Kanaltrennung, @workinghulk), gibt es keine VH-Zahlen mehr fuer sie."""
+    return bool(handle) and handle != 'vegetarianhulk'
 
 
 def grafik_da():
@@ -119,6 +134,12 @@ def main(trocken=False):
     if alter < FAELLIG_TAGE and not trocken:
         log(f'Stand {stand}, {alter} Tage — noch nicht faellig')
         return 0
+    kanal = os.path.join(BAUM, 'scripts', 'kanal.mjs')
+    handle = handle_aus(open(kanal, encoding='utf8').read()) if os.path.exists(kanal) else None
+    if vh_pausiert(handle):
+        log(f'Hinweis: Brands-Seiten zeigen @{handle}, @vegetarianhulk ist seit 19.12.2026 persoenlich — '
+            f'keine Zahlen, bis @{handle} eigene hat (Zahlen bleiben ausgeblendet)')
+        return 3
     if not grafik_da():
         log('keine Grafik (DarkWake) — naechster Lauf')
         return 0
@@ -138,6 +159,11 @@ def selbsttest():
         (alter_tage(None, h) >= FAELLIG_TAGE, True, 'ohne Datum ist faellig'),
         (alter_tage(datetime.date(2026, 10, 1), h) >= FAELLIG_TAGE, True, '39 Tage faellig'),
         (alter_tage(datetime.date(2026, 10, 20), h) >= FAELLIG_TAGE, False, '20 Tage nicht faellig'),
+        (handle_aus("export const KANAL = Object.freeze({ handle: 'workinghulk', partnerAn: true });"), 'workinghulk', 'Kanal lesen'),
+        (handle_aus(''), None, 'ohne kanal.mjs = None'),
+        (vh_pausiert('workinghulk'), True, 'Kanal WH: keine VH-Zahlen (Hinweis)'),
+        (vh_pausiert('vegetarianhulk'), False, 'Kanal VH: Zahlen wie bisher'),
+        (vh_pausiert(None), False, 'ohne Kanal: wie bisher'),
     ]
     rot = [n for ist, soll, n in faelle if ist != soll]
     if rot:
