@@ -267,6 +267,8 @@ const CODES_LINKS = [
   ['<title>Working Hulk – Codes &amp; Partner</title>', '<title>Working Hulk – codes &amp; partners</title>'],
   ['content="Rabattcodes, Partner und Zusammenarbeit mit Sebi, Business Account @workinghulk. Enthält Werbung."', 'content="Discount codes, partners and working with Sebi, business account @workinghulk. Contains ads."'],
   ['<link rel="canonical" href="https://vegetarianhulk.de/codes-links/">', '<link rel="canonical" href="https://vegetarianhulk.de/en/codes-links/">'],
+  ['<meta property="og:title" content="Working Hulk – Codes &amp; Partner">', '<meta property="og:title" content="Working Hulk – codes &amp; partners">'],
+  ['<meta property="og:url" content="https://vegetarianhulk.de/codes-links/">', '<meta property="og:url" content="https://vegetarianhulk.de/en/codes-links/">'],
   ['alt="Sebi in der Umkleide nach dem Training"', 'alt="Sebi in the locker room after training"'],
   ['<p class="wer"><b>@workinghulk</b>, Business Account von Sebi</p>', '<p class="wer"><b>@workinghulk</b>, Sebi\'s business account</p>'],
   ['<p class="haltung">Macher Mentalität. Projekte, Partner und was ich selbst nutz und teste.</p>', '<p class="haltung">Doer mindset. Projects, partners and the stuff I actually use and test.</p>'],
