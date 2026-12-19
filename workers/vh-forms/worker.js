@@ -700,8 +700,19 @@ async function handleIntern(request, env, weg) {
   return json({ ok: true }, 200, '');
 }
 
+/** Sicherheits-Kopfzeilen auf JEDER Antwort, auch 404 und Fehlerwege (Register: HSTS + nosniff, cc 19.12.2026). */
+export const SICHER = { 'Strict-Transport-Security': 'max-age=31536000', 'X-Content-Type-Options': 'nosniff' };
+export function sicher(r) {
+  const a = new Response(r.body, r);
+  for (const [k, v] of Object.entries(SICHER)) a.headers.set(k, v);
+  return a;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env) { return sicher(await bearbeite(request, env)); },
+};
+
+async function bearbeite(request, env) {
     const origin = request.headers.get('Origin') || '';
     const url = new URL(request.url);
 
@@ -796,5 +807,4 @@ export default {
       console.error('vh-forms send failed:', err.message || err);
       return json({ ok: false, error: 'Versand fehlgeschlagen — bitte direkt an info@vegetarianhulk.de schreiben.' }, 502, origin);
     }
-  },
-};
+}

@@ -65,8 +65,19 @@ async function gebremst(env, art, ip) {
   return n > GRENZEN.SCHREIBEN_JE_STUNDE;
 }
 
+/** Sicherheits-Kopfzeilen auf JEDER Antwort, auch 503 „zu“ und Fehler (Register: HSTS + nosniff, cc 19.12.2026). */
+export const SICHER = { 'Strict-Transport-Security': 'max-age=31536000', 'X-Content-Type-Options': 'nosniff' };
+export function sicher(r) {
+  const a = new Response(r.body, r);
+  for (const [k, v] of Object.entries(SICHER)) a.headers.set(k, v);
+  return a;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env) { return sicher(await bearbeite(request, env)); }
+};
+
+async function bearbeite(request, env) {
     // Schalter (10.12.: bis Sebis Ja zu): geschlossen antwortet alles 503, ohne KV zu berühren
     if (env.OFFEN !== '1') return new Response(JSON.stringify({ fehler: 'zu' }), { status: 503, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
     const url = new URL(request.url), origin = request.headers.get('Origin') || '';
@@ -103,5 +114,4 @@ export default {
     } catch (e) {
       return antwort({ fehler: 'intern' }, 500, h);   // keine Einzelheiten nach außen
     }
-  }
-};
+}

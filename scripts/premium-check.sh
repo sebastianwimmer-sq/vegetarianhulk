@@ -135,6 +135,7 @@ lauf "Radar: Versionsstempel"        bash -c '! grep -HoE "[a-z./-]+\?v=0\b" wei
 lauf "Radar: Rueckmeldung (Worker)"  node --test workers/vh-forms/radar.test.mjs
 lauf "Strecke: wer schickt den Starter" node --test workers/vh-forms/strecke.test.mjs
 lauf "Vision Board: Link-Speicher (Worker)" node --test workers/vh-board/worker.test.mjs
+lauf "Formulare: Sicherheits-Kopfzeilen (Worker)" node --test workers/vh-forms/kopf.test.mjs
 lauf "Motion-Loop (Fixtures)"        node "$HOME/kit-build/motion-loop/mess.mjs" --selbsttest
 
 # Browser-Sperre nur um diesen Block (09.12.2026: ein leerer Halter von aussen hielt sie 33 min, gebraucht wurden ~8 min,

@@ -88,3 +88,15 @@ test('Lesen schreibt nie in KV (Freitarif: 1.000 Schreibvorgänge am Tag)', asyn
   for (let i = 0; i < 50; i++) assert.equal((await worker.fetch(new Request('https://board.vegetarianhulk.de/board/' + id), e)).status, 200);
   assert.equal(schreib, vor);
 });
+
+test('Sicherheits-Kopfzeilen auf jeder Antwort, auch „zu“, 404 und OPTIONS', async () => {
+  const pruefe = (r, was) => {
+    assert.match(r.headers.get('Strict-Transport-Security') || '', /max-age=[1-9]\d*/, was + ': HSTS fehlt');
+    assert.equal(r.headers.get('X-Content-Type-Options'), 'nosniff', was + ': nosniff fehlt');
+  };
+  const zu = await worker.fetch(req('GET', '/'), { BOARDS: kv() });
+  assert.equal(zu.status, 503); assert.deepEqual(await zu.json(), { fehler: 'zu' }); pruefe(zu, '503 zu');
+  pruefe(await worker.fetch(req('GET', '/irgendwas'), env()), '404');
+  pruefe(await worker.fetch(req('OPTIONS', '/board'), env()), 'OPTIONS');
+  pruefe(await worker.fetch(req('POST', '/board', { body: nutz }), env()), '201');
+});
