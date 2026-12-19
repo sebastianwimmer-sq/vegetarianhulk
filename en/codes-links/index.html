@@ -12,12 +12,17 @@
      Kein eigener Suchinhalt, deshalb noindex; die Zielseiten tragen den Inhalt. -->
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://vegetarianhulk.de/en/codes-links/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Working Hulk – codes &amp; partners">
+<meta property="og:description" content="Discount codes, partners and working with Sebi, business account @workinghulk. Contains ads.">
+<meta property="og:url" content="https://vegetarianhulk.de/en/codes-links/">
+<meta property="og:image" content="https://vegetarianhulk.de/rot/img/wh-profil-og.jpg">
 <meta name="theme-color" content="#1F070B">
 
-<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
-<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/rot/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/rot/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/rot/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/rot/apple-touch-icon.png">
 
 <link rel="preload" href="/fonts/playfair-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts.css?v=6dafcfa7">
@@ -73,6 +78,47 @@
   .fuss a:hover { color: var(--hell); }
   .fuss a:focus-visible { outline: 2px solid var(--glut); outline-offset: 2px; border-radius: 4px; }
   @media (min-width: 720px) { .seite { padding-top: 64px; max-width: 30rem; } }
+  /* Ankommen in der Werkbank (19.12., Sebi: „10-20 % mehr im Wechsel von Rot auf Grün“).
+     Grün beginnt mit Morgenlicht am Grat, Rot mit dem Arbeitslicht, das angeht: die Lichtfläche
+     springt einmal an wie eine Werkstattlampe, der Abzug wird auf den Tisch gelegt, die Platten
+     werden nacheinander aufgelegt. Einmal, dann steht alles still; reduced-motion zeigt den Endstand. */
+  .platten > li:nth-child(2) { --i: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .welt::before { transform-origin: 50% 0; animation: licht-an 1400ms var(--ease-lux, cubic-bezier(.32,.72,0,1)) 80ms both; }
+    .abzug { animation: hinlegen 950ms var(--ease-lux, cubic-bezier(.32,.72,0,1)) 120ms both; }
+    .titel { animation: rot-auf 800ms var(--ease-lux, cubic-bezier(.32,.72,0,1)) 300ms both; }
+    .platten > li { animation: auflegen 700ms var(--ease-lux, cubic-bezier(.32,.72,0,1)) both; animation-delay: calc(460ms + var(--i, 0) * 110ms); }
+  }
+  @keyframes licht-an { 0% { opacity: 0; transform: scaleY(.9); } 30% { opacity: .6; } 40% { opacity: .25; } 100% { opacity: 1; transform: none; } }
+  @keyframes hinlegen { from { opacity: 0; transform: translateY(-26px) rotate(-12deg) scale(1.05); } }
+  @keyframes rot-auf { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes auflegen { from { opacity: 0; transform: translateY(16px); } }
+  /* Lackglanz: beim Zeigen gleitet das Arbeitslicht einmal über die Platte (nur transform). */
+  .platte { overflow: clip; }
+  .platte::before { content: ""; position: absolute; inset: -20% auto -20% 0; width: 45%; pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255,230,215,.20) 45%, transparent); transform: translateX(-130%) skewX(-12deg); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .platte::before { transition: transform 750ms var(--ease-lux, cubic-bezier(.32,.72,0,1)); }
+    .platte:hover::before { transform: translateX(320%) skewX(-12deg); }
+  }
+  /* Handy: die eine Handlung („Codes & Partner“) gehört auf den ersten Schirm (vorher 760 px bei 660 Falz).
+     Der Abzug bleibt ein Gegenstand der Welt, liegt aber klein und schräg neben dem Namen. */
+  @media (max-width: 719px) {
+    .seite { padding-top: calc(env(safe-area-inset-top, 0px) + 22px); }
+    .abzug { float: right; width: clamp(92px, 29vw, 132px); margin: 6px 4px 10px 14px; transform: rotate(5deg); }
+    .abzug img { border-width: 4px; }
+    .abzug::after { right: -12px; bottom: 10px; width: 32px; height: 28px; transform: rotate(-5deg); }
+    .titel { margin-top: 0; }
+    .titel h1 { font-size: clamp(40px, 12.5vw, 56px); }
+    .haltung { margin-top: 14px; font-size: 17px; max-width: 30ch; }
+    .werbung { margin-top: 12px; }
+    nav { clear: both; }
+    .platten { margin-top: 22px; }
+    .platte { padding-block: 15px; }
+  }
+  @media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
+    @keyframes hinlegen { from { opacity: 0; transform: translateY(-20px) rotate(14deg) scale(1.05); } }
+  }
 </style>
 </head>
 <body>
