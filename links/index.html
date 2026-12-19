@@ -6,11 +6,16 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>VegetarianHulk – Links</title>
-<meta name="description" content="Berg-Starter gratis, meine Touren, Partner-Codes und Kooperationen von @vegetarianhulk.">
+<meta name="description" content="Berg-Starter gratis, meine Touren und der Newsletter von @vegetarianhulk.">
 <!-- Link-Seite aus der Instagram-Bio: kein eigener Suchinhalt, deshalb noindex.
      Die Zielseiten sind indexiert und tragen den Inhalt. -->
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://vegetarianhulk.de/links/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VegetarianHulk – Links">
+<meta property="og:description" content="Berg-Starter gratis, meine Touren und der Newsletter von @vegetarianhulk.">
+<meta property="og:url" content="https://vegetarianhulk.de/links/">
+<meta property="og:image" content="https://vegetarianhulk.de/hero.jpg?v=44fe1756">
 <meta name="theme-color" content="#06231A">
 
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
@@ -163,6 +168,15 @@
   }
   @keyframes auftauchen { from { opacity: 0; transform: translate(var(--x, 0), 14px); } }
   @keyframes einschwingen { from { opacity: 0; transform: translateX(-14px) rotateY(-40deg); } }
+
+  /* Ankommen am Berg (19.12.): die Seite öffnet in der blauen Stunde, dann kommt das Morgenlicht
+     hinter Sebi hoch. Gegenstück zum Arbeitslicht auf der roten Seite; nur opacity, einmal. */
+  .grat::after { content: ""; position: absolute; inset: 0; opacity: 0;
+    background: linear-gradient(180deg, rgba(12,26,52,.78) 0%, rgba(10,30,40,.55) 50%, rgba(6,35,26,.3) 100%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .grat::after { animation: daemmerung 2200ms var(--ease-lux) both; }
+  }
+  @keyframes daemmerung { from { opacity: 1; } to { opacity: 0; } }
 
   .fuss { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; font-size: 13px; }
   .fuss a { color: var(--paper-faint); padding: 12px 2px; min-height: 44px; display: inline-flex; align-items: center; }
