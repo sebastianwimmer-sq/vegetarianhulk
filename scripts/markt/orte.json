@@ -342,6 +342,13 @@
 "ort": "Amerang",
 "plz": "83123"
 },
+"47.98631,10.18103": {
+"bezirk": "",
+"kreis": "Memmingen",
+"land": "Bayern",
+"ort": "Memmingen",
+"plz": "87700"
+},
 "47.9878,11.86584": {
 "bezirk": "",
 "kreis": "Landkreis Ebersberg",
@@ -559,6 +566,13 @@
 "ort": "München",
 "plz": ""
 },
+"48.14433,11.46131": {
+"bezirk": "",
+"kreis": "München",
+"land": "Bayern",
+"ort": "München",
+"plz": "81245"
+},
 "48.14796,11.46366": {
 "bezirk": "",
 "kreis": "München",
@@ -706,7 +720,21 @@
 "ort": "Illertissen",
 "plz": "89257"
 },
+"48.22634,12.67707": {
+"bezirk": "",
+"kreis": "Landkreis Altötting",
+"land": "Bayern",
+"ort": "Altötting",
+"plz": "84503"
+},
 "48.24156,12.52679": {
+"bezirk": "",
+"kreis": "Landkreis Mühldorf am Inn",
+"land": "Bayern",
+"ort": "Mühldorf a. Inn",
+"plz": "84453"
+},
+"48.24169,12.52658": {
 "bezirk": "",
 "kreis": "Landkreis Mühldorf am Inn",
 "land": "Bayern",
@@ -1001,6 +1029,13 @@
 "plz": ""
 },
 "48.5329,12.14611": {
+"bezirk": "",
+"kreis": "",
+"land": "Bayern",
+"ort": "Landshut",
+"plz": ""
+},
+"48.5348,12.14834": {
 "bezirk": "",
 "kreis": "",
 "land": "Bayern",
@@ -1650,6 +1685,13 @@
 "land": "Baden-Württemberg",
 "ort": "Heilbronn",
 "plz": ""
+},
+"49.16785,10.33138": {
+"bezirk": "",
+"kreis": "Landkreis Ansbach",
+"land": "Bayern",
+"ort": "Feuchtwangen",
+"plz": "91555"
 },
 "49.2004,7.6048": {
 "bezirk": "",
@@ -2449,6 +2491,13 @@
 "ort": "Lichtenfels",
 "plz": "96215"
 },
+"50.14755,7.16645": {
+"bezirk": "",
+"kreis": "Landkreis Cochem-Zell",
+"land": "Rheinland-Pfalz",
+"ort": "Cochem",
+"plz": "56812"
+},
 "50.19971,10.07599": {
 "bezirk": "",
 "kreis": "Landkreis Bad Kissingen",
@@ -2617,6 +2666,13 @@
 "ort": "Schleiz",
 "plz": ""
 },
+"50.58015,13.00231": {
+"bezirk": "",
+"kreis": "Erzgebirgskreis",
+"land": "Sachsen",
+"ort": "Annaberg-Buchholz",
+"plz": "09456"
+},
 "50.58141,10.8596": {
 "bezirk": "",
 "kreis": "Ilm-Kreis",
@@ -2644,6 +2700,13 @@
 "land": "Thüringen",
 "ort": "Suhl",
 "plz": "98528"
+},
+"50.6202,6.70637": {
+"bezirk": "",
+"kreis": "Kreis Euskirchen",
+"land": "Nordrhein-Westfalen",
+"ort": "Mechernich",
+"plz": "53894"
 },
 "50.62417,12.92343": {
 "bezirk": "",
@@ -3177,6 +3240,13 @@
 "ort": "Tonndorf",
 "plz": ""
 },
+"50.89541,12.35339": {
+"bezirk": "",
+"kreis": "Altenburger Land",
+"land": "Thüringen",
+"ort": "Schmölln",
+"plz": "04626"
+},
 "50.89569,12.3531": {
 "bezirk": "",
 "kreis": "Altenburger Land",
@@ -3562,6 +3632,13 @@
 "ort": "Dresden",
 "plz": ""
 },
+"51.05377,13.81497": {
+"bezirk": "",
+"kreis": "Dresden",
+"land": "Sachsen",
+"ort": "Dresden",
+"plz": ""
+},
 "51.05423,12.69491": {
 "bezirk": "",
 "kreis": "Landkreis Leipzig",
@@ -3771,6 +3848,13 @@
 "land": "Sachsen",
 "ort": "Coswig",
 "plz": "01640"
+},
+"51.16172,6.87051": {
+"bezirk": "",
+"kreis": "Düsseldorf",
+"land": "Nordrhein-Westfalen",
+"ort": "Düsseldorf",
+"plz": "40597"
 },
 "51.16179,11.11767": {
 "bezirk": "",
@@ -4024,6 +4108,13 @@
 "ort": "Düsseldorf",
 "plz": ""
 },
+"51.24035,6.18447": {
+"bezirk": "",
+"kreis": "Kreis Viersen",
+"land": "Nordrhein-Westfalen",
+"ort": "Brüggen",
+"plz": "41379"
+},
 "51.24329,6.71351": {
 "bezirk": "",
 "kreis": "Rhein-Kreis Neuss",
@@ -4107,6 +4198,13 @@
 "land": "Sachsen",
 "ort": "Großenhain",
 "plz": "01558"
+},
+"51.29718,6.84942": {
+"bezirk": "",
+"kreis": "Kreis Mettmann",
+"land": "Nordrhein-Westfalen",
+"ort": "Ratingen",
+"plz": "40882"
 },
 "51.30389,7.52921": {
 "bezirk": "",
@@ -4976,6 +5074,13 @@
 "ort": "Abbenrode",
 "plz": "38871"
 },
+"51.933,6.96169": {
+"bezirk": "",
+"kreis": "Kreis Borken",
+"land": "Nordrhein-Westfalen",
+"ort": "Velen",
+"plz": "46342"
+},
 "51.95243,7.99062": {
 "bezirk": "",
 "kreis": "Kreis Warendorf",
@@ -5179,6 +5284,13 @@
 "ort": "Magdeburg",
 "plz": ""
 },
+"52.20293,8.33684": {
+"bezirk": "",
+"kreis": "Landkreis Osnabrück",
+"land": "Niedersachsen",
+"ort": "Melle",
+"plz": "49324"
+},
 "52.20352,11.6184": {
 "bezirk": "",
 "kreis": "Börde",
@@ -5360,6 +5472,13 @@
 "land": "Berlin",
 "ort": "Berlin",
 "plz": ""
+},
+"52.43491,11.80685": {
+"bezirk": "",
+"kreis": "Stendal",
+"land": "Sachsen-Anhalt",
+"ort": "Tangerhütte",
+"plz": "39517"
 },
 "52.47397,13.44452": {
 "bezirk": "",
