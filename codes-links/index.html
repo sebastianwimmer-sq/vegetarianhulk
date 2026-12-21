@@ -5,19 +5,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Working Hulk – Codes &amp; Partner</title>
-<meta name="description" content="Rabattcodes, Partner und Zusammenarbeit mit Sebi, Business Account @workinghulk. Enthält Werbung.">
+<title>@workinghulk – Links</title>
+<meta name="description" content="Macher Mentalität. echter Content | Daily Stories. was ich selbst nutz &amp; teste. Enthält Werbung.">
 <!-- Rote Link-Seite fürs Geschäftskonto (Kanaltrennung 18.12.2026, scripts/kanal.mjs):
-     nur Codes, Brands und Recht. Kein Weg zur grünen Link-Seite und von dort hierher.
-     Kein eigener Suchinhalt, deshalb noindex; die Zielseiten tragen den Inhalt. -->
+     nur Partner, Brands und Recht. Kein Weg zur grünen Link-Seite und von dort hierher.
+     Kein eigener Suchinhalt, deshalb noindex; die Zielseiten tragen den Inhalt.
+     Fassung 21.12.: Texte nur aus Sebis Vorgaben (WH-Profil 18.12., alte Schilder von /links/,
+     Werbehinweis von /partner-picks/). -->
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://vegetarianhulk.de/codes-links/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Working Hulk – Codes &amp; Partner">
-<meta property="og:description" content="Rabattcodes, Partner und Zusammenarbeit mit Sebi, Business Account @workinghulk. Enthält Werbung.">
-<meta property="og:url" content="https://vegetarianhulk.de/codes-links/">
-<meta property="og:image" content="https://vegetarianhulk.de/rot/img/wh-profil-og.jpg">
-<meta name="theme-color" content="#1F070B">
+<meta name="theme-color" content="#240508">
 
 <link rel="icon" href="/rot/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="/rot/favicon-48.png" sizes="48x48" type="image/png">
@@ -30,111 +27,112 @@
 <script src="/uebergang.js?v=4002aa79"></script>
 <link rel="preload" href="/go/img/sebi-gym.jpg" as="image" fetchpriority="high">
 <style>
-  /* ROT: Linkseite des Business Accounts (Kanaltrennung 18.12.2026, scripts/kanal.mjs).
-     Eigene Welt, nichts aus /links/: kein Grat, kein Porträt aus dem Studio, kein Pfahl, kein Blech.
-     Ebenen: roter Verlauf im Fluss, ein großes Dreieck als Lichtfläche (das 🔺 von @workinghulk),
-     ein echtes Foto aus der Umkleide als gekipptes Abzugsbild, zwei lackierte Platten.
-     Kein JavaScript — die CSP erlaubt keine Inline-Skripte. */
-  :root { --rot: #B3202E; --rot-hell: #E8463A; --glut: #FFB8A0; --grund: #1A0508; --hell: #FFEDE4; --hell-dim: rgba(255,237,228,.74); --spalte: 26rem; }
+  /* ROT: Linkseite des Business Accounts. Eigene Welt, nichts aus /links/ (kein Grat, kein Porträt, kein Pfahl).
+     Gradient Flow (Sebi 21.12.): dieselben Ebenen, Maße und Bewegung wie auf der Startseite (.bg-wrap/.bg,
+     .bg2 screen) aus v3.css, Farben aus dem roten System (rot/rot.v3.css: --bg-deep #240508, Radials).
+     Darüber die Lichtfläche als Dreieck (das 🔺 aus der WH-Bio), ein echtes Foto als gekipptes Abzugsbild,
+     zwei lackierte Platten. Icons: eine Reihe (Trenner 13x9 wie der Berg auf der Startseite, Pfeil im
+     24er-Raster mit Strich 2,2 rund wie der Startseiten-Chevron). Kein JavaScript (CSP ohne Inline-Skript). */
+  :root { --rot: #B3202E; --rot-hell: #E8463A; --glut: #FFB8A0; --grund: #240508; --hell: #FFEDE4; --hell-dim: rgba(255,237,228,.76); --spalte: 26rem; }
   html { background: var(--grund); }
   body { padding-bottom: 0; min-height: 100svh; background: var(--grund); overflow-x: clip; color: var(--hell); }
+  .bg-wrap, .bg2-wrap { z-index: 0; } /* über dem Grund von body, unter .welt und der Seite */
   body::after { z-index: 5; }
-  .welt { position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background: radial-gradient(60% 40% at 78% 14%, rgba(255,150,120,.32), transparent 70%),
-      linear-gradient(150deg, #1A0508 0%, #4A0A14 38%, #8E1420 70%, #5A0C16 100%); }
+  .bg { background-color: var(--grund);
+    background-image: url(/rot/mesh-bg-rot.webp),
+      radial-gradient(70% 26% at 82% 6%,  rgba(201,125,106,0.5),  transparent 70%),
+      radial-gradient(64% 22% at 14% 18%, rgba(130,11,23,0.8),    transparent 70%),
+      radial-gradient(70% 24% at 78% 38%, rgba(196,58,72,0.6),    transparent 70%),
+      radial-gradient(58% 20% at 18% 55%, rgba(235,221,216,0.16), transparent 70%),
+      radial-gradient(72% 24% at 80% 72%, rgba(130,11,23,0.7),    transparent 70%),
+      radial-gradient(66% 22% at 22% 88%, rgba(209,64,78,0.55),   transparent 70%),
+      radial-gradient(80% 18% at 50% 100%, rgba(19,2,4,0.9),      transparent 75%); }
+  .bg2 { background-image:
+      radial-gradient(52% 30% at 70% 20%, rgba(205,75,88,0.5),   transparent 72%),
+      radial-gradient(46% 26% at 22% 62%, rgba(201,125,106,0.32), transparent 70%),
+      radial-gradient(56% 30% at 74% 90%, rgba(130,11,23,0.55),  transparent 72%); }
+  .welt { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
   .welt::before { content: ""; position: absolute; left: -18vmax; right: -30vmax; top: 6vh; height: 120vmax;
-    background: linear-gradient(200deg, rgba(255,110,90,.42), rgba(179,32,46,.16) 55%, transparent 80%);
-    clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-  .welt::after { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 50% at 50% 110%, rgba(8,1,3,.8), transparent 70%); }
+    background: linear-gradient(200deg, rgba(255,110,90,.34), rgba(179,32,46,.12) 55%, transparent 80%);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%); mix-blend-mode: screen; }
+  .welt::after { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 50% at 50% 110%, rgba(8,1,3,.7), transparent 70%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .bg-wrap { animation: flow-an 4200ms var(--ease-lux) both; }
+    .bg2-wrap { animation: flow-an2 4200ms var(--ease-lux) both; }
+  }
+  @keyframes flow-an { from { transform: translateY(-9vh); } }
+  @keyframes flow-an2 { from { transform: translateY(7vh) rotate(-3deg); opacity: .4; } }
+
   .seite { position: relative; z-index: 1; max-width: var(--spalte); margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 34px) 20px calc(env(safe-area-inset-bottom, 0px) + 18px); }
   .abzug { position: relative; width: min(62vw, 236px); margin: 0 0 0 6%; transform: rotate(-4deg); }
   .abzug img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px;
     border: 6px solid #F6E9E2; box-shadow: 0 2px 0 rgba(255,255,255,.4) inset, 0 26px 44px rgba(8,0,3,.6), 0 6px 12px rgba(8,0,3,.4); }
-  .abzug::after { content: ""; position: absolute; right: -26px; bottom: 18px; width: 58px; height: 50px;
-    background: linear-gradient(160deg, var(--rot-hell), var(--rot)); clip-path: polygon(50% 0, 100% 100%, 0 100%);
-    filter: drop-shadow(0 8px 10px rgba(8,0,3,.55)); transform: rotate(4deg); }
   .titel { margin-top: 30px; }
   .titel h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(46px, 14vw, 62px); line-height: .98; letter-spacing: -.02em; color: var(--hell); }
-  .titel .wer { margin-top: 10px; font-size: 16px; color: var(--hell-dim); }
-  .titel .wer b { color: var(--hell); font-weight: 700; }
-  .haltung { margin-top: 18px; font-size: 18px; line-height: 1.45; max-width: 24ch; }
-  .werbung { margin-top: 16px; max-width: 34ch; font-size: 14px; line-height: 1.5; color: var(--hell-dim); }
+  .rolle { margin-top: 8px; font-size: 18px; font-weight: 700; color: var(--hell); }
+  .wer { margin-top: 2px; font-size: 16px; color: var(--hell-dim); }
+  .bio { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 4px; font-size: 17px; line-height: 1.4; }
+  .bio li { display: flex; align-items: center; }
+  /* Trenner der roten Welt: dasselbe Maß wie der Berg (.hsep, 13x9) der Startseite, Form = 🔺 der WH-Bio */
+  .bio li::before { content: ""; flex: 0 0 auto; width: 13px; height: 9px; margin-right: 10px; background: var(--glut); opacity: .85;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 9'%3E%3Cpath d='M0.5 8.5 L6.5 0.8 L12.5 8.5 Z'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 9'%3E%3Cpath d='M0.5 8.5 L6.5 0.8 L12.5 8.5 Z'/%3E%3C/svg%3E") center/contain no-repeat; }
+  .werbung { margin-top: 16px; max-width: 36ch; font-size: 14px; line-height: 1.5; color: var(--hell-dim); }
   .werbung strong { display: inline-block; margin-right: 6px; padding: 1px 8px 2px; border: 1.5px solid rgba(255,184,160,.75); border-radius: 4px; color: var(--hell); font-weight: 700; }
   .platten { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; }
-  .platte { position: relative; display: block; padding: 18px 54px 18px 20px; border-radius: 14px; color: var(--hell); text-decoration: none;
+  .platte { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 14px 18px 14px 20px; border-radius: 14px; color: var(--hell); text-decoration: none;
     background: linear-gradient(170deg, #D22A36, #9A1824); box-shadow: inset 0 1px 0 rgba(255,220,205,.45), inset 0 -2px 0 rgba(60,0,8,.4), 0 18px 30px rgba(8,0,3,.5);
-    transition: transform 260ms cubic-bezier(.22,1,.36,1), box-shadow 260ms cubic-bezier(.22,1,.36,1); }
-  .platte b { display: block; font-size: 20px; font-weight: 800; line-height: 1.2; }
-  .platte span { display: block; margin-top: 3px; font-size: 14px; color: rgba(255,237,228,.82); }
-  .platte::after { content: ""; position: absolute; right: 20px; top: 50%; width: 18px; height: 16px; margin-top: -8px; background: var(--hell);
-    clip-path: polygon(0 0, 100% 50%, 0 100%); }
+    transition: transform 260ms var(--ease-lux), box-shadow 260ms var(--ease-lux); }
+  .platte b { flex: 0 1 auto; font-size: 20px; font-weight: 800; line-height: 1.2; }
+  .platte .marke { flex: 1 1 auto; padding-left: 12px; border-left: 1.5px solid rgba(255,237,228,.4); font-size: 15px; font-weight: 700; color: rgba(255,237,228,.86); }
+  .platte svg { flex: 0 0 auto; width: 22px; height: 22px; transition: transform 260ms var(--ease-lux); }
   .platte--zwei { background: linear-gradient(170deg, #3E0A12, #260509); box-shadow: inset 0 1px 0 rgba(255,184,160,.22), 0 16px 28px rgba(8,0,3,.5); margin-left: 8%; }
   .platte:hover { transform: translateY(-2px); }
+  .platte:hover svg { transform: translateX(3px); }
   .platte:active { transform: translateY(1px) scale(.99); }
   .platte:focus-visible { outline: 2px solid var(--glut); outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { .platte { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .platte, .platte svg { transition: none; } }
   .fuss { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 13px; }
   .fuss a { color: var(--hell-dim); padding: 12px 2px; min-height: 44px; display: inline-flex; align-items: center; }
   .fuss a:hover { color: var(--hell); }
   .fuss a:focus-visible { outline: 2px solid var(--glut); outline-offset: 2px; border-radius: 4px; }
   @media (min-width: 720px) { .seite { padding-top: 64px; max-width: 30rem; } }
-  /* Ankommen in der Werkbank (19.12., Sebi: „10-20 % mehr im Wechsel von Rot auf Grün“).
-     Grün beginnt mit Morgenlicht am Grat, Rot mit dem Arbeitslicht, das angeht: die Lichtfläche
-     springt einmal an wie eine Werkstattlampe, der Abzug wird auf den Tisch gelegt, die Platten
-     werden nacheinander aufgelegt. Einmal, dann steht alles still; reduced-motion zeigt den Endstand. */
-  .platten > li:nth-child(2) { --i: 1; }
-  @media (prefers-reduced-motion: no-preference) {
-    .welt::before { transform-origin: 50% 0; animation: licht-an 1400ms var(--ease-lux, cubic-bezier(.32,.72,0,1)) 80ms both; }
-    .abzug { animation: hinlegen 950ms var(--ease-lux, cubic-bezier(.32,.72,0,1)) 120ms both; }
-    .titel { animation: rot-auf 800ms var(--ease-lux, cubic-bezier(.32,.72,0,1)) 300ms both; }
-    .platten > li { animation: auflegen 700ms var(--ease-lux, cubic-bezier(.32,.72,0,1)) both; animation-delay: calc(460ms + var(--i, 0) * 110ms); }
-  }
-  @keyframes licht-an { 0% { opacity: 0; transform: scaleY(.9); } 30% { opacity: .6; } 40% { opacity: .25; } 100% { opacity: 1; transform: none; } }
-  @keyframes hinlegen { from { opacity: 0; transform: translateY(-26px) rotate(-12deg) scale(1.05); } }
-  @keyframes rot-auf { from { opacity: 0; transform: translateY(10px); } }
-  @keyframes auflegen { from { opacity: 0; transform: translateY(16px); } }
-  /* Lackglanz: beim Zeigen gleitet das Arbeitslicht einmal über die Platte (nur transform). */
-  .platte { overflow: clip; }
-  .platte::before { content: ""; position: absolute; inset: -20% auto -20% 0; width: 45%; pointer-events: none;
-    background: linear-gradient(100deg, transparent, rgba(255,230,215,.20) 45%, transparent); transform: translateX(-130%) skewX(-12deg); }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .platte::before { transition: transform 750ms var(--ease-lux, cubic-bezier(.32,.72,0,1)); }
-    .platte:hover::before { transform: translateX(320%) skewX(-12deg); }
-  }
-  /* Handy: die eine Handlung („Codes & Partner“) gehört auf den ersten Schirm (vorher 760 px bei 660 Falz).
-     Der Abzug bleibt ein Gegenstand der Welt, liegt aber klein und schräg neben dem Namen. */
+  /* Handy: die erste Platte gehört auf den ersten Schirm (Safari ~660 px). Das Abzugsbild liegt klein neben dem Namen. */
   @media (max-width: 719px) {
     .seite { padding-top: calc(env(safe-area-inset-top, 0px) + 22px); }
     .abzug { float: right; width: clamp(92px, 29vw, 132px); margin: 6px 4px 10px 14px; transform: rotate(5deg); }
     .abzug img { border-width: 4px; }
-    .abzug::after { right: -12px; bottom: 10px; width: 32px; height: 28px; transform: rotate(-5deg); }
     .titel { margin-top: 0; }
     .titel h1 { font-size: clamp(40px, 12.5vw, 56px); }
-    .haltung { margin-top: 14px; font-size: 17px; max-width: 30ch; }
+    .rolle { font-size: 17px; }
+    .bio { clear: both; padding-top: 6px; font-size: 16px; }
     .werbung { margin-top: 12px; }
     nav { clear: both; }
-    .platten { margin-top: 22px; }
-    .platte { padding-block: 15px; }
-  }
-  @media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
-    @keyframes hinlegen { from { opacity: 0; transform: translateY(-20px) rotate(14deg) scale(1.05); } }
+    .platten { margin-top: 20px; }
   }
 </style>
 </head>
 <body>
+<div class="bg-wrap" aria-hidden="true"><div class="bg"></div></div>
+<div class="bg2-wrap" aria-hidden="true"><div class="bg2"></div></div>
 <div class="welt" aria-hidden="true"></div>
 <main class="seite">
   <figure class="abzug"><img src="/go/img/sebi-gym.jpg" alt="Sebi in der Umkleide nach dem Training" width="360" height="480" fetchpriority="high"></figure>
   <header class="titel">
-    <h1>Working Hulk</h1>
-    <p class="wer"><b>@workinghulk</b>, Business Account von Sebi</p>
-    <p class="haltung">Macher Mentalität. Projekte, Partner und was ich selbst nutz und teste.</p>
-    <p class="werbung"><strong>Werbung</strong>Über meine Codes kaufst du zum selben Preis, ich bekomme eine Provision.</p>
+    <h1>Sebastian</h1>
+    <p class="rolle">Macher &amp; Kleinunternehmer</p>
+    <p class="wer">@workinghulk</p>
+    <ul class="bio">
+      <li>Macher Mentalität</li>
+      <li>echter Content | Daily Stories</li>
+      <li>was ich selbst nutz &amp; teste</li>
+    </ul>
+    <p class="werbung"><strong>Werbung</strong>Über meine Codes und Links kaufst du zum selben Preis wie sonst, ich erhalte eine Provision.</p>
   </header>
-  <nav aria-label="Codes und Zusammenarbeit">
+  <nav aria-label="Links">
     <ul class="platten">
-      <li><a class="platte" href="/partner-picks/"><b>Codes &amp; Partner</b><span>aktuelle Rabatte und was ich nutze</span></a></li>
-      <li><a class="platte platte--zwei" href="/kooperationen.html"><b>Mit mir arbeiten</b><span>für Brands und Anfragen</span></a></li>
+      <li><a class="platte" href="/partner-picks/"><b>Partner</b><span class="marke">Codes</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+      <li><a class="platte platte--zwei" href="/kooperationen.html"><b>Kooperation</b><span class="marke">Brands</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
     </ul>
   </nav>
   <footer class="fuss">
