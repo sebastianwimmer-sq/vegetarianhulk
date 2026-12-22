@@ -24,129 +24,30 @@
 <script src="/uebergang.js?v=4002aa79"></script>
 <link rel="preload" href="/links/img/sebi-freigestellt.webp?v=de3716ba" as="image" fetchpriority="high">
 <link rel="preload" href="/links/img/grat-sonnenaufgang.webp" as="image">
+<link rel="stylesheet" href="/links/wegweiser.css?v=feb6e9e1">
 <style>
-  /* Link-Seite (Instagram-Bio). Drei Ebenen, die ineinanderlaufen:
-       1  der echte Sonnenaufgang an der Hörndlwand (hinten, steht fest)
-       2  Sebi, freigestellt, die Sonne sitzt als Gegenlicht hinter ihm
-       3  Nebel — er schluckt den Oberkörper und trägt den Wegweiser
-     Das Porträt ist hero-cutout.webp mit entferntem Grünsaum an den Kanten
-     (Studio-Hintergrund strahlte in die Locken, 5.739 Kantenpixel).
-     Schild- und Pfahl-Material sind Fotos (Higgsfield, 29.09.2026), keine
-     CSS-Verläufe: lackiertes Blech mit Rostkante, verzinktes Rohr.
-     Kein JavaScript — die CSP erlaubt keine Inline-Skripte. */
-  :root { --warm: #EFD9A8; --spalte: 28rem; --pfahl-x: 34px; --pfahl-b: 14px; --gold-lack: #E9BC1E; }
-  html { background: #06231A; }
-  body { padding-bottom: 0; min-height: 100svh; background: #06231A; overflow-x: clip; }
-  body::after { z-index: 5; }
+  /* VH (grün): Farben und Hintergrund; Aufbau in /links/wegweiser.css (gemeinsam mit /codes-links/).
+     Hinten der echte Sonnenaufgang an der Hörndlwand, die Sonne sitzt als Gegenlicht hinter Sebi.
+     Das Porträt ist hero-cutout.webp mit entferntem Grünsaum an den Kanten. */
+  :root { --grund: #06231A; --warm: #EFD9A8; --hand: var(--warm); --fokus: var(--mint);
+    --gegenlicht-kante: rgba(255,214,150,.55); --gegenlicht: rgba(255,190,100,.22);
+    --nebel-hell: rgba(214,236,226,.30); --nebel-hell2: rgba(214,236,226,.24); --nebel-tief: rgba(12,52,38,.9);
+    --lack: #E9BC1E; --lack-text: #1B1404; --lack-kante: rgba(60,40,2,.9); --lack-kante2: rgba(40,28,2,.55);
+    --lack-licht: rgba(255,246,200,.35); --lack-schatten: rgba(60,40,0,.35); --lack-strich: rgba(40,28,2,.45);
+    --lack-dunkel: #1E4A33; --lack-dunkel-oben: rgba(12,40,26,.82); --lack-dunkel-unten: rgba(8,30,19,.9); }
 
-  /* ===== Ebene 1: der Grat im Morgenlicht ===== */
+  /* ===== Hintergrund: der Grat im Morgenlicht ===== */
   .grat { position: fixed; inset: 0; z-index: 0; pointer-events: none;
     background:
       linear-gradient(180deg, rgba(6,35,26,.15) 0%, rgba(6,35,26,0) 30%, rgba(6,35,26,.55) 58%, #06231A 82%),
       radial-gradient(46% 26% at 62% 26%, rgba(255,196,110,.32), transparent 70%),
-      url("/links/img/grat-sonnenaufgang.webp") 46% 73% / auto 160% no-repeat; }
+      url("/links/img/grat-sonnenaufgang.webp") 46% 73% / auto 160% no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0,0,0,.35) 66%, transparent 86%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0,0,0,.35) 66%, transparent 86%); }
   /* breite Schirme: Bild muss die Fläche decken, die Sonne bleibt mittig */
   @media (min-aspect-ratio: 3/4) { .grat { background-size: auto, auto, cover; background-position: 0 0, 0 0, 50% 58%; } }
 
-  .weg { position: relative; z-index: 2; width: min(100%, var(--spalte)); margin-inline: auto;
-    padding: 0 18px calc(env(safe-area-inset-bottom, 0px) + 26px); }
-
-  /* ===== Ebene 2: Sebi ===== */
-  /* Nach HÖHE skaliert, nicht nach Breite: Safari am iPhone hat mit Leisten nur
-     ~660 px — breitenbasiert lag der Kopf 70–110 px über dem Rand und der erste
-     Knopf unter dem Falz. So bleibt der Kopf ganz im Bild (Abstand zur Notch)
-     und das erste Schild auf dem ersten Schirm. */
-  .person { position: relative; height: clamp(300px, 50svh, 480px); margin: 0 -18px; }
-  .person img { position: absolute; left: 50%; bottom: 0; height: calc(100% - env(safe-area-inset-top, 0px) - 14px); width: auto; max-width: none; transform: translateX(-50%);
-    /* Gegenlicht: die Sonne sitzt hinter dem Kopf, eine warme Kante am Rand */
-    filter: drop-shadow(0 0 1px rgba(255,214,150,.55)) drop-shadow(0 0 26px rgba(255,190,100,.22)) saturate(1.04);
-    -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 99%);
-            mask-image: linear-gradient(180deg, #000 76%, transparent 99%); }
-  /* Nebel und Porträt ragen bewusst über die Spalte — seitlich abschneiden,
-     sonst wächst die Seite in die Breite */
-  @media (max-width: 640px) { .kopf { overflow-x: clip; margin: 0 -18px; padding: 0 18px; } }
-
-  /* ===== Ebene 3: Nebel ===== */
-  .nebel { position: absolute; left: -30%; right: -30%; bottom: -60px; height: 260px; pointer-events: none; z-index: 1; }
-  .nebel i { position: absolute; inset: 0; display: block; border-radius: 50%; filter: blur(22px); }
-  .nebel i:nth-child(1) { background: radial-gradient(50% 42% at 30% 60%, rgba(214,236,226,.30), transparent 70%); }
-  .nebel i:nth-child(2) { background: radial-gradient(46% 38% at 72% 52%, rgba(214,236,226,.24), transparent 70%); }
-  .nebel i:nth-child(3) { background: radial-gradient(70% 30% at 50% 80%, rgba(12,52,38,.9), transparent 75%); }
-  @media (prefers-reduced-motion: no-preference) {
-    .nebel i:nth-child(1) { animation: drift 38s ease-in-out infinite alternate; }
-    .nebel i:nth-child(2) { animation: drift 52s ease-in-out infinite alternate-reverse; }
-  }
-  @keyframes drift { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
-
-  .name { position: relative; z-index: 2; margin-top: -22px; text-align: center; }
-  .name h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(58px, 18vw, 80px);
-    line-height: .9; letter-spacing: -.02em; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
-  .name__handle { display: inline-block; margin-top: 2px; font-family: 'Caveat', cursive; font-size: 28px; line-height: 1;
-    color: var(--warm); transform: rotate(-2deg); }
-  .name__zeile { margin-top: 10px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
-    font-size: clamp(11px, 3.3vw, 13px); font-weight: 600; letter-spacing: clamp(.1em, .6vw, .16em); text-transform: uppercase; color: var(--paper-dim); white-space: nowrap; }
-
-  /* ===== Der Wegweiser ===== */
-  .pfahl { position: relative; list-style: none; margin-top: 44px; padding: 0 0 34px; display: grid; gap: 12px; perspective: 900px; }
-  .pfahl::before { content: ""; position: absolute; top: -20px; bottom: 0; left: calc(var(--pfahl-x) - var(--pfahl-b) / 2);
-    width: var(--pfahl-b); border-radius: 7px 7px 2px 2px;
-    background:
-      linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 30%, rgba(255,255,255,.18) 46%, rgba(0,0,0,0) 62%, rgba(0,0,0,.6) 100%),
-      url("/links/img/pfahl-zink.webp") 0 0 / 100% auto repeat-y;
-    box-shadow: 6px 14px 22px rgba(0,0,0,.45); }
-  /* wo der Pfahl im Boden steckt: Schatten statt einer harten Kante */
-  .pfahl::after { content: ""; position: absolute; bottom: -6px; left: calc(var(--pfahl-x) - 60px); width: 120px; height: 20px;
-    border-radius: 50%; background: radial-gradient(closest-side, rgba(2,14,9,.85), transparent); }
-
-
-  /* Ein Schild: Blech-Foto, im Lack der Marke eingefärbt, Pfeilform, Schraube am Pfahl */
-  .schild { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px;
-    margin-left: calc(var(--pfahl-x) - 22px); min-height: 60px; padding: 10px 44px 10px 30px;
-    color: #1B1404; text-decoration: none;
-    background: var(--gold-lack) url("/links/img/schild-blech.webp") 50% 50% / cover;
-    background-blend-mode: luminosity;
-    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 0 100%);
-    filter: drop-shadow(0 0 .6px rgba(60,40,2,.9)) drop-shadow(0 2px 1px rgba(40,28,2,.55)) drop-shadow(0 12px 16px rgba(0,0,0,.42));
-    transform: rotateY(-8deg) rotateZ(var(--neig, -.6deg)); transform-origin: 0 50%;
-    transition: transform 500ms var(--ease-lux), filter 500ms var(--ease-lux); }
-  .pfahl > li:nth-child(odd) .schild { --neig: .5deg; }
-  /* Kantenlicht oben, Kantenschatten unten: umgeschlagenes Blech */
-  .schild::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, rgba(255,246,200,.35) 0, rgba(255,246,200,0) 3px, rgba(0,0,0,0) calc(100% - 4px), rgba(60,40,0,.35) 100%); }
-  /* die Schraube, mit der das Schild am Pfahl sitzt */
-  .schild::after { content: ""; position: absolute; left: 14px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #d7dbd8, #6d736f 60%, #3b403d);
-    box-shadow: 0 1px 1px rgba(0,0,0,.45); }
-  .schild__ziel { position: relative; flex: 1 1 auto; min-width: 0; font-size: 17px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; line-height: 1.15; }
-  .schild__marke { position: relative; flex: 0 0 auto; padding-left: 12px; border-left: 1.5px solid rgba(40,28,2,.45);
-    font-size: 13px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
-  .schild:hover { transform: rotateY(-2deg) rotateZ(var(--neig, -.6deg)) translateX(6px);
-    filter: drop-shadow(0 0 .6px rgba(60,40,2,.9)) drop-shadow(0 2px 1px rgba(40,28,2,.55)) drop-shadow(0 18px 22px rgba(0,0,0,.5)); }
-  .schild:active { transform: rotateY(-2deg) translateX(3px) scale(.985); }
-  .schild:focus-visible { outline: none;
-    filter: drop-shadow(0 0 1.5px var(--mint)) drop-shadow(0 0 1.5px var(--mint)) drop-shadow(0 0 1.5px var(--mint)) drop-shadow(0 12px 16px rgba(0,0,0,.42)); }
-
-  /* Der Einstieg: größer, mit Hinweis in Handschrift */
-  .start { position: relative; }
-  .schild--start { min-height: 74px; }
-  .schild--start .schild__ziel { font-size: clamp(16px, 5.2vw, 20px); white-space: nowrap; }
-  .hinweis { position: absolute; right: 30px; top: -32px; z-index: 3; font-family: 'Caveat', cursive; font-size: 25px; color: var(--warm);
-    transform: rotate(-4deg); pointer-events: none; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
-  .hinweis svg { width: 26px; height: 22px; vertical-align: -10px; margin-left: 2px; }
-
-  /* Gegenrichtung: dunkel lackiert, zeigt nach links — ein anderer Weg */
-  .schild--dunkel { margin-left: 0; padding: 10px 30px 10px 44px; flex-direction: row-reverse; text-align: right; color: var(--paper);
-    background: #1E4A33 url("/links/img/schild-blech.webp") 50% 50% / cover; background-blend-mode: luminosity;
-    clip-path: polygon(24px 0, 100% 0, 100% 100%, 24px 100%, 0 50%);
-    transform: rotateY(8deg) rotateZ(.5deg); transform-origin: 100% 50%;
-    filter: drop-shadow(0 0 .6px rgba(243,235,217,.45)) drop-shadow(0 2px 1px rgba(0,0,0,.6)) drop-shadow(0 12px 16px rgba(0,0,0,.45)); }
-  /* Dunkle Lackschicht über dem Blech als eigene Lage */
-  .schild--dunkel::before { background: linear-gradient(180deg, rgba(243,235,217,.16) 0, rgba(12,40,26,.82) 3px, rgba(8,30,19,.9) 100%); }
-  .schild--dunkel::after { left: auto; right: 14px; }
-  .schild--dunkel .schild__marke { padding-left: 0; padding-right: 12px; border-left: 0; border-right: 1.5px solid rgba(243,235,217,.3); color: var(--warm); }
-  .schild--dunkel:hover { transform: rotateY(2deg) rotateZ(.5deg) translateX(-6px); }
-
-  /* Saison-Schild (Markt-Radar; das Wichteln hängt seit 16.11. unten im normalen Lack): rot lackiertes Blech, Ränder wie eine Zuckerstange (matt, kein Glanz, gleiche Pfeilform) */
+  /* Saison-Schild (Markt-Radar): rot lackiertes Blech, Ränder wie eine Zuckerstange (matt, gleiche Pfeilform) */
   .schild--weihnacht { color: #fff8ee;
     background: repeating-linear-gradient(-45deg, #fff8ee 0 7px, #b3202e 7px 14px) top / 100% 6px no-repeat,
       repeating-linear-gradient(-45deg, #fff8ee 0 7px, #b3202e 7px 14px) bottom / 100% 6px no-repeat,
@@ -154,34 +55,6 @@
     background-blend-mode: normal, normal, multiply; }
   .schild--weihnacht::before { background: linear-gradient(180deg, rgba(255,240,230,.18) 0, rgba(120,10,20,.0) 8px, rgba(90,8,16,.25) 100%); }
   .schild--weihnacht .schild__marke { border-left-color: rgba(255,248,238,.5); color: #ffe7c2; }
-
-  .person img { --x: -50%; }
-  @media (prefers-reduced-motion: no-preference) {
-    .name { animation: auftauchen 1100ms var(--ease-lux) both; }
-    .person img { animation: auftauchen 1400ms var(--ease-lux) both; }
-    .pfahl > li { animation: einschwingen 900ms var(--ease-lux) both; animation-delay: calc(var(--i, 0) * 70ms + 250ms); }
-  }
-  @keyframes auftauchen { from { opacity: 0; transform: translate(var(--x, 0), 14px); } }
-  @keyframes einschwingen { from { opacity: 0; transform: translateX(-14px) rotateY(-40deg); } }
-
-  /* Gradient Flow wie auf der Startseite (Sebi 21.12.: „den Gradient Flow noch etwas mehr mit reinbringen“):
-     dieselben Ebenen und Tokens aus v3.css (.bg-wrap/.bg mit mesh-bg-dark + Radials, .bg2 im screen-Modus).
-     Das Grat-Foto läuft nach unten in den Flow aus statt in eine flache Fläche. Bewegung: einmal beim Ankommen
-     (4,2 s, unter 5 s), danach fährt er wie auf der Startseite mit dem Scrollen; reduced-motion = Standbild. */
-  .bg-wrap, .bg2-wrap { z-index: 0; } /* über dem Grund von body, unter .grat (gleiche Ebene, früher im DOM) */
-  .grat { -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0,0,0,.35) 66%, transparent 86%);
-          mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0,0,0,.35) 66%, transparent 86%); }
-  @media (prefers-reduced-motion: no-preference) {
-    .bg-wrap { animation: flow-an 4200ms var(--ease-lux) both; }
-    .bg2-wrap { animation: flow-an2 4200ms var(--ease-lux) both; }
-  }
-  @keyframes flow-an { from { transform: translateY(-9vh); } }
-  @keyframes flow-an2 { from { transform: translateY(7vh) rotate(-3deg); opacity: .4; } }
-
-  .fuss { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; font-size: 13px; }
-  .fuss a { color: var(--paper-faint); padding: 12px 2px; min-height: 44px; display: inline-flex; align-items: center; }
-  .fuss a:hover { color: var(--paper); }
-  .fuss a:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; border-radius: 4px; }
 </style>
 </head>
 <body>

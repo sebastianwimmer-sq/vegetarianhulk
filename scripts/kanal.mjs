@@ -431,11 +431,18 @@ function hrefDatei(href, von, wurzel) {
 }
 
 const RE_BILD = /\/[^"'()\s]+?\.(?:webp|jpe?g|png|avif)/g;
-/** Bilder, die beide Linkseiten zeigen (Favicons ausgenommen): die Konten sollen nicht über ein Foto zusammenhängen. */
+/** Bilder, die beide Linkseiten teilen dürfen: das gemeinsame Corporate Design (Sebi 22.12.2026: „ein corporate
+ *  design für beide accounts … bilder erstmal ähnlich bzw. gleich“): Porträt (auch im WH-Profilbild), Blech, Pfahl.
+ *  Alles andere bleibt getrennt, vor allem der Grat: die Hulk Hikes gehören nur zu @vegetarianhulk (Sebi 18.12.). */
+const GETEILT_ERLAUBT = ['/links/img/sebi-freigestellt.webp', '/links/img/schild-blech.webp', '/links/img/pfahl-zink.webp'];
+/** Bilder aus zwei Seiten, die beide zeigen und die nicht zum gemeinsamen Design gehören (Favicons ausgenommen). */
+export function geteilteBilder(gruenHtml, rotHtml) {
+  const bilder = (html) => new Set((html.match(RE_BILD) || []).filter((b) => !/favicon|apple-touch/.test(b) && !GETEILT_ERLAUBT.includes(b)));
+  const g = bilder(gruenHtml);
+  return [...bilder(rotHtml)].filter((b) => g.has(b));
+}
 export function gemeinsameBilder(wurzel = WURZEL, gruen = 'links/index.html', rot = 'codes-links/index.html') {
-  const bilder = (rel) => new Set((readFileSync(join(wurzel, rel), 'utf8').match(RE_BILD) || []).filter((b) => !/favicon|apple-touch/.test(b)));
-  const g = bilder(gruen);
-  return [...bilder(rot)].filter((b) => g.has(b));
+  return geteilteBilder(readFileSync(join(wurzel, gruen), 'utf8'), readFileSync(join(wurzel, rot), 'utf8'));
 }
 
 /** Tor: rote Ziele, die von `start` aus in `tiefe` Klicks erreichbar sind (Impressum/Datenschutz sind Wege, keine Funde). */
@@ -591,6 +598,8 @@ function selbsttest() {
     fall('IG_ROT im Skript', schalterSetzen("var IG_ROT = 'x';", true, 'workinghulk') === "var IG_ROT = 'workinghulk';"),
     fall('Grün trägt VH, Rot den Kanal', sollKonto('touren/index.html') === GRUEN_KONTO && sollKonto('codes-links/index.html') === KANAL.handle && sollKonto('codes/partners.js') === KANAL.handle),
     ...zweiKlickFaelle(fall),
+    fall('Tor: Grat auf beiden Linkseiten rot', geteilteBilder('url("/links/img/grat-sonnenaufgang.webp")', '<img src="/links/img/grat-sonnenaufgang.webp">').length === 1),
+    fall('Tor: Porträt und Blech geteilt grün (ein Design)', geteilteBilder('<img src="/links/img/sebi-freigestellt.webp?v=1"> url("/links/img/schild-blech.webp")', '<img src="/links/img/sebi-freigestellt.webp?v=1"> url("/links/img/schild-blech.webp")').length === 0),
     fall('Rotfarbe: Smaragd wird Rot, Gold wird Glut, Creme und Schwarz bleiben, zweimal = einmal', (() => {
       const a = rotFarbe('#50C878 rgba(126,208,155,0.4) #E4B824 #F3EBD9 rgba(0,0,0,0.7)');
       const [g, gr, go, cr, sw] = a.split(' ').length === 5 ? a.split(' ') : [];
