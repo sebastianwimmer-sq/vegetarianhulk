@@ -18,7 +18,23 @@ const WURZEL = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const BILDER = process.argv.includes('--bilder') ? join(tmpdir(), 'radar-bilder') : null;
 if (BILDER) mkdirSync(BILDER, { recursive: true });
 const maerkte = JSON.parse(readFileSync(join(WURZEL, 'weihnachtsmarkt/daten/maerkte.json'), 'utf8'));
-const PLZ = '84489';                      // Burghausen: dort kennen wir Maerkte in jedem Umkreis
+const plzListe = JSON.parse(readFileSync(join(WURZEL, 'weihnachtsmarkt/daten/plz.json'), 'utf8'));
+/* Postleitzahl fuer die Suche: Burghausen, solange dort Maerkte laufen; sonst die mit den meisten offenen Maerkten im
+   Umkreis von 25 km. 22.12.2026: um 84489 waren alle Maerkte mit Termin vorbei, die Seite blendet sie (richtig) aus,
+   die Suche fand nichts und das Tor brach mit Timeout ab (nicht gemessen, rot). Gewaehlt wird nach denselben Regeln
+   wie die Seite: bestaetigte Maerkte nur mit einem Termin ab heute, dieselbe Entfernungsformel. */
+export function waehlePlz(liste, plz, heute, wunsch = '84489') {
+  const h = heute.toISOString().slice(0, 10), r = Math.PI / 180;
+  const sichtbar = liste.filter((m) => m.status === 'bestaetigt' && (m.termine || []).some((x) => x[1] >= h));
+  const km = (a, b) => 12742 * Math.asin(Math.sqrt(Math.sin((b.lat * r - a[0] * r) / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b.lat * r) * Math.sin((b.lon - a[1]) * r / 2) ** 2));
+  const zaehle = (ort) => { const d = sichtbar.map((m) => km(ort, m)); return [10, 25, 100].map((g) => d.filter((x) => x <= g).length); };
+  const taugt = ([z10, z25, z100]) => z25 >= 1 && z100 > z10;
+  if (plz[wunsch] && taugt(zaehle(plz[wunsch]))) return wunsch;
+  let beste = null, bestZahl = 0;
+  for (const [k, ort] of Object.entries(plz).sort()) { const z = zaehle(ort); if (taugt(z) && z[1] > bestZahl) { beste = k; bestZahl = z[1]; } }
+  return beste;
+}
+const PLZ = waehlePlz(maerkte, plzListe, new Date());
 const befunde = [];
 const pruef = (ok, text) => { if (!ok) befunde.push(text); };
 
@@ -175,6 +191,8 @@ async function ablauf(browser, kontext, pfad, name, sprache) {
 }
 
 pruef(maerkte.length > 300, `nicht gemessen: nur ${maerkte.length} Märkte in den Daten`);
+if (!PLZ) { console.log('ROT  nicht gemessen: keine Postleitzahl mit offenem Markt im Umkreis, die Saison ist in den Daten vorbei'); process.exit(1); }
+console.log(`Suche mit Postleitzahl ${PLZ}`);
 const chrom = await chromium.launch(), safari = await webkit.launch();
 try {
   await ablauf(chrom, { viewport: { width: 1280, height: 900 } }, '/weihnachtsmarkt/', 'desktop-de', 'de');
