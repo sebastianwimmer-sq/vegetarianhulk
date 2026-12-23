@@ -248,6 +248,13 @@ def auftakt(raus, heute):
             for _, _, _, m in wahl[:AUFTAKT_MAX]]
 
 
+def saison_ende(raus):
+    """Letzter Markttag laut Quelle (ISO) über alle bestätigten Märkte, sonst None. Daran schaltet die Seite
+    in die Pause „Im November wieder da“ und nimmt saison-schilder.py den Wegweiser mit data-bis="radar" ab."""
+    tage = [str(r[1]) for m in raus if m.get('status') == 'bestaetigt' for r in (m.get('termine') or [])]
+    return max(tage) if tage else None
+
+
 def zaehle(maerkte, feld):
     """Je Wert: [bestaetigt, gesamt]."""
     aus = {}
@@ -286,6 +293,7 @@ def main():
         'je_land': zaehle(raus, 'land'),
         'bayern_je_bezirk': zaehle([m for m in raus if m.get('land') == 'Bayern'], 'bezirk'),
         'plz': len(plz),
+        'saison_ende': saison_ende(raus),
         'vermerke': [quellen.VERMERKE[k] for k in ('osm', 'dzt', 'essen')],
     }
     ZIEL.mkdir(parents=True, exist_ok=True)

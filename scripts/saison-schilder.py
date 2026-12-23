@@ -6,11 +6,15 @@ Sebi 16.11.2026: das Wichteln soll sich „anfang dezember“ selbst archivieren
 `data-bis="JJJJ-MM-TT"` am <li> hängt bis einschließlich dieses Tages; danach nimmt der tägliche
 Lauf (.github/workflows/saison-schilder.yml) die Zeile heraus und zählt die Reihenfolge (--i) neu.
 Zurück geht es per Commit: die Zeile wieder einsetzen, neues Datum.
+`data-bis="radar"` (Sebi 23.12.2026, „Im November wieder da“): das Datum kommt aus der Quelle, dem letzten
+Markttag laut weihnachtsmarkt/daten/stand.json › saison_ende. Fehlt es dort, bleibt das Schild und der Lauf
+endet rot (nicht gemessen).
 
     python3 scripts/saison-schilder.py                 # abnehmen, was abgelaufen ist
     python3 scripts/saison-schilder.py --heute=2026-12-07
     python3 scripts/saison-schilder.py --selbsttest    # abgelaufen geht, gültig bleibt, Zählung stimmt
 """
+import json
 import re
 import sys
 from datetime import date
@@ -18,27 +22,45 @@ from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parents[1]
 SEITEN = ('links/index.html', 'index.html', 'en/index.html')
-ZEILE = re.compile(r'^[ \t]*<li\b[^>]*\bdata-bis="(\d{4}-\d{2}-\d{2})"[^>]*>.*?</li>[ \t]*\n', re.M | re.S)
+ZEILE = re.compile(r'^[ \t]*<li\b[^>]*\bdata-bis="(\d{4}-\d{2}-\d{2}|radar)"[^>]*>.*?</li>[ \t]*\n', re.M | re.S)
 # Gabelung der Startseite: ein Schild je Zeile, das Datum steht am Link selbst.
-GABEL = re.compile(r'^[ \t]*<a\b[^>]*\bclass="gab-schild[^"]*"[^>]*\bdata-bis="(\d{4}-\d{2}-\d{2})"[^>]*>([^<]*)</a>[ \t]*\n', re.M)
+GABEL = re.compile(r'^[ \t]*<a\b[^>]*\bclass="gab-schild[^"]*"[^>]*\bdata-bis="(\d{4}-\d{2}-\d{2}|radar)"[^>]*>([^<]*)</a>[ \t]*\n', re.M)
+STAND = WURZEL / 'weihnachtsmarkt/daten/stand.json'
 ZAEHLER = re.compile(r'(<li\b[^>]*style="--i:)\d+(")')
 
 
-def abnehmen(html, heute):
-    """Gibt (neues HTML, Liste der abgenommenen Ziele) zurück. Unveränderlich: html bleibt, wie es ist."""
+def radar_ende_lesen(datei=STAND):
+    """Letzter Markttag laut Quelle oder None, wenn die Datei oder das Feld fehlt."""
+    try:
+        wert = json.loads(datei.read_text(encoding='utf-8')).get('saison_ende')
+    except (OSError, ValueError):
+        return None
+    return date.fromisoformat(wert) if wert else None
+
+
+def abnehmen(html, heute, radar_ende=None):
+    """Gibt (neues HTML, Liste der abgenommenen Ziele) zurück. Unveränderlich: html bleibt, wie es ist.
+    ValueError, wenn ein Schild data-bis="radar" trägt und die Quelle kein Datum hat (nicht gemessen)."""
     weg = []
 
+    def bis(wert):
+        if wert != 'radar':
+            return date.fromisoformat(wert)
+        if radar_ende is None:
+            raise ValueError('data-bis="radar", aber stand.json nennt kein saison_ende')
+        return radar_ende
+
     def pruefe(m):
-        if date.fromisoformat(m.group(1)) >= heute:
+        if bis(m.group(1)) >= heute:
             return m.group(0)
         ziel = re.search(r'schild__ziel">([^<]*)<', m.group(0))
-        weg.append(f'{ziel.group(1) if ziel else "?"} (bis {m.group(1)})')
+        weg.append(f'{ziel.group(1) if ziel else "?"} (bis {bis(m.group(1))})')
         return ''
 
     def pruefe_gabel(m):
-        if date.fromisoformat(m.group(1)) >= heute:
+        if bis(m.group(1)) >= heute:
             return m.group(0)
-        weg.append(f'{m.group(2).strip()} (bis {m.group(1)})')
+        weg.append(f'{m.group(2).strip()} (bis {bis(m.group(1))})')
         return ''
 
     neu = GABEL.sub(pruefe_gabel, ZEILE.sub(pruefe, html))
@@ -79,6 +101,20 @@ def selbsttest():
                and neu.count('\n') == gabel.count('\n') - (0 if soll_da else 1))
         print(('GRÜN ' if gut else 'ROT  ') + name + ('' if gut else f' → ab {weg}'))
         rot += not gut
+    # data-bis="radar": das Datum kommt aus der Quelle (stand.json › saison_ende), nicht von Hand
+    radar = gabel.replace('data-bis="2027-01-06"', 'data-bis="radar"')
+    for name, heute, soll_da in [('Radar-Schild, letzter Markttag laut Quelle: hängt', date(2027, 1, 10), True),
+                                 ('Radar-Schild, Tag danach: ab', date(2027, 1, 11), False)]:
+        neu, weg = abnehmen(radar, heute, radar_ende=date(2027, 1, 10))
+        gut = ('/weihnachtsmarkt/' in neu) == soll_da and '>Newsletter<' in neu and bool(weg) != soll_da
+        print(('GRÜN ' if gut else 'ROT  ') + name + ('' if gut else f' → ab {weg}'))
+        rot += not gut
+    try:
+        abnehmen(radar, date(2027, 1, 11), radar_ende=None)
+        print('ROT  Radar-Schild ohne Datum in der Quelle: still behalten statt „nicht gemessen“')
+        rot += 1
+    except ValueError as e:
+        print(f'GRÜN Radar-Schild ohne Datum in der Quelle: nicht gemessen ({e})')
     return 1 if rot else 0
 
 
@@ -86,10 +122,14 @@ def main():
     if '--selbsttest' in sys.argv:
         return selbsttest()
     heute = next((date.fromisoformat(a.split('=', 1)[1]) for a in sys.argv[1:] if a.startswith('--heute=')), date.today())
-    alle = []
+    alle, radar_ende = [], radar_ende_lesen()
     for name in SEITEN:
         seite = WURZEL / name
-        neu, weg = abnehmen(seite.read_text(encoding='utf-8'), heute)
+        try:
+            neu, weg = abnehmen(seite.read_text(encoding='utf-8'), heute, radar_ende)
+        except ValueError as e:
+            print(f'ROT  {name}: nicht gemessen, {e}')
+            return 1
         if weg:
             seite.write_text(neu, encoding='utf-8')
             alle += [f'{name}: {w}' for w in weg]

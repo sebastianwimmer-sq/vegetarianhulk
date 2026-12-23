@@ -122,3 +122,16 @@ class Programmpunkte(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class SaisonEnde(unittest.TestCase):
+    """Der letzte Markttag laut Quelle: daran schaltet die Seite in die Pause und nimmt der Wegweiser sein Schild ab."""
+
+    def test_letzter_tag_der_bestaetigten_maerkte(self):
+        raus = [{'status': 'bestaetigt', 'termine': [['2026-11-27', '2026-12-23'], ['2026-12-27', '2027-01-06']]},
+                {'status': 'bestaetigt', 'termine': [['2026-11-20', '2027-01-10']]},
+                {'status': 'offen', 'termine': [['2026-11-20', '2027-02-01']]}]   # ohne bestätigten Termin zählt nicht
+        self.assertEqual(bauen.saison_ende(raus), '2027-01-10')
+
+    def test_ohne_bestaetigten_termin_kein_datum(self):
+        self.assertIsNone(bauen.saison_ende([{'status': 'offen', 'termine': [['2026-11-20', '2026-12-24']]}]))

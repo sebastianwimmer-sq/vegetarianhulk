@@ -35,6 +35,12 @@
     ohneTermin: function (n) { return n === 1 ? '1 more market without a confirmed 2026 date' : n + ' more markets without a confirmed 2026 date'; },
     stand: function (s) { return zahl(s.maerkte) + ' markets in Germany and just across the Austrian border, ' + zahl(s.bestaetigt) + ' with a confirmed 2026 date. Last update ' + datumLang(s.gebaut) + '. Dates as stated by the sources, without guarantee. Location data © OpenStreetMap contributors. Dates: open data of the German tourism boards via the German National Tourist Board, City of Essen, and the organisers’ pages.'; },
     vorbei: 'The season is over. The radar is back in November.',
+    /* nach dem letzten Markttag laut Quelle (stand.json › saison_ende): Ausblick, eine Handlung, Rückblick mit gemessenen Zahlen */
+    pauseKopf: 'The radar is back in November.', pauseUnter: 'With Christmas markets near you and their dates.',
+    pauseFrage: 'Shall I let you know when it starts?', pauseVersprechen: 'I will write as soon as the new dates are in. That is one or two emails a year.',
+    rbKopf: function (s) { return 'The radar, Christmas ' + s.jahr; },
+    rbText: function (s) { return zahl(s.maerkte) + ' markets in Germany and just across the Austrian border were on the radar, ' + zahl(s.bestaetigt) + ' of them with a confirmed ' + s.jahr + ' date. According to the sources, the last market was open until ' + datumLang(s.saison_ende) + '.'; },
+    rbQuelle: function (s) { return 'Last update ' + datumLang(s.gebaut) + '. Dates as stated by the sources, without guarantee. Location data © OpenStreetMap contributors. Dates: open data of the German tourism boards via the German National Tourist Board, City of Essen, and the organisers’ pages.'; },
     funkenAn: 'Pause snow', funkenAus: 'Resume snow',
     bescheid: { dabei: 'You are in. I will write when something happens on the radar.', 'anmeldung-abgelaufen': 'The link from the email has expired. Just sign up again.', 'anmeldung-fehler': 'Signing up did not work. Please try again or write to ' }, laeuft: 'Open now', ab: 'from ',
     arten: { christkindl: 'Christkindlmarkt', advent: 'Advent market', wald: 'Forest, mountain, castle', mittelalter: 'Medieval', nikolaus: 'St Nicholas', kurz: 'One weekend', lang: 'All Advent' },
@@ -57,6 +63,11 @@
     ohneTermin: function (n) { return n === 1 ? '1 weiterer Markt ohne bestätigten Termin 2026' : n + ' weitere Märkte ohne bestätigten Termin 2026'; },
     stand: function (s) { return zahl(s.maerkte) + ' Märkte in Deutschland und im grenznahen Österreich, ' + zahl(s.bestaetigt) + ' mit bestätigtem Termin 2026. Stand ' + datumLang(s.gebaut) + '. Termine laut Quelle, ohne Gewähr. Ortsdaten © OpenStreetMap-Mitwirkende. Termine: offene Daten der Tourismusverbände über die Deutsche Zentrale für Tourismus, Stadt Essen und die Seiten der Veranstalter.'; },
     vorbei: 'Die Saison ist vorbei. Im November ist der Radar wieder da.',
+    pauseKopf: 'Im November ist der Radar wieder da.', pauseUnter: 'Mit Weihnachtsmärkten in deiner Nähe und ihren Terminen.',
+    pauseFrage: 'Soll ich dir Bescheid geben, wenn er startet?', pauseVersprechen: 'Ich schreibe dir, sobald die neuen Termine drin sind. Das sind ein bis zwei Mails im Jahr.',
+    rbKopf: function (s) { return 'Der Radar im Advent ' + s.jahr; },
+    rbText: function (s) { return zahl(s.maerkte) + ' Märkte in Deutschland und im grenznahen Österreich waren im Radar, ' + zahl(s.bestaetigt) + ' davon mit bestätigtem Termin ' + s.jahr + '. Der letzte Markt hatte laut Quelle bis ' + datumLang(s.saison_ende) + ' offen.'; },
+    rbQuelle: function (s) { return 'Stand ' + datumLang(s.gebaut) + '. Termine laut Quelle, ohne Gewähr. Ortsdaten © OpenStreetMap-Mitwirkende. Termine: offene Daten der Tourismusverbände über die Deutsche Zentrale für Tourismus, Stadt Essen und die Seiten der Veranstalter.'; },
     funkenAn: 'Schnee anhalten', funkenAus: 'Schnee weiter',
     bescheid: { dabei: 'Du bist dabei. Ich melde mich, wenn sich am Radar etwas tut.', 'anmeldung-abgelaufen': 'Der Link aus der Mail ist abgelaufen. Trag dich einfach nochmal ein.', 'anmeldung-fehler': 'Das Eintragen hat nicht geklappt. Versuch es nochmal oder schreib an ' }, laeuft: 'Jetzt offen', ab: 'ab ',
     arten: { christkindl: 'Christkindlmarkt', advent: 'Adventsmarkt', wald: 'Wald, Berg und Burg', mittelalter: 'Mittelalter', nikolaus: 'Nikolaus', kurz: 'Nur ein Wochenende', lang: 'Ganze Adventszeit' },
@@ -75,7 +86,7 @@
     arbeit = $('.wm-arbeit'), auftaktEl = $('.wm-auftakt'), aufListe = $('.wm-auf-liste'), spanneEl = $('.wm-spanne'), vertrauenEl = $('.wm-vertrauen'), rueck = $('.wm-rueck'), trefferEl = $('.wm-treffer'), reihe = $('.wm-reihe'), umschalt = $('.wm-umschalt');
   if (!seite || !form) return;
   var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var daten = null, laedt = null, zustand = { plz: '', km: 25, arten: [], tag: '', gezeigt: JE_SEITE, ort: null };
+  var daten = null, laedt = null, pausiert = false, zustand = { plz: '', km: 25, arten: [], tag: '', gezeigt: JE_SEITE, ort: null };
 
   /* Adressen kommen aus fremden Daten: nur http(s) wird ein Link, alles andere bleibt Text. */
   function sicher(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
@@ -274,7 +285,7 @@
       .filter(Boolean).sort(function (a, b) { return a.offen === b.offen ? (a.r[0] < b.r[0] ? -1 : a.r[0] > b.r[0] ? 1 : 0) : (a.offen ? 1 : -1); });
     /* erst, was als Nächstes öffnet, dann, was schon läuft: so steht oben, worauf man sich freuen kann */
     wahl = wahl.filter(function (w) { return !w.offen; }).slice(0, AUFTAKT_ZEILEN - 2).concat(wahl.filter(function (w) { return w.offen; }).slice(0, 2)).slice(0, AUFTAKT_ZEILEN);
-    if (!wahl.length || zustand.ort) return;
+    if (!wahl.length || zustand.ort || pausiert) return;
     wahl.forEach(function (w) {
       var b = el('button', 'wm-auf'), wann = el('span', 'wm-auf-wann'); b.type = 'button';
       if (w.offen) { var jetzt = el('span', 'wm-heute'); jetzt.innerHTML = ZIMTSTERN; jetzt.append(T.laeuft); wann.append(el('i', '', T.bis.trim() + ' ' + kurz(tag(w.r[1]))), jetzt); }
@@ -294,7 +305,23 @@
       if (zustand.ort) { zustand.gezeigt = JE_SEITE; zeichne(true); }
     });
   });
-  fetch(DATEN + 'stand.json').then(function (a) { return a.ok ? a.json() : null; }).then(function (s) { if (s) vertrauenEl.textContent = T.vertrauen(s); }).catch(function () { /* die Zeile bleibt leer, die Suche geht trotzdem */ });
+  /* Nach dem letzten Markttag laut Quelle schaltet die Seite von selbst in die Pause: kein Suchfeld mehr, oben „Bescheid geben“,
+     darunter der Rückblick mit den Zahlen aus stand.json. Kommen im Herbst neue Termine, rückt saison_ende nach vorn und die Suche ist wieder da. */
+  function nachSaison(s) { return !!(s && s.saison_ende && iso(heute()) > s.saison_ende); }
+  function zeigePause(s) {
+    pausiert = true; seite.classList.add('wm-pause');
+    [form, vertrauenEl, auftaktEl, arbeit, rueck].forEach(function (x) { x.hidden = true; });
+    $('.wm-kopf h1').textContent = T.pauseKopf; $('.wm-kopf p').textContent = T.pauseUnter;
+    $('.wm-bescheid h2').textContent = T.pauseFrage; $('.wm-bescheid > p:not(.wm-bescheid-stand)').textContent = T.pauseVersprechen;
+    var blick = $('.wm-rueckblick');
+    $('h2', blick).textContent = T.rbKopf(s); $('.wm-rb-text', blick).textContent = T.rbText(s); $('.wm-rb-quelle', blick).textContent = T.rbQuelle(s);
+    blick.hidden = false;
+  }
+  var standDa = fetch(DATEN + 'stand.json').then(function (a) { return a.ok ? a.json() : null; }).catch(function () { return null; });
+  standDa.then(function (s) {
+    if (nachSaison(s)) zeigePause(s);
+    else if (s) vertrauenEl.textContent = T.vertrauen(s);   /* ohne stand.json bleibt die Zeile leer, die Suche geht trotzdem */
+  });
   /* Rückkehr aus der Bestätigungsmail der Radar-Anmeldung: der Worker schickt auf #dabei, #anmeldung-abgelaufen oder #anmeldung-fehler */
   (function () {
     var art = location.hash.slice(1), text = T.bescheid[art], stand = $('.wm-bescheid-stand');
@@ -306,11 +333,12 @@
 
   /* alte geteilte Adressen trugen ?plz=…: weiter lesen, nach der Suche steht sie hinter dem # */
   var start = new URLSearchParams(location.hash.length > 1 ? location.hash.slice(1) : location.search), startPlz = (start.get('plz') || '').replace(/\D/g, '');
-  if (startPlz.length === 5) {
+  if (startPlz.length === 5) standDa.then(function () {
+    if (pausiert) return;                          /* eine alte geteilte Suche nach der Saison: die Pause bleibt stehen */
     eingabe.value = startPlz;
     var startKm = document.querySelector('#wm-umkreis .wm-wahl[data-km="' + (+start.get('km') || 25) + '"]'); if (startKm) startKm.click();
     suche(false);
-  }
+  });
 
   /* ── Rückmeldung: erst nach der Suche sichtbar, Quittung erst nach Antwort des Servers ── */
   (function () {

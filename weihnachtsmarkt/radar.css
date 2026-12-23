@@ -41,7 +41,7 @@ html:has(.wm-seite) { background: #0a1226; }
 @media (hover: hover) { .wm-halt:hover { color: var(--wm-zucker); border-color: rgba(255,246,230,.45); } }
 
 /* ── Suche: das eine Stück Goldfolie ── */
-.wm-such { position: relative; z-index: 4; margin-top: -78px; padding: 18px 18px 20px; border-radius: 20px; border: 1px solid transparent;
+.wm-such, .wm-pause .wm-bescheid { position: relative; z-index: 4; margin-top: -78px; padding: 18px 18px 20px; border-radius: 20px; border: 1px solid transparent;
   background: linear-gradient(180deg, #6a141c, var(--wm-wein-tief)) padding-box, var(--wm-folie) border-box;
   box-shadow: 0 1px 0 rgba(255,220,160,.14) inset, 0 2px 4px rgba(0,0,0,.5), 0 18px 40px rgba(0,0,0,.55), 0 0 70px rgba(255,140,50,.12); }
 .wm-such label { display: block; font-weight: 600; font-size: 17px; margin-bottom: 10px; }
@@ -248,6 +248,21 @@ html:has(.wm-seite) { background: #0a1226; }
 .wm-bescheid .wm-bescheid-stand.wm-warn { color: var(--wm-zucker); background: rgba(0,0,0,.3); box-shadow: inset 0 0 0 1px var(--wm-linie-stark); }
 .wm-brief { padding: 20px 18px; border-radius: 8px; background: linear-gradient(175deg, #f8f1e0, #ebe0c6); box-shadow: 0 1px 1px rgba(0,0,0,.3), 0 4px 8px rgba(0,0,0,.3), 0 18px 34px rgba(0,0,0,.4), 0 0 60px rgba(255,170,80,.08); }
 
+/* ── Nach der Saison (Sebi 23.12.2026, „Im November wieder da“): kein Suchfeld mehr, der Brief „Bescheid geben“ rückt
+   in die Goldfolie an die Stelle der Suche, darunter der Rückblick mit den Zahlen aus stand.json. Schmal ist die Szene
+   kürzer, der Halte-Knopf steht oben rechts unter der Sprache, und der Satz zum Versprechen steht nur in der Einwilligung:
+   so liegt das Mailfeld am kleinen iPhone über dem Falz, ohne dass die Karte Kopf oder Unterzeile verdeckt. ── */
+.wm-pause .wm-szene { height: clamp(396px, 62svh, 560px); }
+.wm-pause .wm-kopf { padding-top: 112px; }
+.wm-pause .wm-halt { top: 60px; bottom: auto; left: auto; right: max(var(--wm-rand), calc((100% - var(--wm-breite)) / 2)); }
+.wm-pause .wm-bescheid { max-width: none; color: var(--wm-zucker); }
+.wm-pause .wm-bescheid h2 { margin-bottom: 16px; font-size: 24px; }
+.wm-pause .wm-bescheid > p:not(.wm-bescheid-stand) { display: none; }
+.wm-rueckblick { margin-top: 56px; padding-top: 30px; border-top: 1px solid var(--wm-linie); max-width: 62ch; }
+.wm-rueckblick h2 { margin: 0 0 10px; font: 700 26px/1.2 'Playfair Display', Georgia, serif; text-wrap: balance; }
+.wm-rb-text { margin: 0 0 14px; font-size: 17px; line-height: 1.55; color: var(--wm-zucker); font-variant-numeric: tabular-nums; text-wrap: pretty; }
+.wm-rb-quelle { margin: 0; font-size: 15px; line-height: 1.45; color: var(--wm-zucker-leise); }
+
 /* ── Der Tisch: Schluss ── */
 .wm-tisch { position: relative; margin-top: 64px; overflow: clip; background-color: #0a1226; }
 .wm-tisch > img { position: absolute; inset: 0 0 auto 0; width: 100%; height: 320px; object-fit: cover; object-position: 40% 60%; }
@@ -273,6 +288,13 @@ html:has(.wm-seite) { background: #0a1226; }
   .wm-kopf p { font-size: 20px; }
   .wm-halt { left: auto; right: max(var(--wm-rand), calc((100% - var(--wm-breite)) / 2)); bottom: auto; top: 172px; }
   .wm-such { width: min(100%, 520px); margin-top: -96px; padding: 22px 22px 24px; }
+  .wm-pause .wm-szene { height: clamp(460px, 62svh, 600px); }
+  .wm-pause .wm-bescheid { width: min(100%, 560px); margin-top: -96px; padding: 22px 22px 24px; }
+  .wm-pause .wm-kopf { padding-top: 172px; }
+  .wm-pause .wm-halt { top: 172px; }
+  .wm-pause .wm-bescheid h2 { margin-bottom: 10px; font-size: 26px; }
+  .wm-pause .wm-bescheid > p:not(.wm-bescheid-stand) { display: block; margin-bottom: 16px; font-size: 16px; }
+  .wm-rueckblick { margin-top: 72px; }
   .wm-auftakt { max-width: 760px; margin-top: 56px; }
   .wm-auf { padding: 14px 24px; } .wm-auf b { font-size: 21px; }
   .wm-vertrauen { margin-top: 16px; }

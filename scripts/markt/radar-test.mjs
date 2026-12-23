@@ -5,6 +5,11 @@
  *
  * Gemessen wird, was ein Mensch sieht: Karten nach der Suche, Wirkung der Filter, der Radarschirm mit seinen Lichtern,
  * Fehlermeldung bei falscher Postleitzahl, Quittung der Rueckmeldung erst nach Server-OK.
+ *
+ * Zwei Tage mit fester Uhr im Browser (Sebi 23.12.2026, „Im November wieder da“): VOR ist der Tag mit den meisten
+ * offenen Maerkten laut Daten, dort laeuft der volle Suchweg; NACH ist der Tag nach dem letzten Markttag laut Quelle
+ * (stand.json › saison_ende), dort zeigt die Seite vor jeder Suche die Pause mit Rueckblick und „Bescheid geben“.
+ * So misst das Tor beide Zustaende an jedem Tag des Jahres, statt nach der Saison rot zu stehen.
  */
 import { pruefserver } from '../pruefserver.mjs';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -19,6 +24,20 @@ const BILDER = process.argv.includes('--bilder') ? join(tmpdir(), 'radar-bilder'
 if (BILDER) mkdirSync(BILDER, { recursive: true });
 const maerkte = JSON.parse(readFileSync(join(WURZEL, 'weihnachtsmarkt/daten/maerkte.json'), 'utf8'));
 const plzListe = JSON.parse(readFileSync(join(WURZEL, 'weihnachtsmarkt/daten/plz.json'), 'utf8'));
+const stand = JSON.parse(readFileSync(join(WURZEL, 'weihnachtsmarkt/daten/stand.json'), 'utf8'));
+/* Tag mit den meisten offenen bestaetigten Maerkten (Termine laut Quelle) und der Tag nach dem letzten Markttag */
+export function stichtage(liste, ende) {
+  const zahl = {};
+  for (const m of liste) if (m.status === 'bestaetigt') for (const [a, b] of m.termine || []) {
+    for (let d = new Date(`${a}T12:00:00Z`); d.toISOString().slice(0, 10) <= b; d.setUTCDate(d.getUTCDate() + 1)) { const k = d.toISOString().slice(0, 10); zahl[k] = (zahl[k] || 0) + 1; }
+  }
+  const vor = Object.keys(zahl).sort((x, y) => zahl[y] - zahl[x] || (x < y ? -1 : 1))[0] || null;
+  if (!ende) return { vor, nach: null };
+  const n = new Date(`${ende}T12:00:00Z`); n.setUTCDate(n.getUTCDate() + 1);
+  return { vor, nach: n.toISOString().slice(0, 10) };
+}
+const { vor: VOR, nach: NACH } = stichtage(maerkte, stand.saison_ende);
+const uhr = (tag) => new Date(`${tag}T12:00:00`);
 /* Postleitzahl fuer die Suche: Burghausen, solange dort Maerkte laufen; sonst die mit den meisten offenen Maerkten im
    Umkreis von 25 km. 22.12.2026: um 84489 waren alle Maerkte mit Termin vorbei, die Seite blendet sie (richtig) aus,
    die Suche fand nichts und das Tor brach mit Timeout ab (nicht gemessen, rot). Gewaehlt wird nach denselben Regeln
@@ -34,7 +53,7 @@ export function waehlePlz(liste, plz, heute, wunsch = '84489') {
   for (const [k, ort] of Object.entries(plz).sort()) { const z = zaehle(ort); if (taugt(z) && z[1] > bestZahl) { beste = k; bestZahl = z[1]; } }
   return beste;
 }
-const PLZ = waehlePlz(maerkte, plzListe, new Date());
+const PLZ = VOR ? waehlePlz(maerkte, plzListe, new Date(`${VOR}T12:00:00Z`)) : null;
 const befunde = [];
 const pruef = (ok, text) => { if (!ok) befunde.push(text); };
 
@@ -43,6 +62,7 @@ const karten = (s) => s.locator('.wm-karte').count();
 
 async function ablauf(browser, kontext, pfad, name, sprache) {
   const k = await browser.newContext(kontext);
+  await k.clock.setFixedTime(uhr(VOR));
   const s = await k.newPage();
   const fehler = [];
   let quittung = { status: 200, body: '{"ok":true}' };
@@ -61,6 +81,7 @@ async function ablauf(browser, kontext, pfad, name, sprache) {
   pruef(knopf && knopf.y + knopf.height <= s.viewportSize().height, `${name}: „Suchen“ liegt unter dem Falz (${Math.round(knopf?.y ?? -1)} px bei ${s.viewportSize().height})`);
   pruef(await s.locator('.wm-rueck').isHidden(), `${name}: Rückmeldung ist vor der Suche sichtbar`);
   pruef(await s.locator('.wm-arbeit').isHidden(), `${name}: Filter und Treffer sind vor der Suche sichtbar`);
+  pruef(await s.locator('.wm-rueckblick').isHidden(), `${name}: Rückblick der Pause steht mitten in der Saison (${VOR}) da`);
   await s.waitForFunction(() => /\d/.test(document.querySelector('.wm-vertrauen').textContent), null, { timeout: 5000 }).catch(() => pruef(false, `${name}: Zeile unter der Suche nennt keine Zahl`));
 
   // Vor der Suche ist die Seite nicht leer: bis zu sechs Märkte mit Termin, die offen sind oder bald öffnen
@@ -101,7 +122,8 @@ async function ablauf(browser, kontext, pfad, name, sprache) {
   if (!lage.breit) pruef(lage.liste.top - lage.zahl.top <= 440, `${name}: erste Trefferzeile liegt ${Math.round(lage.liste.top - lage.zahl.top)} px unter dem Ergebnis-Kopf (höchstens 440)`);
   // Kalender: der erste Tag steht breit in der Spalte seines Wochentags (Montag = 1)
   const spalte = await s.evaluate(() => { const t = document.querySelectorAll('.wm-tag')[1], k = document.querySelectorAll('.wm-kalkopf'); const m = t.getBoundingClientRect(); return [...k].findIndex((e) => { const r = e.getBoundingClientRect(); return r.width && Math.abs((r.left + r.right) / 2 - (m.left + m.right) / 2) < 3; }) + 1; });
-  if (lage.breit) pruef(spalte === (new Date().getDay() + 6) % 7 + 1, `${name}: erster Kalendertag steht in Spalte ${spalte}, heute wäre ${(new Date().getDay() + 6) % 7 + 1}`);
+  const wtag = (uhr(VOR).getDay() + 6) % 7 + 1;
+  if (lage.breit) pruef(spalte === wtag, `${name}: erster Kalendertag steht in Spalte ${spalte}, am ${VOR} wäre ${wtag}`);
   // Trefferfläche der Wege reicht fürs Tippen
   const weg = await s.locator('.wm-karte .wm-wege a').first().boundingBox();
   pruef(weg && weg.height >= 44, `${name}: „Karte“ ist nur ${Math.round(weg?.height ?? 0)} px hoch`);
@@ -134,8 +156,10 @@ async function ablauf(browser, kontext, pfad, name, sprache) {
   const ersteKarte = await s.locator('.wm-karte h3').first().evaluate((e) => e.textContent);
   pruef(sch.name === ersteKarte, `${name}: der Schirm beginnt nicht beim nächsten Markt der Liste („${sch.name}“ statt „${ersteKarte}“)`);
   if (sch.lichter > 1) {
-    await s.click('.wm-z-weiter');
-    pruef((await schirm()).name !== sch.name || sch.lichter === 2, `${name}: „weiter“ wechselt den Markt auf dem Zettel nicht`);
+    // der Zettel beginnt beim nächsten Markt MIT Termin; liegt der ganz außen, ist „weiter“ zu Recht aus und „näher“ geht
+    const pfeil = (await s.locator('.wm-z-weiter').isDisabled()) ? '.wm-z-vor' : '.wm-z-weiter';
+    await s.click(pfeil);
+    pruef((await schirm()).name !== sch.name, `${name}: der Pfeil (${pfeil === '.wm-z-vor' ? 'näher' : 'weiter'}) wechselt den Markt auf dem Zettel nicht`);
     // das oberste warme Licht ist der nächste Markt mit Termin: ein Tipp darauf holt ihn zurück auf den Zettel
     const oben = s.locator('.wm-licht--warm').last();
     await oben.locator('.wm-s-kern').click({ force: true });
@@ -190,16 +214,75 @@ async function ablauf(browser, kontext, pfad, name, sprache) {
   await k.close();
 }
 
+/* Nach dem letzten Markttag: die Seite sagt vor jeder Suche, was im November kommt, und hat eine Handlung */
+async function pause(browser, kontext, pfad, name, sprache) {
+  const k = await browser.newContext(kontext);
+  await k.clock.setFixedTime(uhr(NACH));
+  const s = await k.newPage();
+  const fehler = [];
+  s.on('pageerror', (e) => fehler.push(String(e)));
+  s.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) fehler.push(m.text()); });
+  s.on('response', (r) => { if (r.status() >= 400) fehler.push(`${r.status()} ${r.url()}`); });
+  s.on('requestfailed', (r) => { if (!/challenges\.cloudflare\.com/.test(r.url())) fehler.push(`nicht geladen ${r.url()}`); });
+  await s.route('**/challenges.cloudflare.com/**', (r) => r.abort());
+  await s.goto(basis + pfad);
+  pruef((await s.locator('html').getAttribute('lang')) === sprache, `${name}: Sprache der Seite ist nicht ${sprache}`);
+  const da = await s.waitForFunction(() => { const b = document.querySelector('.wm-rueckblick'); return b && !b.hidden && b.getBoundingClientRect().height > 0; }, null, { timeout: 8000 }).then(() => true, () => false);
+  pruef(da, `${name}: am ${NACH} (Tag nach dem letzten Markttag ${stand.saison_ende}) steht kein Rückblick da`);
+  if (!da) { await k.close(); return; }
+  await s.evaluate(() => document.getAnimations().forEach((a) => { if (a.effect?.getComputedTiming().iterations !== Infinity) a.finish(); }));
+  for (const [sel, was] of [['#wm-form', 'Suchfeld'], ['.wm-auftakt', 'Liste „offen und bald los“'], ['.wm-arbeit', 'Filter und Treffer'], ['.wm-rueck', 'Rückmeldung zur Suche']])
+    pruef(await s.locator(sel).isHidden(), `${name}: ${was} steht nach der Saison noch da`);
+  const zahlen = (n) => Number(n).toLocaleString(sprache === 'en' ? 'en-GB' : 'de-DE');
+  const blick = await s.locator('.wm-rueckblick').innerText();
+  for (const [wert, was] of [[zahlen(stand.maerkte), 'Zahl der Märkte'], [zahlen(stand.bestaetigt), 'Zahl mit bestätigtem Termin']])
+    pruef(blick.includes(wert), `${name}: Rückblick nennt die ${was} aus stand.json nicht (${wert})`);
+  pruef(/\d{4}/.test(blick) && blick.includes(String(+stand.saison_ende.slice(8, 10))), `${name}: Rückblick nennt den letzten Markttag laut Quelle nicht (${stand.saison_ende})`);
+  pruef(/November/.test(await s.locator('.wm-kopf').innerText()), `${name}: Kopf der Seite sagt nicht, was im November kommt`);
+  // die eine Handlung: Mailfeld „Bescheid geben“ über dem Falz, ohne zu scrollen
+  const feld = await s.locator('vh-newsletter-form').evaluate((e) => { const i = e.shadowRoot?.querySelector('input[type="email"]'); if (!i) return null; const r = i.getBoundingClientRect(); return { unten: r.bottom, h: r.height }; });
+  const hoch = s.viewportSize().height;
+  pruef(feld && feld.h >= 44 && feld.unten <= hoch, `${name}: Mailfeld „Bescheid geben“ liegt nicht über dem Falz (unten ${Math.round(feld?.unten ?? -1)} px bei ${hoch}, Höhe ${Math.round(feld?.h ?? 0)})`);
+  // nichts verdeckt den Kopf: die Karte beginnt unter der Unterzeile, der Halte-Knopf schneidet keine Textzeile
+  const kopf = await s.evaluate(() => {
+    const box = (b) => ({ l: b.left, r: b.right, o: b.top, u: b.bottom });
+    const zeilen = (q) => { const g = document.createRange(); g.selectNodeContents(document.querySelector(q)); return [...g.getClientRects()].map(box); };
+    const r = (q) => { const e = document.querySelector(q); return e && e.getClientRects().length ? box(e.getBoundingClientRect()) : null; };
+    return { text: [...zeilen('.wm-kopf h1'), ...zeilen('.wm-kopf p')], halt: r('.wm-halt'), karte: r('.wm-bescheid') };
+  });
+  const schneidet = (a, b) => a && b && a.l < b.r && b.l < a.r && a.o < b.u && b.o < a.u;
+  const textUnten = Math.max(...kopf.text.map((z) => z.u));
+  pruef(kopf.text.length && textUnten <= kopf.karte.o, `${name}: die Karte „Bescheid geben“ verdeckt Titel oder Unterzeile (Text bis ${Math.round(textUnten)} px, Karte ab ${Math.round(kopf.karte.o)})`);
+  pruef(!kopf.text.some((z) => schneidet(z, kopf.halt)), `${name}: der Halte-Knopf liegt auf Titel oder Unterzeile`);
+  const reihe = await s.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect().top; return { bescheid: r('.wm-bescheid'), blick: r('.wm-rueckblick') }; });
+  pruef(reihe.bescheid < reihe.blick, `${name}: Rückblick steht vor „Bescheid geben“ (${Math.round(reihe.blick)} vor ${Math.round(reihe.bescheid)})`);
+  if (BILDER) await s.screenshot({ path: join(BILDER, `${name}-pause.png`), fullPage: true });
+  // eine alte geteilte Suche (#plz=…) sucht nach der Saison nicht los, die Pause bleibt
+  await s.goto(`${basis}${pfad}#plz=${PLZ || '84489'}`);
+  await s.waitForFunction(() => !document.querySelector('.wm-rueckblick').hidden, null, { timeout: 8000 }).catch(() => pruef(false, `${name}: mit #plz in der Adresse kommt keine Pause`));
+  pruef((await karten(s)) === 0 && await s.locator('.wm-arbeit').isHidden(), `${name}: mit #plz in der Adresse sucht die Seite nach der Saison trotzdem`);
+  pruef(await s.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name}: Seite ist breiter als der Schirm`);
+  pruef(fehler.length === 0, `${name}: Konsolenfehler: ${fehler.slice(0, 3).join(' | ')}`);
+  await k.close();
+}
+
 pruef(maerkte.length > 300, `nicht gemessen: nur ${maerkte.length} Märkte in den Daten`);
-if (!PLZ) { console.log('ROT  nicht gemessen: keine Postleitzahl mit offenem Markt im Umkreis, die Saison ist in den Daten vorbei'); process.exit(1); }
-console.log(`Suche mit Postleitzahl ${PLZ}`);
+pruef(!!NACH, 'nicht gemessen: stand.json nennt keinen letzten Markttag (saison_ende), die Pause lässt sich nicht prüfen');
+if (!PLZ) { console.log(`ROT  nicht gemessen: keine Postleitzahl mit offenem Markt im Umkreis am ${VOR}`); process.exit(1); }
+console.log(`Suche mit Postleitzahl ${PLZ} am ${VOR} · Pause am ${NACH} (letzter Markttag ${stand.saison_ende})`);
 const chrom = await chromium.launch(), safari = await webkit.launch();
 try {
   await ablauf(chrom, { viewport: { width: 1280, height: 900 } }, '/weihnachtsmarkt/', 'desktop-de', 'de');
   await ablauf(safari, devices['iPhone 15 Pro'], '/weihnachtsmarkt/', 'iphone-de', 'de');
   await ablauf(safari, devices['iPhone SE'], '/en/christmas-markets/', 'iphone-se-en', 'en');
+  if (NACH) {
+    await pause(chrom, { viewport: { width: 1280, height: 900 } }, '/weihnachtsmarkt/', 'pause-desktop-de', 'de');
+    await pause(safari, devices['iPhone 15 Pro'], '/weihnachtsmarkt/', 'pause-iphone-de', 'de');
+    await pause(safari, devices['iPhone SE'], '/en/christmas-markets/', 'pause-iphone-se-en', 'en');
+  }
   // Ruhig: kein Halte-Knopf, Karten trotzdem sichtbar
   const k = await chrom.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  await k.clock.setFixedTime(uhr(VOR));
   const s = await k.newPage();
   await s.goto(`${basis}/weihnachtsmarkt/#plz=${PLZ}`);
   await s.waitForFunction(() => document.querySelectorAll('.wm-karte').length > 0);
@@ -210,7 +293,7 @@ try {
   pruef(ruhe.laeuft === 0 && ruhe.licht === '1' && ruhe.breite >= 280, `ruhig: der Schirm bewegt sich oder steht nicht da (${ruhe.laeuft} Bewegungen, Licht ${ruhe.licht}, ${Math.round(ruhe.breite)} px)`);
   await k.close();
   // Tipp auf einen Markt vor der Suche sucht rund um ihn, ohne Postleitzahl in der Adresse; „Markt melden“ öffnet die Meldung auch ohne Suche
-  const k2 = await safari.newContext(devices['iPhone 15 Pro']); const t = await k2.newPage();
+  const k2 = await safari.newContext(devices['iPhone 15 Pro']); await k2.clock.setFixedTime(uhr(VOR)); const t = await k2.newPage();
   await t.goto(`${basis}/weihnachtsmarkt/`);
   await t.waitForFunction(() => document.querySelectorAll('.wm-auf').length > 0);
   const ort = await t.locator('.wm-auf span').last().innerText();
@@ -221,7 +304,7 @@ try {
   pruef((await t.locator('.wm-zahl').innerText()).length > 5 && new URL(t.url()).hash === '', `tipp: Titel oder Adresse stimmt nicht (${await t.locator('.wm-zahl').innerText()} · ${new URL(t.url()).hash}; letzter Ort der Liste ${ort})`);
   await k2.close();
   // Radar-Anmeldung: eigenes Formular mit eigenem Versprechen (kein Berg-Starter), Rückkehr aus der Mail zeigt den Stand und räumt die Adresse auf
-  const k3 = await chrom.newContext({ viewport: { width: 390, height: 844 } }); const b = await k3.newPage();
+  const k3 = await chrom.newContext({ viewport: { width: 390, height: 844 } }); await k3.clock.setFixedTime(uhr(VOR)); const b = await k3.newPage();
   await b.route('**/challenges.cloudflare.com/**', (r) => r.abort());
   await b.goto(`${basis}/weihnachtsmarkt/#dabei`);
   await b.waitForFunction(() => !document.querySelector('.wm-bescheid-stand').hidden);
@@ -237,4 +320,4 @@ try {
 }
 for (const b of befunde) console.log('ROT ', b);
 if (befunde.length) { console.log(`${befunde.length} Befunde`); process.exit(1); }
-console.log('GRÜN Radar: Suche, Schirm, Umkreis, Art, Tag, Rückmeldung, drei Geräte, ruhig' + (BILDER ? ` · Bilder in ${BILDER}` : ''));
+console.log('GRÜN Radar: Suche, Schirm, Umkreis, Art, Tag, Rückmeldung, drei Geräte, ruhig, Pause nach der Saison' + (BILDER ? ` · Bilder in ${BILDER}` : ''));

@@ -216,6 +216,12 @@ VORLAGE = '''<!DOCTYPE html>
       <p class="wm-bescheid-stand" role="status" hidden></p>
       <div class="wm-brief"><vh-newsletter-form thema="radar"></vh-newsletter-form></div>
     </section>
+
+    <section class="wm-rueckblick" hidden>
+      <h2></h2>
+      <p class="wm-rb-text"></p>
+      <p class="wm-rb-quelle"></p>
+    </section>
   </div>
 
   <section class="wm-tisch">
