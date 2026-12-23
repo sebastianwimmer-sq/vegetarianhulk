@@ -97,6 +97,15 @@ lauf "Text (Fixtures)"               python3 scripts/text-check.py --selbsttest
 lauf "Quellen (Fixtures)"            python3 scripts/quellen-einbauen.py --selbsttest
 lauf "Schild (Fixtures)"             python3 scripts/schild-check.py --selbsttest
 lauf "Saison-Schilder (Fixtures)"    python3 scripts/saison-schilder.py --selbsttest
+lauf "Radar-Herbst (Fixtures)"        python3 scripts/markt/herbst-tor.py --selbsttest
+# Radar-Herbst-Schritt (cc 23.12.2026): ab 15.10. gelb (Hinweis, haelt nichts auf), ab 01.11. rot, bis neue Termine in
+# den Daten, Wegweiser zurueck und die "wieder da"-Mail in scripts/markt/herbst.json vermerkt sind.
+HERBST_RC=0; HERBST=$(python3 scripts/markt/herbst-tor.py 2>&1) || HERBST_RC=$?
+if [ "$HERBST_RC" -eq 2 ]; then
+  printf "  %-38s \033[33mgelb\033[0m\n" "Radar-Herbst-Schritt"; echo "$HERBST" | sed 's/^/      /'
+else
+  lauf "Radar-Herbst-Schritt"           python3 scripts/markt/herbst-tor.py
+fi
 lauf "DNS-Abgleich (Fixtures)"     node --test scripts/dns-zone.test.mjs
 lauf "PEAKING getrennt (Fixtures)" node scripts/peaking-check.mjs --selbsttest
 lauf "Kein PEAKING in VH-Ausgaben"   node scripts/peaking-check.mjs

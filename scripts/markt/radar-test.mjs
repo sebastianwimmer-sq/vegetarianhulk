@@ -208,10 +208,25 @@ async function ablauf(browser, kontext, pfad, name, sprache) {
   await s.click('.wm-r-nein .wm-knopf');
   await s.waitForFunction(() => !document.querySelector('.wm-r-fertig').hidden);
   if (BILDER) await s.screenshot({ path: join(BILDER, `${name}-ende.png`), fullPage: true });
+  await knopfFrei(s, name, 'in der Saison');
 
   pruef(await s.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name}: Seite ist breiter als der Schirm`);
   pruef(fehler.length === 0, `${name}: Konsolenfehler: ${fehler.slice(0, 3).join(' | ')}`);
   await k.close();
+}
+
+/* Der Absende-Knopf von „Bescheid geben“ laesst sich so scrollen, dass nichts darueber liegt (feste Leiste unten, iPhone SE) */
+async function knopfFrei(s, name, wann) {
+  const r = await s.locator('vh-newsletter-form').evaluate((host) => {
+    const k = host.shadowRoot?.querySelector('button[type="submit"]') || host.shadowRoot?.querySelector('button');
+    if (!k) return null;
+    k.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const b = k.getBoundingClientRect();
+    const punkte = [[b.left + 3, b.top + 3], [b.right - 3, b.top + 3], [b.left + 3, b.bottom - 3], [b.right - 3, b.bottom - 3], [(b.left + b.right) / 2, (b.top + b.bottom) / 2]];
+    const drauf = punkte.map(([x, y]) => document.elementFromPoint(x, y)).find((e) => e !== host);
+    return { h: b.height, unten: b.bottom, hoch: innerHeight, drauf: drauf === undefined ? '' : (drauf ? (drauf.closest('nav')?.getAttribute('aria-label') || drauf.tagName) : 'ausserhalb des Schirms') };
+  });
+  pruef(r && r.h >= 44 && !r.drauf, `${name}: Absende-Knopf „Bescheid geben“ ${wann} nicht frei erreichbar (${r ? `darueber: ${r.drauf || '-'}, Hoehe ${Math.round(r.h)}, unten ${Math.round(r.unten)} von ${r.hoch}` : 'kein Knopf'})`);
 }
 
 /* Nach dem letzten Markttag: die Seite sagt vor jeder Suche, was im November kommt, und hat eine Handlung */
@@ -256,6 +271,7 @@ async function pause(browser, kontext, pfad, name, sprache) {
   pruef(!kopf.text.some((z) => schneidet(z, kopf.halt)), `${name}: der Halte-Knopf liegt auf Titel oder Unterzeile`);
   const reihe = await s.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect().top; return { bescheid: r('.wm-bescheid'), blick: r('.wm-rueckblick') }; });
   pruef(reihe.bescheid < reihe.blick, `${name}: Rückblick steht vor „Bescheid geben“ (${Math.round(reihe.blick)} vor ${Math.round(reihe.bescheid)})`);
+  await knopfFrei(s, name, 'nach der Saison');
   if (BILDER) await s.screenshot({ path: join(BILDER, `${name}-pause.png`), fullPage: true });
   // eine alte geteilte Suche (#plz=…) sucht nach der Saison nicht los, die Pause bleibt
   await s.goto(`${basis}${pfad}#plz=${PLZ || '84489'}`);

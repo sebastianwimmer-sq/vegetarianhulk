@@ -1,0 +1,6 @@
+{
+  "_hinweis": "Herbst-Schritt des Radars je Saisonjahr (scripts/markt/herbst-tor.py). wieder_da_mail: erst eintragen, wenn die Mail „Der Radar ist wieder da“ an die Angemeldeten wirklich raus ist (datum + beleg aus dem Versandkanal). Den Versand gibt nur Sebi frei.",
+  "wieder_da_mail": {
+    "2026": {"entfaellt": "erste Saison: der Radar ging am 16.11.2026 erstmals live, es gab noch keine Angemeldeten aus dem Vorjahr"}
+  }
+}
