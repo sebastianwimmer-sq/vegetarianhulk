@@ -14,7 +14,15 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { FLAECHEN } from './en-tabellen.mjs';
+import { FLAECHEN as ROH } from './en-tabellen.mjs';
+import { pfad, PAUSE_ORDNER } from './kanal.mjs';
+
+// Flächen mit `kanal`: liegt die deutsche Quelle beiseite (Partner pausiert), liegt die englische daneben.
+const FLAECHEN = ROH.map((f) => {
+  if (!f.kanal) return f;
+  const quelle = pfad(f.quelle);
+  return quelle.includes(`/${PAUSE_ORDNER}/`) ? { ...f, quelle, ziel: `${PAUSE_ORDNER}/${f.ziel}` } : f;
+});
 import { sichtbarerText, stempelZeile } from './sprachen.mjs';
 
 // Wie scripts/sprachen-check.mjs: deutsche Funktionswoerter im sichtbaren Text.

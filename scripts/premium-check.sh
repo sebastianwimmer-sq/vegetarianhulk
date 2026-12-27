@@ -107,6 +107,9 @@ else
   lauf "Radar-Herbst-Schritt"           python3 scripts/markt/herbst-tor.py
 fi
 lauf "DNS-Abgleich (Fixtures)"     node --test scripts/dns-zone.test.mjs
+lauf "Kanal + Partner-Schalter (Fixtures)" node scripts/kanal.mjs --selbsttest
+lauf "Datenschutz-Entwurf passt noch"  node scripts/datenschutz-kanal.mjs --selbsttest
+lauf "Kanal + Partner-Schalter"       node scripts/kanal.mjs --pruefen
 lauf "PEAKING getrennt (Fixtures)" node scripts/peaking-check.mjs --selbsttest
 lauf "Kein PEAKING in VH-Ausgaben"   node scripts/peaking-check.mjs
 lauf "Formular-Rückfall (DNS)"        node scripts/formular-rueckfall-test.mjs

@@ -15,6 +15,7 @@
  *   --selbsttest spielt v3.css/v3.js aus VORHER ein — das Tor MUSS rot werden.
  */
 import { createServer } from 'node:http';
+import { KANAL, PAUSIERT_SEITEN } from './kanal.mjs';
 import { readFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -45,8 +46,11 @@ const server = await new Promise((fertig) => {
 });
 const BASIS = `http://127.0.0.1:${server.address().port}`;
 
+// Partner pausiert (scripts/kanal.mjs): deren Seiten sind die neutrale Pause-Seite ohne Leiste, die misst kanal.mjs.
+const pausiert = (s) => !KANAL.partnerAn && PAUSIERT_SEITEN.includes(s === '/' ? 'index.html' : s.replace(/^\//, '').replace(/\/$/, '/index.html'));
 const SEITEN = ['/', '/kooperationen.html', '/anfrage.html', '/newsletter/', '/partner-picks/', '/touren/',
-  '/touren/hoerndlwand/', '/touren/fellhorn/', '/impressum.html'];
+  '/touren/hoerndlwand/', '/touren/fellhorn/', '/impressum.html'].filter((s) => !pausiert(s));
+if (SEITEN.length < 6) { console.error(`✗ hoehenmeter-check: nur ${SEITEN.length} Seiten übrig, Liste prüfen`); process.exit(1); }
 
 const browser = await chromium.launch();
 const seite = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();

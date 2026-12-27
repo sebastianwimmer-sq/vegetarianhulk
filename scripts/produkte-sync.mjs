@@ -25,10 +25,12 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { pfad } from './kanal.mjs';
 
 const WURZEL = resolve(import.meta.dirname, '..');
-const DATEN = join(WURZEL, 'lieblingsprodukte/products.js');
-const SEITE = join(WURZEL, 'partner-picks/index.html');
+// Partner pausiert (scripts/kanal.mjs): dann liegen beide unter pausiert/ und werden dort weiter geprüft.
+const DATEN = pfad('lieblingsprodukte/products.js', WURZEL);
+const SEITE = pfad('partner-picks/index.html', WURZEL);
 const TAG = 'tag=vegetarianhul-21';
 const NUR_PRUEFEN = process.argv.includes('--pruefen');
 const SELBSTTEST = process.argv.includes('--selbsttest');

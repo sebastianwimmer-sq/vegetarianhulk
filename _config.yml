@@ -11,6 +11,7 @@ exclude:
   - workers
   - mail-templates
   - release
+  - _pausiert
   - touren/HUB-WORKFLOW.md
   - assets/og/README.md
   - email-templates/*.html

@@ -99,8 +99,14 @@ function pruefePaar(wurzel, { de, en }, sitemap) {
     befunde.push(`${en}: ${reste.length} deutsche Wörter im sichtbaren Text (${[...new Set(reste)].slice(0, 8).join(', ')})`);
   }
 
+  // Ein Paar, das beide Seiten auf noindex stellt (Partner pausiert, scripts/kanal.mjs), gehört nicht in die Sitemap.
+  const ohneIndex = (h) => /<meta[^>]+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(h);
+  const beideNoindex = ohneIndex(deHtml) && ohneIndex(enHtml);
   for (const pfad of [de, en]) {
-    if (sitemap !== null && !sitemap.includes(`<loc>${DOMAIN}${pfad}</loc>`)) befunde.push(`${pfad}: fehlt in sitemap.xml`);
+    if (sitemap === null) continue;
+    const drin = sitemap.includes(`<loc>${DOMAIN}${pfad}</loc>`);
+    if (!beideNoindex && !drin) befunde.push(`${pfad}: fehlt in sitemap.xml`);
+    if (beideNoindex && drin) befunde.push(`${pfad}: noindex, steht aber in sitemap.xml`);
   }
   return befunde;
 }

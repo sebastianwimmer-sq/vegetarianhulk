@@ -261,10 +261,27 @@ const NEUE_TOUR = [
   ['Du bekommst diese Mail, weil du dich für den Berg-Starter eingetragen hast.<br>', 'You’re getting this email because you signed up for the Hike Starter.<br>'],
 ];
 
+// Rote Link-Seite fürs Geschäftskonto (Kanaltrennung 18.12.2026). Pausiert mit den Partnern (scripts/kanal.mjs).
+const CODES_LINKS = [
+  ['<html lang="de">', '<html lang="en">'],
+  ['<title>@workinghulk – Links</title>', '<title>@workinghulk – links</title>'],
+  ['content="Macher Mentalität. echter Content | Daily Stories. was ich selbst nutz &amp; teste. Enthält Werbung."', 'content="Doer mindset. Real content | daily stories. What I actually use &amp; test. Contains ads."'],
+  ['<link rel="canonical" href="https://vegetarianhulk.de/codes-links/">', '<link rel="canonical" href="https://vegetarianhulk.de/en/codes-links/">'],
+  ['<p class="name__zeile">Macher<span class="hsep" aria-hidden="true"></span>Projekte<span class="hsep" aria-hidden="true"></span>KI</p>',
+    '<p class="name__zeile">Doer<span class="hsep" aria-hidden="true"></span>Projects<span class="hsep" aria-hidden="true"></span>AI</p>'],
+  ['<p class="werbung"><strong>Werbung</strong>Über meine Codes und Links kaufst du zum selben Preis wie sonst, ich erhalte eine Provision.</p>',
+    '<p class="werbung"><strong>Ad</strong>Through my codes and links you buy at the same price as usual, I get a commission.</p>'],
+  ['<a class="schild schild--start" href="/partner-picks/"><span class="schild__ziel">Partner</span>', '<a class="schild schild--start" href="/en/partner-picks/"><span class="schild__ziel">Partners</span>'],
+  ['<a class="schild schild--dunkel" href="/kooperationen.html"><span class="schild__ziel">Kooperation</span>', '<a class="schild schild--dunkel" href="/en/brands/"><span class="schild__ziel">Work with me</span>'],
+  ['<a href="/impressum.html">Impressum</a>', '<a href="/impressum.html">Legal notice</a>'],
+  ['<a href="/datenschutz.html">Datenschutz</a>', '<a href="/datenschutz.html">Privacy</a>'],
+];
+
 export const FLAECHEN = [
   { quelle: 'newsletter/index.html', ziel: 'en/newsletter/index.html', zeilen: NEWSLETTER, stempel: '/newsletter/' },
   { quelle: 'berg-starter/index.html', ziel: 'en/hike-starter/index.html', zeilen: STARTER },
   { quelle: 'danke.html', ziel: 'en/thanks/index.html', zeilen: DANKE },
+  { quelle: 'codes-links/index.html', ziel: 'en/codes-links/index.html', zeilen: CODES_LINKS, kanal: true },
   { quelle: 'email-templates/confirm-doi.html', ziel: 'email-templates/confirm-doi.en.html', zeilen: DOI, mail: true },
   { quelle: 'email-templates/welcome-berg-starter.html', ziel: 'email-templates/welcome-berg-starter.en.html', zeilen: WILLKOMMEN, mail: true },
   { quelle: 'email-templates/neue-tour.html', ziel: 'email-templates/neue-tour.en.html', zeilen: NEUE_TOUR, mail: true },

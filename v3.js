@@ -54,6 +54,11 @@
     wo: ['Im Einsatz', 'Hulk Hikes', '/touren/'],
     insta: 'Unterwegs', kicker: 'Wie es weitergeht', label: 'Weiter von hier'
   };
+  var PARTNER_AN = true; /* setzt scripts/kanal.mjs aus KANAL.partnerAn */
+  var IG_ROT = 'workinghulk'; /* setzt scripts/kanal.mjs aus KANAL.handle */
+  // Rot (nur über die WH-Bio erreichbar) gegen Grün (VH): grüne Seiten zeigen nie auf Rot (scripts/kanal.mjs).
+  var ROT = /^\/(partner-picks|en\/partner-picks|codes|codes-links|en\/codes-links|go\/[^/]+|lieblingsprodukte|en\/brands|en\/brand-inquiry)\/$|^\/(kooperationen|anfrage|lieblingsprodukte)\.html$/.test(weg);
+  var IG = ROT ? IG_ROT : 'vegetarianhulk';
   var paar =
     /^\/(touren|en\/hikes)\/[^/]+\/$/.test(weg) ? ['touren', 'picks'] :
     /^\/(touren|en\/hikes)\/$/.test(weg) ? ['picks', 'berg3d'] :
@@ -63,6 +68,20 @@
     /^\/(partner-picks|en\/partner-picks)\/$/.test(weg) ? ['wo', 'nl'] :
     /^\/(danke\.html|en\/thanks\/)$/.test(weg) ? ['erste', 'start'] :
     ['start', 'touren'];
+  // Partner & Brands pausiert (scripts/kanal.mjs): deren Schilder zeigen auf Newsletter, Start oder Touren.
+  // Rot: die Schilder bleiben im roten Bereich (Partner-Picks, Brands, Anfrage), nie ein grünes Ziel.
+  if (ROT) {
+    var rot = ['picks', 'brands', 'anfrage'].filter(function (s) { return Z[s][2] !== weg; });
+    paar = [rot[0], rot[1]];
+  }
+  if (!PARTNER_AN || !ROT) {
+    var nlHier = /^\/(newsletter|en\/newsletter)\/?$/.test(weg);
+    for (var j = 0; j < paar.length; j++) {
+      if (paar[j] === 'picks' || paar[j] === 'brands' || paar[j] === 'anfrage') {
+        paar[j] = (nlHier || paar.indexOf('nl') >= 0) ? (paar.indexOf('start') >= 0 ? 'touren' : 'start') : 'nl';
+      }
+    }
+  }
   function schild(k, art) {
     var a = document.createElement('a');
     a.className = 'gab-schild gab-schild--' + art;
@@ -71,7 +90,7 @@
     return a;
   }
   var sec = document.createElement('section');
-  sec.className = 'closing closing--pfahl closing--weiter rv';
+  sec.className = ROT ? 'closing closing--rot closing--weiter rv' : 'closing closing--pfahl closing--weiter rv';
   sec.setAttribute('aria-label', Z.kicker);
   var kopf = document.createElement('div');
   kopf.className = 'shead';
@@ -86,9 +105,9 @@
   nav.appendChild(schild(paar[1], 'dunkel'));
   var ig = document.createElement('a');
   ig.className = 'gab-schild gab-schild--gelb gab-schild--klein';
-  ig.href = 'https://www.instagram.com/vegetarianhulk/';
+  ig.href = 'https://www.instagram.com/' + IG + '/';
   ig.target = '_blank'; ig.rel = 'noopener';
-  ig.textContent = Z.insta + ' · @vegetarianhulk';
+  ig.textContent = Z.insta + ' · @' + IG;
   nav.appendChild(ig);
   sec.appendChild(kopf);
   sec.appendChild(nav);
@@ -495,7 +514,8 @@ var VH_KAMM = [0.893, 0.886, 0.859, 0.787, 0.731, 0.709, 0.697, 0.704, 0.758, 0.
   'use strict';
   var fuss = document.querySelector('body > footer');
   var inner = fuss && fuss.querySelector('.inner');
-  if (!inner || !('getContext' in document.createElement('canvas'))) return;
+  /* Rot (@vegetarianhulk): kein Watzmann-Kamm, die Welt kommt aus /rot/seiten.css. */
+  if (!inner || !('getContext' in document.createElement('canvas')) || document.documentElement.getAttribute('data-welt') === 'rot') return;
 
   var KAMM = VH_KAMM;
   /* fern -> nah: Ausschnitt des Kamms, Hoehe, Fusslinie, Farbe, Schnee-

@@ -115,12 +115,18 @@ def bereitsToken(css: str, selektor: str) -> bool:
     return bool(muster.search(css))
 
 
+def echt(datei):
+    """Partner pausiert (scripts/kanal.mjs): das Original liegt unter _pausiert/ und wird dort geprüft."""
+    weg = WURZEL / '_pausiert' / datei
+    return weg if weg.exists() else WURZEL / datei
+
+
 def main() -> int:
     schreiben = "--schreiben" in sys.argv
     gesamt = offen = 0
 
     for datei, regeln in ZUORDNUNG.items():
-        pfad = WURZEL / datei
+        pfad = echt(datei)
         if not pfad.exists():
             print(f"  fehlt: {datei}")
             continue
@@ -144,7 +150,7 @@ def main() -> int:
     # Zentrale Stylesheets mitpruefen — sie standen frueher nicht in ZUORDNUNG
     # und blieben deshalb unsichtbar, obwohl v3.css auf JEDER Seite laedt.
     for datei in list(ZUORDNUNG) + STYLESHEETS:
-        pfad = WURZEL / datei
+        pfad = echt(datei)
         if not pfad.exists():
             continue
         inhalt = pfad.read_text(encoding="utf-8")
