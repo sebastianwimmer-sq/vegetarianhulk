@@ -26,8 +26,9 @@ const TOUREN = ['drachenwand', 'fellhorn', 'hochalm-heutal', 'hoerndlwand', 'kne
 // Pfade als URL, wie im Canonical der Seite.
 export const PAARE = [
   { de: '/', en: '/en/' },
-  { de: '/kooperationen.html', en: '/en/brands/' },
-  { de: '/anfrage.html', en: '/en/brand-inquiry/' },
+  // ohne .html (28.12.2026): Cloudflare Pages leitet /x.html auf /x um, Canonical und Sitemap zeigen auf die Endadresse
+  { de: '/kooperationen', en: '/en/brands/' },
+  { de: '/anfrage', en: '/en/brand-inquiry/' },
   { de: '/partner-picks/', en: '/en/partner-picks/' },
   { de: '/touren/', en: '/en/hikes/' },
   { de: '/newsletter/', en: '/en/newsletter/' },
@@ -46,19 +47,19 @@ export const GEFUEHRT = [
  * Seite auf ihrer englischen Schwester zeigen muss. Externe Ziele, Anker, Rechtstexte, Dateien
  * und go/-Weiterleitungen bleiben gleich; ein deutscher Pfad ohne Schwester ergibt null.
  */
-const SCHWESTER = new Map([...PAARE, ...GEFUEHRT].map((p) => [p.de, p.en]));
+const SCHWESTER = new Map([...PAARE, ...GEFUEHRT].flatMap((p) => [[p.de, p.en], ...(/\/[a-z-]+$/.test(p.de) ? [[p.de + '.html', p.en]] : [])]));
 export function enZiel(href) {
   if (!href.startsWith('/') || href.startsWith('//')) return href;
   const [pfad, rest = ''] = href.split(/(?=[?#])/);
   const schluessel = pfad === '/newsletter' ? '/newsletter/' : pfad;
   if (SCHWESTER.has(schluessel)) return SCHWESTER.get(schluessel) + rest;
-  if (/^\/(impressum|datenschutz)\.html$/.test(pfad) || pfad.startsWith('/go/')) return href;
+  if (/^\/(impressum|datenschutz)(\.html)?$/.test(pfad) || pfad.startsWith('/go/')) return href;
   if (/\.(jpe?g|png|webp|svg|pdf|js|css|woff2|gpx)$/i.test(pfad)) return href;
   return null;
 }
 
-/** URL-Pfad → Datei im Repo ('/' → 'index.html', '/anfrage.html' → 'anfrage.html'). */
-export const datei = (pfad) => (pfad.endsWith('/') ? `${pfad.slice(1)}index.html` : pfad.slice(1));
+/** URL-Pfad → Datei im Repo ('/' → 'index.html', '/anfrage' und '/anfrage.html' → 'anfrage.html'). */
+export const datei = (pfad) => (pfad.endsWith('/') ? `${pfad.slice(1)}index.html` : /\.[a-z0-9]+$/i.test(pfad) ? pfad.slice(1) : `${pfad.slice(1)}.html`);
 
 /** Sprache und Schwester eines Pfads, oder null, wenn er nicht zweisprachig ist. */
 export function schwester(pfad) {

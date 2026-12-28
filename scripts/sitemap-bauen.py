@@ -30,8 +30,8 @@ AUSGESCHLOSSEN = {"archive", "design", "design-archives", "design-system-sync", 
                   "vegetarianhulk.de_preview", "prototypes", "command", "_preview",
                   "second-brain"}
 PRIORITAET = {"": "1.0", "touren/": "0.95", "newsletter": "0.9", "partner-picks/": "0.9",
-              "kooperationen.html": "0.9", "anfrage.html": "0.7",
-              "impressum.html": "0.3", "datenschutz.html": "0.3"}
+              # ohne .html, wie im Canonical (28.12.2026, Cloudflare Pages)
+              "kooperationen": "0.9", "anfrage": "0.7", "impressum": "0.3", "datenschutz": "0.3"}
 
 RE_CANON = re.compile(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', re.I)
 RE_CANON2 = re.compile(r'<link[^>]+href=["\']([^"\']+)["\'][^>]*rel=["\']canonical', re.I)
@@ -75,7 +75,7 @@ def bauen(wurzel):
     for url in sorted(eintraege, key=lambda u: (u != HOST, u)):
         rest = url[len(HOST):]
         # Englische Schwestern (/en/, 20.10.2026) erben die Prioritaet ihrer Art
-        basis = {"en/": "", "en/brands/": "kooperationen.html", "en/brand-inquiry/": "anfrage.html",
+        basis = {"en/": "", "en/brands/": "kooperationen", "en/brand-inquiry/": "anfrage",
                  "en/partner-picks/": "partner-picks/", "en/hikes/": "touren/"}.get(rest, rest)
         prio = PRIORITAET.get(basis, "0.85" if basis.startswith(("touren/", "en/hikes/")) else "0.6")
         zeilen += ["  <url>", f"    <loc>{url}</loc>",
