@@ -80,7 +80,9 @@ export async function vergleiche(ordner, basis) {
     if (u.host === b.host && /^https?:$/.test(u.protocol)) kandidaten.add(u.pathname);
   }
   for (const p of kandidaten) {
-    const d = dateiZu(p); if (gebaut.has(d) || gebaut.has(p.replace(/^\//, ""))) continue;
+    // Cloudflare Pages liefert /x aus x.html (und leitet /x.html auf /x um): /x ist dann gebaut, keine Löschung
+    const d = dateiZu(p); const roh = p.replace(/^\//, "");
+    if (gebaut.has(d) || gebaut.has(roh) || (/^[^.]+$/.test(roh.split("/").pop()) && gebaut.has(roh + ".html"))) continue;
     const r = await holen(new URL(p, b).href);
     if (r.fehler) e.nichtGemessen.push(`${p} (live verwiesen): ${r.fehler}`);
     else if (r.status === 200) e.fehltImBau.push(p);
@@ -121,7 +123,7 @@ async function selbsttest() {
   const srv = createServer((q, s) => {
     if (fehlerModus && q.url === "/a.png") return s.destroy();
     if (q.headers["user-agent"] !== UA) { s.writeHead(403); return s.end("ohne UA"); }
-    let p = resolve(live, "." + decodeURIComponent(q.url.split("?")[0])); if (q.url.endsWith("/")) p = join(p, "index.html");
+    let p = resolve(live, "." + decodeURIComponent(q.url.split("?")[0])); if (q.url.endsWith("/")) p = join(p, "index.html"); else if (!/\.[a-z0-9]+$/i.test(p)) p += ".html"; // wie Cloudflare Pages: /x aus x.html
     if (!p.startsWith(live + sep)) { s.writeHead(403); return s.end(); }
     try { const b = readFileSync(p); s.writeHead(200, { "X-Frame-Options": xfo }); s.end(b.toString().replace("http://H", basis)); }
     catch { s.writeHead(404); s.end("weg"); }
@@ -134,10 +136,15 @@ async function selbsttest() {
   leg(bau, "a.png", "PNG2"); await fall("geänderte Datei → anders (3)", 3, (e) => e.anders.includes("a.png")); leg(bau, "a.png", "PNG");
   leg(bau, "neu.txt", "x"); await fall("neue Datei → neu (3)", 3, (e) => e.neu.includes("neu.txt")); rmSync(join(bau, "neu.txt"));
   leg(live, "alt/index.html", "alt"); await fall("live verwiesen, im Bau gelöscht → fehlt im Bau (3)", 3, (e) => e.fehltImBau.includes("/alt/")); rmSync(join(live, "alt"), { recursive: true });
+  leg(live, "seite.html", "S"); leg(bau, "seite.html", "S"); for (const w of [live, bau]) leg(w, "sitemap.xml", `<loc>${basis}/</loc><loc>${basis}/seite</loc>`);
+  await fall("Sitemap nennt /seite, Bau hat seite.html → keine Löschung (0)", 0, (e) => !e.fehltImBau.length);
+  leg(live, "weg.html", "W"); leg(live, "sitemap.xml", `<loc>${basis}/</loc><loc>${basis}/seite</loc><loc>${basis}/weg.html</loc>`);
+  await fall("Sitemap nennt weg.html, Bau hat sie nicht → fehlt im Bau (3)", 3, (e) => e.fehltImBau.includes("/weg.html"));
+  for (const x of ["seite.html", "weg.html"]) rmSync(join(live, x)); rmSync(join(bau, "seite.html")); for (const w of [live, bau]) leg(w, "sitemap.xml", `<loc>${basis}/</loc>`);
   xfo = "SAMEORIGIN"; await fall("Kopfzeile aus _headers weicht live ab (3)", 3, (e) => e.kopf.length === 1); xfo = "DENY";
   fehlerModus = true; await fall("Abbruch beim Abruf → nicht gemessen (1, nie grün)", 1, (e) => e.nichtGemessen.some((x) => x.startsWith("a.png"))); fehlerModus = false;
   srv.close(); rmSync(t, { recursive: true, force: true });
-  console.log(f.length ? `❌ cf-vergleich: ${f.length} Fall/Fälle falsch` : "✅ cf-vergleich: Selbsttest grün (6 Fälle)");
+  console.log(f.length ? `❌ cf-vergleich: ${f.length} Fall/Fälle falsch` : "✅ cf-vergleich: Selbsttest grün (8 Fälle)");
   return f.length ? 1 : 0;
 }
 
