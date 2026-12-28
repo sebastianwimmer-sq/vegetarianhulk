@@ -6,8 +6,8 @@ import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, rmSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
-const ORDNER = new Set(["3-tage-reset", "assets", "berg-starter", "codes", "en", "fonts", "go", "js", "lieblingsprodukte",
-  "links", "newsletter", "partner-picks", "touren", "vendor", "weihnachtsmarkt"]);
+const ORDNER = new Set(["3-tage-reset", "assets", "berg-starter", "codes", "codes-links", "en", "fonts", "go", "js", "lieblingsprodukte",
+  "links", "newsletter", "partner-picks", "rot", "touren", "vendor", "weihnachtsmarkt"]);
 // Gesendete Mails laden ihre Bilder von hier (siehe _config.yml); der Rest von email-templates ist intern.
 const UNTERORDNER = ["email-templates/assets/"];
 // Bewusst privat: interne Ordner. Ein neuer Wurzelordner muss in ORDNER oder hier stehen, sonst ist der Selbsttest rot
