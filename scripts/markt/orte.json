@@ -111,6 +111,13 @@
 "ort": "Bad Reichenhall",
 "plz": "83435"
 },
+"47.72634,10.31765": {
+"bezirk": "",
+"kreis": "",
+"land": "Bayern",
+"ort": "Kempten (Allgäu)",
+"plz": "87437"
+},
 "47.74975,13.50269": {
 "bezirk": "",
 "kreis": "Bezirk Gmunden",
@@ -517,6 +524,13 @@
 "ort": "München",
 "plz": ""
 },
+"48.12858,11.59587": {
+"bezirk": "",
+"kreis": "München",
+"land": "Bayern",
+"ort": "München",
+"plz": "81667"
+},
 "48.13045,11.36637": {
 "bezirk": "",
 "kreis": "Landkreis Fürstenfeldbruck",
@@ -545,7 +559,28 @@
 "ort": "München",
 "plz": "80336"
 },
+"48.13397,11.56737": {
+"bezirk": "",
+"kreis": "München",
+"land": "Bayern",
+"ort": "München",
+"plz": "80331"
+},
 "48.13515,11.58174": {
+"bezirk": "",
+"kreis": "München",
+"land": "Bayern",
+"ort": "München",
+"plz": "80331"
+},
+"48.13729,11.57526": {
+"bezirk": "",
+"kreis": "München",
+"land": "Bayern",
+"ort": "München",
+"plz": "80333"
+},
+"48.1416,11.57841": {
 "bezirk": "",
 "kreis": "München",
 "land": "Bayern",
@@ -558,6 +593,20 @@
 "land": "Bayern",
 "ort": "München",
 "plz": "80331"
+},
+"48.14334,11.57611": {
+"bezirk": "",
+"kreis": "München",
+"land": "Bayern",
+"ort": "München",
+"plz": ""
+},
+"48.14345,11.57616": {
+"bezirk": "",
+"kreis": "München",
+"land": "Bayern",
+"ort": "München",
+"plz": ""
 },
 "48.14367,11.57423": {
 "bezirk": "",
@@ -586,6 +635,20 @@
 "land": "Bayern",
 "ort": "Vaterstetten",
 "plz": "85646"
+},
+"48.15233,11.59216": {
+"bezirk": "",
+"kreis": "München",
+"land": "Bayern",
+"ort": "München",
+"plz": "80331"
+},
+"48.15257,11.53299": {
+"bezirk": "",
+"kreis": "München",
+"land": "Bayern",
+"ort": "München",
+"plz": "80637"
 },
 "48.15393,11.62875": {
 "bezirk": "",
@@ -847,6 +910,13 @@
 "plz": "86316"
 },
 "48.36606,10.89685": {
+"bezirk": "",
+"kreis": "Augsburg",
+"land": "Bayern",
+"ort": "Augsburg",
+"plz": "86152"
+},
+"48.36893,10.89776": {
 "bezirk": "",
 "kreis": "Augsburg",
 "land": "Bayern",
@@ -1539,6 +1609,20 @@
 "ort": "Karlsruhe",
 "plz": ""
 },
+"49.0145,12.09287": {
+"bezirk": "",
+"kreis": "Regensburg",
+"land": "Bayern",
+"ort": "Regensburg",
+"plz": "93047"
+},
+"49.01858,12.09639": {
+"bezirk": "",
+"kreis": "Regensburg",
+"land": "Bayern",
+"ort": "Regensburg",
+"plz": "93047"
+},
 "49.01971,12.09317": {
 "bezirk": "",
 "kreis": "Regensburg",
@@ -1693,6 +1777,13 @@
 "ort": "Feuchtwangen",
 "plz": "91555"
 },
+"49.19822,8.11238": {
+"bezirk": "",
+"kreis": "",
+"land": "Rheinland-Pfalz",
+"ort": "Landau in der Pfalz",
+"plz": ""
+},
 "49.2004,7.6048": {
 "bezirk": "",
 "kreis": "",
@@ -1748,6 +1839,13 @@
 "land": "Baden-Württemberg",
 "ort": "Oberhausen",
 "plz": "68794"
+},
+"49.27998,11.4585": {
+"bezirk": "",
+"kreis": "Landkreis Neumarkt in der Oberpfalz",
+"land": "Bayern",
+"ort": "Neumarkt in der Oberpfalz",
+"plz": "92318"
 },
 "49.27998,7.11771": {
 "bezirk": "",
@@ -1839,6 +1937,13 @@
 "land": "Baden-Württemberg",
 "ort": "Sandhausen",
 "plz": "69207"
+},
+"49.35352,8.13604": {
+"bezirk": "",
+"kreis": "",
+"land": "Rheinland-Pfalz",
+"ort": "Neustadt an der Weinstraße",
+"plz": "67433"
 },
 "49.37206,7.18563": {
 "bezirk": "",
@@ -2183,6 +2288,13 @@
 "ort": "Vohenstrauß",
 "plz": "92648"
 },
+"49.63218,8.36107": {
+"bezirk": "",
+"kreis": "",
+"land": "Rheinland-Pfalz",
+"ort": "Worms",
+"plz": "67547"
+},
 "49.65715,8.99277": {
 "bezirk": "",
 "kreis": "Odenwaldkreis",
@@ -2295,6 +2407,13 @@
 "ort": "Bad Kreuznach",
 "plz": "55545"
 },
+"49.87258,8.65551": {
+"bezirk": "",
+"kreis": "Darmstadt",
+"land": "Hessen",
+"ort": "Darmstadt",
+"plz": "64283"
+},
 "49.8786,12.33702": {
 "bezirk": "",
 "kreis": "Landkreis Tirschenreuth",
@@ -2310,6 +2429,13 @@
 "plz": "95643"
 },
 "49.89283,10.88284": {
+"bezirk": "",
+"kreis": "",
+"land": "Bayern",
+"ort": "Bamberg",
+"plz": "96047"
+},
+"49.89448,10.88949": {
 "bezirk": "",
 "kreis": "",
 "land": "Bayern",
@@ -2343,6 +2469,20 @@
 "land": "Bayern",
 "ort": "Unteroberndorf",
 "plz": "96149"
+},
+"49.97598,9.14362": {
+"bezirk": "",
+"kreis": "Aschaffenburg",
+"land": "Bayern",
+"ort": "Aschaffenburg",
+"plz": ""
+},
+"49.97894,7.92328": {
+"bezirk": "",
+"kreis": "Rheingau-Taunus-Kreis",
+"land": "Hessen",
+"ort": "Rüdesheim",
+"plz": ""
 },
 "49.99479,9.57377": {
 "bezirk": "",
@@ -2631,6 +2771,13 @@
 "ort": "Wetzlar",
 "plz": "35578"
 },
+"50.55183,9.67788": {
+"bezirk": "",
+"kreis": "Landkreis Fulda",
+"land": "Hessen",
+"ort": "Fulda",
+"plz": ""
+},
 "50.55286,8.50081": {
 "bezirk": "",
 "kreis": "Lahn-Dill-Kreis",
@@ -2841,6 +2988,13 @@
 "ort": "Ilmenau",
 "plz": ""
 },
+"50.68366,7.15396": {
+"bezirk": "",
+"kreis": "Bonn",
+"land": "Nordrhein-Westfalen",
+"ort": "Bonn",
+"plz": ""
+},
 "50.68375,12.01895": {
 "bezirk": "",
 "kreis": "Greiz",
@@ -2960,6 +3114,13 @@
 "ort": "Hennef (Sieg)",
 "plz": "53773"
 },
+"50.73418,7.09933": {
+"bezirk": "",
+"kreis": "Bonn",
+"land": "Nordrhein-Westfalen",
+"ort": "Bonn",
+"plz": "53111"
+},
 "50.73639,11.74434": {
 "bezirk": "",
 "kreis": "Saale-Orla-Kreis",
@@ -3030,6 +3191,13 @@
 "ort": "Weida",
 "plz": "07570"
 },
+"50.7755,6.08386": {
+"bezirk": "",
+"kreis": "Städteregion Aachen",
+"land": "Nordrhein-Westfalen",
+"ort": "Aachen",
+"plz": "52066"
+},
 "50.77993,6.15476": {
 "bezirk": "",
 "kreis": "Städteregion Aachen",
@@ -3072,6 +3240,13 @@
 "ort": "Wesseling",
 "plz": ""
 },
+"50.80895,8.77051": {
+"bezirk": "",
+"kreis": "Landkreis Marburg-Biedenkopf",
+"land": "Hessen",
+"ort": "Marburg",
+"plz": ""
+},
 "50.81131,6.06122": {
 "bezirk": "",
 "kreis": "Städteregion Aachen",
@@ -3100,6 +3275,13 @@
 "ort": "Augustusburg",
 "plz": ""
 },
+"50.81471,8.76986": {
+"bezirk": "",
+"kreis": "Landkreis Marburg-Biedenkopf",
+"land": "Hessen",
+"ort": "Marburg",
+"plz": "35037"
+},
 "50.82472,6.98131": {
 "bezirk": "",
 "kreis": "Rhein-Erft-Kreis",
@@ -3113,6 +3295,13 @@
 "land": "Nordrhein-Westfalen",
 "ort": "Brühl",
 "plz": "50321"
+},
+"50.83252,12.91954": {
+"bezirk": "",
+"kreis": "Chemnitz",
+"land": "Sachsen",
+"ort": "Chemnitz",
+"plz": "09111"
 },
 "50.83374,10.94531": {
 "bezirk": "",
@@ -3190,6 +3379,13 @@
 "land": "Sachsen",
 "ort": "Oederan",
 "plz": "09569"
+},
+"50.87398,8.02145": {
+"bezirk": "",
+"kreis": "Kreis Siegen-Wittgenstein",
+"land": "Nordrhein-Westfalen",
+"ort": "Siegen",
+"plz": "57072"
 },
 "50.87429,10.97216": {
 "bezirk": "",
@@ -3359,6 +3555,20 @@
 "ort": "Köln",
 "plz": "50667"
 },
+"50.94036,6.95801": {
+"bezirk": "",
+"kreis": "Köln",
+"land": "Nordrhein-Westfalen",
+"ort": "Köln",
+"plz": "50667"
+},
+"50.94284,6.9356": {
+"bezirk": "",
+"kreis": "Köln",
+"land": "Nordrhein-Westfalen",
+"ort": "Köln",
+"plz": ""
+},
 "50.94559,10.70438": {
 "bezirk": "",
 "kreis": "Landkreis Gotha",
@@ -3386,6 +3596,13 @@
 "land": "Thüringen",
 "ort": "Obernissa",
 "plz": "99428"
+},
+"50.95219,6.91823": {
+"bezirk": "",
+"kreis": "Köln",
+"land": "Nordrhein-Westfalen",
+"ort": "Köln",
+"plz": ""
 },
 "50.9542,6.64073": {
 "bezirk": "",
@@ -3520,6 +3737,13 @@
 "ort": "Mittweida",
 "plz": "09648"
 },
+"50.99181,7.13037": {
+"bezirk": "",
+"kreis": "Rheinisch-Bergischer Kreis",
+"land": "Nordrhein-Westfalen",
+"ort": "Bergisch Gladbach",
+"plz": "51467"
+},
 "51.00122,11.14731": {
 "bezirk": "",
 "kreis": "Erfurt",
@@ -3597,6 +3821,13 @@
 "ort": "Zeitz",
 "plz": "06712"
 },
+"51.04967,13.73793": {
+"bezirk": "",
+"kreis": "Dresden",
+"land": "Sachsen",
+"ort": "Dresden",
+"plz": ""
+},
 "51.05083,12.12562": {
 "bezirk": "",
 "kreis": "Burgenlandkreis",
@@ -3626,6 +3857,13 @@
 "plz": ""
 },
 "51.05256,13.73894": {
+"bezirk": "",
+"kreis": "Dresden",
+"land": "Sachsen",
+"ort": "Dresden",
+"plz": ""
+},
+"51.05279,13.74128": {
 "bezirk": "",
 "kreis": "Dresden",
 "land": "Sachsen",
@@ -3953,6 +4191,13 @@
 "land": "Nordrhein-Westfalen",
 "ort": "Remscheid",
 "plz": ""
+},
+"51.1932,7.01034": {
+"bezirk": "",
+"kreis": "Kreis Mettmann",
+"land": "Nordrhein-Westfalen",
+"ort": "Haan",
+"plz": "42781"
 },
 "51.19381,6.43746": {
 "bezirk": "",
@@ -4444,6 +4689,13 @@
 "ort": "Hagen",
 "plz": "58099"
 },
+"51.39807,7.18492": {
+"bezirk": "",
+"kreis": "Ennepe-Ruhr-Kreis",
+"land": "Nordrhein-Westfalen",
+"ort": "Hattingen",
+"plz": "45527"
+},
 "51.40157,7.06892": {
 "bezirk": "",
 "kreis": "Essen",
@@ -4543,6 +4795,13 @@
 "plz": ""
 },
 "51.45251,7.0129": {
+"bezirk": "",
+"kreis": "Essen",
+"land": "Nordrhein-Westfalen",
+"ort": "Essen",
+"plz": "45127"
+},
+"51.45653,7.01106": {
 "bezirk": "",
 "kreis": "Essen",
 "land": "Nordrhein-Westfalen",
@@ -4660,6 +4919,13 @@
 "land": "Niedersachsen",
 "ort": "Göttingen",
 "plz": "37083"
+},
+"51.57265,8.1064": {
+"bezirk": "",
+"kreis": "Kreis Soest",
+"land": "Nordrhein-Westfalen",
+"ort": "Soest",
+"plz": "59494"
 },
 "51.60841,11.11802": {
 "bezirk": "",
@@ -4829,6 +5095,13 @@
 "ort": "Ballenstedt",
 "plz": "06493"
 },
+"51.71819,8.75539": {
+"bezirk": "",
+"kreis": "Kreis Paderborn",
+"land": "Nordrhein-Westfalen",
+"ort": "Paderborn",
+"plz": ""
+},
 "51.72778,10.2508": {
 "bezirk": "",
 "kreis": "Landkreis Göttingen",
@@ -4920,6 +5193,13 @@
 "ort": "Delbrück",
 "plz": "33129"
 },
+"51.78936,11.14166": {
+"bezirk": "",
+"kreis": "Landkreis Harz",
+"land": "Sachsen-Anhalt",
+"ort": "Quedlinburg",
+"plz": "06484"
+},
 "51.79204,10.95319": {
 "bezirk": "",
 "kreis": "Landkreis Harz",
@@ -4954,6 +5234,13 @@
 "land": "Nordrhein-Westfalen",
 "ort": "Dülmen",
 "plz": "48249"
+},
+"51.83245,10.78469": {
+"bezirk": "",
+"kreis": "Landkreis Harz",
+"land": "Sachsen-Anhalt",
+"ort": "Wernigerode",
+"plz": "38855"
 },
 "51.83334,10.78445": {
 "bezirk": "",
@@ -5101,6 +5388,13 @@
 "land": "Nordrhein-Westfalen",
 "ort": "Münster",
 "plz": ""
+},
+"51.96154,7.62877": {
+"bezirk": "",
+"kreis": "Münster",
+"land": "Nordrhein-Westfalen",
+"ort": "Münster",
+"plz": "48143"
 },
 "51.96268,7.62877": {
 "bezirk": "",
@@ -5277,6 +5571,13 @@
 "ort": "Biederitz",
 "plz": "39175"
 },
+"52.16271,10.53143": {
+"bezirk": "",
+"kreis": "Landkreis Wolfenbüttel",
+"land": "Niedersachsen",
+"ort": "Wolfenbüttel",
+"plz": ""
+},
 "52.1687,11.63587": {
 "bezirk": "",
 "kreis": "Magdeburg",
@@ -5297,6 +5598,13 @@
 "land": "Sachsen-Anhalt",
 "ort": "Barleben",
 "plz": "39179"
+},
+"52.20371,8.79566": {
+"bezirk": "",
+"kreis": "Kreis Minden-Lübbecke",
+"land": "Nordrhein-Westfalen",
+"ort": "Bad Oeynhausen",
+"plz": ""
 },
 "52.22289,13.76609": {
 "bezirk": "",
@@ -5325,6 +5633,13 @@
 "land": "Sachsen-Anhalt",
 "ort": "Burg",
 "plz": "39288"
+},
+"52.27748,8.04167": {
+"bezirk": "",
+"kreis": "Osnabrück",
+"land": "Niedersachsen",
+"ort": "Osnabrück",
+"plz": ""
 },
 "52.2775,8.04399": {
 "bezirk": "",
@@ -5369,6 +5684,13 @@
 "plz": "30159"
 },
 "52.3716,9.73545": {
+"bezirk": "",
+"kreis": "Region Hannover",
+"land": "Niedersachsen",
+"ort": "Hannover",
+"plz": "30159"
+},
+"52.37193,9.73502": {
 "bezirk": "",
 "kreis": "Region Hannover",
 "land": "Niedersachsen",
