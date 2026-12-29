@@ -1,9 +1,9 @@
-# Meldet nach jedem GitHub-Pages-Build alle Sitemap-Seiten an IndexNow
-# (Bing, DuckDuckGo, Ecosia, Yahoo). Vorher lief das nur von Hand —
-# ein Nachlauf-Schritt, den man vergessen kann, gehoert automatisiert.
+# Meldet alle Sitemap-Seiten an IndexNow (Bing, DuckDuckGo, Ecosia, Yahoo).
+# Automatisch meldet seit dem Umzug auf Cloudflare Pages (29.12.2026) die
+# Lieferung selbst (vh-website-liefern.py, nach der Lieferung). Ein zweiter
+# Auslöser nach dem GitHub-Pages-Build meldete doppelt, darum nur noch von Hand.
 name: IndexNow
 on:
-  page_build:
   workflow_dispatch:
 permissions:
   contents: read

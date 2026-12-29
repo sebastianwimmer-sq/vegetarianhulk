@@ -15,8 +15,9 @@
 # keinen Schnappschuss gibt. Niemand muss daran denken.
 #
 # WAS GESICHERT WIRD — und warum beides noetig ist
-#   1. Ein Tag auf origin/main. `main` IST die Auslieferung (GitHub Pages,
-#      Quelle main:/), also markiert der Tag exakt den Stand, der live war.
+#   1. Ein Tag auf origin/main. `main` IST die Auslieferung (Cloudflare Pages,
+#      vh-website-liefern.py nach jedem Push; GitHub Pages aus main:/ als
+#      Rückweg), also markiert der Tag exakt den Stand, der live war.
 #   2. Ein Archiv des Arbeitsbaums inkl. UNVERFOLGTER Dateien. Ein Tag sichert
 #      nur Committetes — die halbfertige Arbeit im Baum waere weg, und genau
 #      die ist beim Ausrollen am wertvollsten.

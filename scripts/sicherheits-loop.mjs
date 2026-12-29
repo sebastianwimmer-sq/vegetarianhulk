@@ -2,9 +2,10 @@
 /* sicherheits-loop.mjs — Sicherheit und Recht, Seite fuer Seite.
  *
  * WARUM
- * VH liegt auf GitHub Pages: der GANZE Branch wird ausgeliefert, und es gibt
- * keine HTTP-Header, die wir setzen koennten. Beides verschiebt die Pruefung
- * dorthin, wo sie sonst niemand macht — in die Dateien und in den Browser.
+ * VH liegt seit 29.12.2026 auf Cloudflare Pages: ausgeliefert wird nur, was die
+ * Erlaubnisliste in scripts/cf-bauen.mjs › darf() zulaesst, die Kopfzeilen kommen
+ * aus _headers. Beides wird hier gemessen: am Arbeitsbaum, im Browser und live
+ * (Kopfzeilen und interne Dateien gibt es nur live, also misst der Lauf sie dort).
  *
  * Am 18.09.2026 fand der erste Lauf: eine zweite, VERALTETE
  * Datenschutzerklaerung unter /legal-slim/ (Stand Juni, ohne Turnstile), eine
@@ -18,7 +19,9 @@
  *   Recht        Impressum und Datenschutz von JEDER Seite erreichbar ·
  *                Werbekennzeichnung, wo Partnerlinks stehen · keine zweite
  *                Fassung eines Rechtstexts · Lizenznennung wo noetig
- *   Flaeche      Waisen und interne Dateien, die trotzdem ausgeliefert werden
+ *   Flaeche      Waisen · interne Dateien: Erlaubnisliste laesst sie draussen, live 404
+ *   Kopfzeilen   live: HSTS, X-Frame-Options, nosniff, Permissions-Policy, CSP mit
+ *                frame-ancestors (fehlt eine = rot, nicht erreichbar = rot, nicht gemessen)
  *
  * Aufruf:  node scripts/sicherheits-loop.mjs [--live] [--selbsttest]
  *          --live prueft gegen vegetarianhulk.de statt gegen den Arbeitsbaum.
@@ -28,6 +31,8 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, relative, resolve } from 'node:path';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { darf } from './cf-bauen.mjs';
 
 const PW = '/opt/homebrew/lib/node_modules/playwright/index.mjs';
 let chromium;
@@ -53,8 +58,8 @@ const ERLAUBTE_HOSTS = {
 const ERLAUBT_KONSOLE = ['challenges.cloudflare.com'];
 
 /* Dateien, die zwar im Repo gebraucht werden, aber nichts im Netz zu suchen
-   haben. GitHub Pages kann sie nicht ausblenden — deshalb hier gelistet und
-   bewusst als GELB gefuehrt, solange sie kein Geheimnis enthalten. */
+   haben. Seit dem Umzug auf Cloudflare Pages laesst die Erlaubnisliste sie
+   draussen; der Lauf prueft das an darf() und live per 404. */
 const GEDULDET = {
   'workers/': 'Worker-Quelltext — wird per wrangler deployt, enthaelt keine Geheimnisse (gepruefte Bedingung)',
   'email-templates/': 'Vorlagen fuer den Tour-Newsletter, vom Bau-Skript gelesen',
@@ -182,14 +187,14 @@ async function seitePruefen(browser, basis, datei) {
     rot.push('Mixed Content: Ressource über http:// eingebunden');
 
   if (istEchteSeite && !/http-equiv\s*=\s*["']Content-Security-Policy/i.test(quelle))
-    gelb.push('keine CSP im Dokument (GitHub Pages lässt keine HTTP-Header zu)');
+    gelb.push('keine CSP im Dokument (die Kopfzeile setzt nur frame-ancestors, object-src, base-uri)');
 
   const blank = [...quelle.matchAll(/<a\b[^>]*target\s*=\s*["']_blank["'][^>]*>/gi)]
     .filter((m) => !/rel\s*=\s*["'][^"']*noopener/i.test(m[0]));
   if (blank.length) gelb.push(`${blank.length}× target="_blank" ohne rel="noopener"`);
 
   if (istVorlage) {
-    gelb.push('interne Datei, wird von GitHub Pages trotzdem ausgeliefert');
+    if (darf(datei)) rot.push('interne Datei steht in der Erlaubnisliste (cf-bauen.mjs › darf) und wird ausgeliefert');
   } else if (!verlinkt.has(datei) && datei !== 'index.html' && datei !== '404.html') {
     gelb.push('Waise: von keiner Seite verlinkt, aber abrufbar');
   }
@@ -285,6 +290,67 @@ export function amazonHinweisFehlt(quelle) {
     + `(${sprache}: „${AMAZON_HINWEIS[sprache][0]}.“)`;
 }
 
+/* ---------- Kopfzeilen und interne Dateien, live ---------- */
+
+/* Pflicht je HTML-Antwort (29.12.2026, nach dem Umzug: _headers). Fehlt eine, ist es rot. */
+export function kopfzeilenFehlen(get) {
+  const f = [];
+  const hsts = get('strict-transport-security') || '';
+  const alter = Number((hsts.match(/max-age=(\d+)/i) || [])[1] || 0);
+  if (!alter) f.push('Strict-Transport-Security' + (hsts ? ' (max-age 0)' : ''));
+  if (!/^(deny|sameorigin)$/i.test((get('x-frame-options') || '').trim())) f.push('X-Frame-Options');
+  if ((get('x-content-type-options') || '').trim().toLowerCase() !== 'nosniff') f.push('X-Content-Type-Options nosniff');
+  if (!(get('permissions-policy') || '').trim()) f.push('Permissions-Policy');
+  if (!/frame-ancestors/i.test(get('content-security-policy') || '')) f.push('Content-Security-Policy mit frame-ancestors');
+  return f;
+}
+
+export const KOPF_PFADE = ['/', '/en/', '/touren/', '/impressum.html'];
+const INTERN_ORDNER = ['.github/', 'docs/', 'email-templates/', 'mail-templates/', 'scripts/', 'workers/'];
+
+/* Je interner Ordner die erste Datei, die die Erlaubnisliste draussen laesst: sie muss live 404 sein. */
+export function internProben(dateienListe, darfFn = darf) {
+  const proben = [];
+  for (const o of INTERN_ORDNER) {
+    const p = dateienListe.find((d) => d.startsWith(o) && !darfFn(d));
+    if (p) proben.push(p);
+  }
+  return proben;
+}
+
+export function internBefund(pfad, status) {
+  if (status === null) return `/${pfad}: nicht erreichbar — nicht gemessen`;
+  return status === 404 ? null : `/${pfad}: live ${status} statt 404 — interne Datei wird ausgeliefert`;
+}
+
+async function holen(url) {
+  try {
+    const r = await fetch(url, { redirect: 'follow', headers: { 'User-Agent': 'vh-sicherheits-loop' } });
+    return { status: r.status, get: (k) => r.headers.get(k) };
+  } catch (e) { return { status: null, fehler: String(e.message || e).slice(0, 80) }; }
+}
+
+async function livePruefen() {
+  const rot = [];
+  for (const p of KOPF_PFADE) {
+    const r = await holen('https://vegetarianhulk.de' + p);
+    if (r.status === null) { rot.push(`Kopfzeilen ${p}: nicht erreichbar (${r.fehler}) — nicht gemessen`); continue; }
+    const f = kopfzeilenFehlen(r.get);
+    console.log(`  ${f.length ? '🔴' : '🟢'} Kopfzeilen ${p} (${r.status})${f.length ? ': fehlt ' + f.join(', ') : ''}`);
+    if (f.length) rot.push(`Kopfzeilen ${p}: fehlt ${f.join(', ')}`);
+  }
+  const liste = execFileSync('git', ['ls-files'], { cwd: WURZEL, encoding: 'utf8' }).split('\n').filter(Boolean);
+  const proben = internProben(liste);
+  if (!proben.length) rot.push('interne Dateien: keine Probe gefunden — nicht gemessen');
+  for (const p of proben) {
+    const r = await holen('https://vegetarianhulk.de/' + p);
+    const b = internBefund(p, r.status);
+    console.log(`  ${b ? '🔴' : '🟢'} intern /${p}: ${r.status ?? 'nicht erreichbar'}`);
+    if (b) rot.push(b);
+  }
+  return rot;
+}
+
 /* ---------- Lauf ---------- */
 
 if (SELBSTTEST) {
@@ -317,6 +383,32 @@ if (SELBSTTEST) {
   for (const [name, q, rotSoll] of faelle) {
     if (Boolean(amazonHinweisFehlt(q)) !== rotSoll) { console.error(`✗ SELBSTTEST Amazon-Hinweis: ${name}`); process.exit(1); }
   }
+  const kopf = (o) => (k) => o[k];
+  const voll = { 'strict-transport-security': 'max-age=2592000', 'x-frame-options': 'DENY', 'x-content-type-options': 'nosniff',
+    'permissions-policy': 'camera=()', 'content-security-policy': "frame-ancestors 'none'" };
+  const kf = [
+    ['alle Kopfzeilen da', voll, 0],
+    ['HSTS fehlt', { ...voll, 'strict-transport-security': undefined }, 1],
+    ['HSTS max-age 0', { ...voll, 'strict-transport-security': 'max-age=0' }, 1],
+    ['X-Frame-Options ALLOWALL', { ...voll, 'x-frame-options': 'ALLOWALL' }, 1],
+    ['nosniff fehlt', { ...voll, 'x-content-type-options': undefined }, 1],
+    ['Permissions-Policy fehlt', { ...voll, 'permissions-policy': undefined }, 1],
+    ['CSP ohne frame-ancestors', { ...voll, 'content-security-policy': "object-src 'none'" }, 1],
+    ['gar keine (GitHub-Stand)', {}, 5],
+  ];
+  for (const [name, o, n] of kf) {
+    if (kopfzeilenFehlen(kopf(o)).length !== n) { console.error(`✗ SELBSTTEST Kopfzeilen: ${name}`); process.exit(1); }
+  }
+  const liste = ['index.html', 'email-templates/assets/kopf.jpg', 'email-templates/willkommen.html', 'scripts/x.mjs', 'workers/a/w.js'];
+  const pr = internProben(liste);
+  if (pr.includes('email-templates/assets/kopf.jpg') || !pr.includes('email-templates/willkommen.html') || !pr.includes('scripts/x.mjs'))
+    { console.error(`✗ SELBSTTEST interne Proben: ${pr}`); process.exit(1); }
+  if (internProben(liste, () => true).length) { console.error('✗ SELBSTTEST: alles erlaubt muss keine Probe ergeben'); process.exit(1); }
+  if (internBefund('scripts/x.mjs', 404) !== null || !internBefund('scripts/x.mjs', 200) || !/nicht gemessen/.test(internBefund('x', null)))
+    { console.error('✗ SELBSTTEST intern live: 404 grün, 200 rot, keine Antwort nicht gemessen'); process.exit(1); }
+  if (darf('email-templates/willkommen.html') || !darf('index.html'))
+    { console.error('✗ SELBSTTEST: Erlaubnisliste aus cf-bauen.mjs nicht wie erwartet'); process.exit(1); }
+  console.log('✓ Selbsttest: Kopfzeilen (8 Fälle: alle da grün, je eine fehlt rot, GitHub-Stand 5 rot), interne Dateien (Erlaubnisliste, live 404 grün / 200 rot / keine Antwort nicht gemessen).');
   console.log('✓ Selbsttest: Partnerlink ohne Kennzeichnung wird erkannt, saubere Seite nicht, Bestaetigungsdatei nur am Inhalt, Amazon-Pflichtsatz je Sprache (8 Fälle).');
   process.exit(0);
 }
@@ -344,6 +436,9 @@ if (s) s.close();
 const doppelt = await rechtstexteDoppelt();
 doppelt.forEach((z) => rotGesamt.push(z));
 
+console.log('\n── Live: Kopfzeilen und interne Dateien (vegetarianhulk.de)\n');
+(await livePruefen()).forEach((z) => rotGesamt.push(z));
+
 console.log('\n── Ergebnis');
 if (doppelt.length) {
   console.log('  Zweite Fassungen von Rechtstexten:');
@@ -353,7 +448,7 @@ console.log(`  🔴 ${rotGesamt.length} · 🟡 ${gelbGesamt.length}`);
 console.log('\n  Geduldet, weil im Repo gebraucht und ohne Geheimnis:');
 for (const [pfad, grund] of Object.entries(GEDULDET)) console.log(`    ${pfad} — ${grund}`);
 console.log('\n  Nicht abgedeckt, damit die Liste ehrlich bleibt:');
-console.log('    · HTTP-Header (HSTS, X-Frame-Options, nosniff): GitHub Pages lässt keine zu.');
+console.log('    · Kopfzeilen nur an ' + KOPF_PFADE.join(', ') + ' (alle Seiten teilen den /*-Block in _headers).');
 console.log('    · Rate-Limits der Worker-Endpunkte: nur durch echtes Hämmern prüfbar,');
 console.log('      das verbrennt das eigene Fenster. Siehe workers/vh-forms/worker.js.');
 console.log('    · Konten (2FA bei GitHub, Cloudflare, Brevo): kein API-Zugriff.');

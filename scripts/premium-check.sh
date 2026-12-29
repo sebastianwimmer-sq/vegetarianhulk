@@ -206,8 +206,6 @@ cat <<'OFFEN'
 
   Nicht abgedeckt — bewusst, damit die Liste ehrlich bleibt:
   · Turnstile-Widget-Modus (kein API-Zugriff, Cloudflare-Dashboard)
-  · Clickjacking-Schutz (frame-ancestors braucht einen HTTP-Header,
-    den GitHub Pages nicht zulaesst)
   · CLS-Ausreisser auf /newsletter/, wenn v3.css (66 kB) langsam kommt:
     live liegt der Median bei 0,01–0,015 und WebKit bei 0, einzelne Laeufe
     gehen auf 0,109. Loesungsweg waere kritisches CSS fuer den ersten

@@ -285,8 +285,10 @@ print_summary() {
 }
 
 # ── Audit G: Internal-Content-Guard (Pages-Leak) ──────
-# GitHub Pages served ALLES, was im deployten Tree liegt. Diese Pfade sind
-# intern und dürfen dort nie auftauchen — robots-Disallow reicht NICHT
+# GitHub Pages (github.io, Rückweg seit dem Umzug auf Cloudflare Pages 29.12.2026)
+# liefert weiter ALLES aus dem Branch; Cloudflare nur die Erlaubnisliste aus
+# scripts/cf-bauen.mjs. Diese Pfade sind intern und dürfen im Branch nie
+# auftauchen — robots-Disallow reicht NICHT
 # (Dateien bleiben direkt abrufbar). Default prüft HEAD (= Branch vor Merge);
 # mit AUDIT_GIT_REF=origin/main lässt sich der Live-Stand prüfen.
 INTERNAL_PATH_PATTERNS=(

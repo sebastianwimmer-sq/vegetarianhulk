@@ -2,7 +2,9 @@
 """Prueft, dass die ausgelieferte Seite nichts von fremden Hosts laedt.
 
 WARUM DIESES TOR
-GitHub Pages liefert den GANZEN Branch aus. Am 18.09.2026 lagen dadurch vier
+GitHub Pages lieferte bis zum Umzug auf Cloudflare Pages (29.12.2026) den GANZEN Branch
+aus; unter der github.io-Adresse tut es das weiter (Rückweg, Bilder der Mail-Signatur).
+Cloudflare liefert nur die Erlaubnisliste aus scripts/cf-bauen.mjs. Am 18.09.2026 lagen dadurch vier
 interne Prototyp-Ordner oeffentlich abrufbar unter vegetarianhulk.de — alle mit
 Status 200, von keiner Seite verlinkt, und sie luden **Google Fonts direkt von
 Google**. Das ist ein DSGVO-Punkt, kein Schoenheitsfehler: Besucher-IPs gingen
@@ -115,7 +117,7 @@ def main():
                   "zur Website gehoeren:")
             for d in ordner:
                 anzahl = sum(1 for _ in (WURZEL / d).rglob("*"))
-                print(f"    {d}/  ({anzahl} Eintraege) — GitHub Pages liefert sie mit aus")
+                print(f"    {d}/  ({anzahl} Eintraege) — im Branch, GitHub Pages (github.io) liefert sie mit aus")
         if befunde:
             print(f"✗ fremdhosts-check: {len(befunde)} Fremdaufruf(e):")
             for datei, host, url in befunde[:12]:

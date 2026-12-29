@@ -5,6 +5,8 @@
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, rmSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+// Als Modul geladen (sicherheits-loop.mjs liest darf()), läuft weder Selbsttest noch Bau (83, 29.12.2026)
+const alsSkript = Boolean(process.argv[1]) && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname);
 
 const ORDNER = new Set(["3-tage-reset", "assets", "berg-starter", "codes", "en", "fonts", "go", "js", "lieblingsprodukte",
   "links", "newsletter", "partner-picks", "touren", "vendor", "weihnachtsmarkt"]);
@@ -35,7 +37,7 @@ export function darf(p) {
   return (ORDNER.has(w) || UNTERORDNER.some((u) => p.startsWith(u))) && TYP.test(p);
 }
 
-if (process.argv.includes("--selbsttest")) {
+if (alsSkript && process.argv.includes("--selbsttest")) {
   process.chdir(resolve(import.meta.dirname, "..")); // auch aus einem fremden Ordner messbar (cloudflare-check startet Tore ohne cwd)
   const f = [], ok = (n, b) => b || f.push(n);
   for (const p of ["index.html", "en/index.html", "404.html", "touren/hochalm-heutal/index.html", "email-templates/assets/kopf.jpg", "links/index.html",
@@ -68,7 +70,9 @@ if (process.argv.includes("--selbsttest")) {
 }
 
 const ziel = process.argv[2];
-if (!ziel) { console.error("Ausgabeordner fehlt"); process.exit(2); }
+if (alsSkript && !ziel) { console.error("Ausgabeordner fehlt"); process.exit(2); }
+if (alsSkript) bauen();
+function bauen() {
 const aus = resolve(ziel);
 if (aus === resolve(".") || !/cf-aus/.test(aus)) { console.error("Ausgabe nur in einen Ordner, der cf-aus heißt"); process.exit(2); }
 rmSync(aus, { recursive: true, force: true });
@@ -76,3 +80,4 @@ const alle = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split
 for (const p of rein) { mkdirSync(dirname(join(aus, p)), { recursive: true }); cpSync(p, join(aus, p)); }
 writeFileSync(join(aus, "_headers"), kopfzeilenDatei(existsSync("_headers") ? readFileSync("_headers", "utf8") : ""));
 console.log("cf-bauen: " + rein.length + " Dateien, " + (alle.length - rein.length) + " bleiben privat");
+}
