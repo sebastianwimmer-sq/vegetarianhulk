@@ -33,6 +33,14 @@ const SELBSTTEST = process.argv.includes('--selbsttest');
 const PW = '/opt/homebrew/lib/node_modules/playwright/index.mjs';
 const LATTE = 0.95;   // darunter gilt ein Element als nicht lesbar
 
+/* Laeuft noch etwas, auf das sich Warten lohnt? Nur endliche Animationen, die an der Uhr haengen.
+   Eine scroll-gebundene (animation-timeline: view()/scroll()) steht im Zustand „running“, solange ihr
+   Bereich nicht zu Ende gescrollt ist, also moeglicherweise fuer immer: wer auf sie wartet, laeuft in den Timeout
+   (28.12.2026, Schwester-Tor bei social2scale: WebKit blieb bei Fortschritt 0.9999999 stehen). */
+const LAEUFT = `document.getAnimations().some((a) => a.playState === 'running'
+  && (!a.timeline || a.timeline === document.timeline)
+  && a.effect && a.effect.getComputedTiming().iterations !== Infinity)`;
+
 if (SELBSTTEST) {
   /* Fixture im Speicher: eine Seite, auf der ein Block haengen bleibt, muss
      rot werden — eine saubere gruen. Ohne beide Faelle weiss niemand, ob das
@@ -60,11 +68,28 @@ if (SELBSTTEST) {
 
   const kaputt = await messen(bauen(true));
   const sauber = await messen(bauen(false));
+
+  /* Ruhe-Regel: scroll-gebunden zaehlt nicht, an der Uhr zaehlt, endlos zaehlt nicht. */
+  const ruhe = async (regel) => {
+    await p.setContent(`<style>@keyframes k{from{opacity:.2}to{opacity:1}}
+      body{margin:0;height:3000px} div{height:300px;margin-top:300px;${regel}}</style><div>Text</div>`);
+    await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    return { laeuft: await p.evaluate(LAEUFT), alle: await p.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length) };
+  };
+  const scroll = await ruhe('animation:k linear both;animation-timeline:scroll()');
+  const uhr = await ruhe('animation:k 30s linear');
+  const endlos = await ruhe('animation:k 1s linear infinite');
   await b.close();
+
+  for (const [name, m] of [['scroll-gebunden', scroll], ['an der Uhr', uhr], ['endlos', endlos]])
+    if (m.alle !== 1) { console.error(`✗ SELBSTTEST: Probe „${name}“ laeuft gar nicht (${m.alle}), nicht gemessen.`); process.exit(1); }
+  if (scroll.laeuft) { console.error('✗ SELBSTTEST: scroll-gebundene Animation haelt die Ruhe auf.'); process.exit(1); }
+  if (!uhr.laeuft) { console.error('✗ SELBSTTEST: laufende Einblendung an der Uhr uebersehen.'); process.exit(1); }
+  if (endlos.laeuft) { console.error('✗ SELBSTTEST: Endlos-Animation haelt die Ruhe auf.'); process.exit(1); }
 
   if (kaputt !== 1) { console.error(`✗ SELBSTTEST: haengender Block nicht erkannt (${kaputt}).`); process.exit(1); }
   if (sauber !== 0) { console.error(`✗ SELBSTTEST: sauberer Block faelschlich gemeldet (${sauber}).`); process.exit(1); }
-  console.log('✓ Selbsttest: haengender Block wird rot, sauberer bleibt gruen.');
+  console.log('✓ Selbsttest: haengender Block wird rot, sauberer bleibt gruen, Ruhe zaehlt nur Animationen an der Uhr.');
   process.exit(0);
 }
 
@@ -90,6 +115,7 @@ for (const d of readdirSync(join(WURZEL, 'touren'), { withFileTypes: true })) {
 
 const browser = await chromium.launch();
 const befunde = [];
+const unruhig = [];
 let geprueft = 0;
 
 for (const pfad of seiten) {
@@ -105,6 +131,7 @@ for (const pfad of seiten) {
       }
       window.scrollTo(0, document.body.scrollHeight);
     });
+    await page.evaluate(`window.__laeuft = () => ${LAEUFT}`);
     /* Warten, bis Ruhe ist: zwei gleiche Messungen in Folge und keine
        laufende Animation mehr. Kein geratenes Zeitfenster. */
     await page.waitForFunction(() => {
@@ -113,8 +140,7 @@ for (const pfad of seiten) {
       /* Endlos-Animationen (Scroll-Hinweis, Puls, Lava) laufen per Definition
          immer — mit ihnen kam die Ruhe nie, jede Seite lief in den Timeout und
          wurde dann mitten in einer Einblendung gemessen. */
-      const laeuft = document.getAnimations().some((a) => a.playState === 'running'
-        && a.effect && a.effect.getComputedTiming().iterations !== Infinity);
+      const laeuft = window.__laeuft();
       window.__letzte = window.__letzte === undefined ? -1 : window.__vor;
       window.__vor = zahl;
       /* Die Seite scrollt weich (html { scroll-behavior: smooth }): der letzte Sprung nach unten
@@ -124,7 +150,7 @@ for (const pfad of seiten) {
          Ruhe heisst deshalb auch: unten angekommen. */
       const unten = Math.abs(scrollY + innerHeight - document.documentElement.scrollHeight) < 4;
       return !laeuft && unten && window.__letzte === zahl;
-    }, null, { timeout: 15000 }).catch(() => { /* Ruhe kam nicht — wird unten gemessen */ });
+    }, null, { timeout: 15000 }).catch(() => { unruhig.push(pfad); /* wird unten trotzdem gemessen, aber genannt */ });
 
     const offen = await page.evaluate((l) => [...document.querySelectorAll('.rv,.st,.zug')]
       .filter((e) => e.offsetParent !== null && +getComputedStyle(e).opacity < l)
@@ -141,6 +167,8 @@ for (const pfad of seiten) {
 
 await browser.close();
 if (server) await server.schliessen();
+
+if (unruhig.length) console.log(`🟡 ${unruhig.length} Seite(n) kamen in 15 s nicht zur Ruhe, dort im Lauf gemessen: ${unruhig.slice(0, 6).join(', ')}`);
 
 if (befunde.length) {
   console.error(`✗ sichtbar-check: ${befunde.length} Seite(n) mit haengendem Inhalt:`);
