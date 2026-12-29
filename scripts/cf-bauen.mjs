@@ -36,6 +36,7 @@ export function darf(p) {
 }
 
 if (process.argv.includes("--selbsttest")) {
+  process.chdir(resolve(import.meta.dirname, "..")); // auch aus einem fremden Ordner messbar (cloudflare-check startet Tore ohne cwd)
   const f = [], ok = (n, b) => b || f.push(n);
   for (const p of ["index.html", "en/index.html", "404.html", "touren/hochalm-heutal/index.html", "email-templates/assets/kopf.jpg", "links/index.html",
     "llms.txt", "robots.txt", "sitemap.xml", "9eac2b799928c827f254749620cd5c66.txt", "google44187d5a4a7fe3f1.html", "_headers", "v3.css", "go/nature-heart/index.html", "codes/partners.js"]) ok(p + " muss rein", darf(p));

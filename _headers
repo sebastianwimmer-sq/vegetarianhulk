@@ -1,0 +1,9 @@
+# Sicherheits-Kopfzeilen für Cloudflare Pages (29.12.2026). Cache-Control und noindex für pages.dev ergänzt scripts/cf-bauen.mjs.
+# Die ausführliche CSP steht je Seite im Meta-Tag. Hier steht nur, was das Meta-Tag nicht kann (frame-ancestors) und was überall gilt.
+/*
+  Strict-Transport-Security: max-age=2592000
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'
