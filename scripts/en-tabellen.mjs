@@ -14,9 +14,7 @@ const RAHMEN = [
   ['<a href="/impressum.html">Impressum</a>', '<a href="/impressum.html" hreflang="de">Legal notice (German)</a>'],
   ['<a href="/datenschutz.html">Datenschutz</a>', '<a href="/datenschutz.html" hreflang="de">Privacy (German)</a>'],
   ['<nav class="nav" aria-label="Hauptnavigation">', '<nav class="nav" aria-label="Main navigation">'],
-  ['<a href="/partner-picks/">P&amp;P</a>', '<a href="/en/partner-picks/">P&amp;P</a>'],
   ['<a class="center" href="/touren/">', '<a class="center" href="/en/hikes/">'],
-  ['<a href="/kooperationen.html">Brands</a>', '<a href="/en/brands/">Brands</a>'],
 ];
 const START = ['<a href="/">Start</a>', '<a href="/en/">Home</a>'];
 const NEWS = ['<a href="/newsletter">News</a>', '<a href="/en/newsletter/">News</a>'];
@@ -234,7 +232,6 @@ const WILLKOMMEN = [
   ['>Ab jetzt meldet sich ab und zu ein kurzer Brief von mir: neue Touren zuerst, ehrliche Gedanken, ab und zu ein Vers, der mich trägt. Kein Spam, kein Verkaufs-Blabla.</p>',
     '>From now on you’ll get a short letter from me now and then: new hikes first, honest thoughts, sometimes a verse that carries me. No spam, no sales blah-blah.</p>'],
   ['https://vegetarianhulk.de/touren/', 'https://vegetarianhulk.de/en/hikes/'],
-  ['https://vegetarianhulk.de/kooperationen.html" target="_blank" style="color:#8FB79C;text-decoration:none;">Kooperationen</a>', 'https://vegetarianhulk.de/en/brands/" target="_blank" style="color:#8FB79C;text-decoration:none;">Brands</a>'],
   ['Du bekommst diese Mail, weil du dich für den Berg-Starter eingetragen hast.<br>', 'You’re getting this email because you signed up for the Hike Starter.<br>'],
 ];
 
@@ -257,7 +254,6 @@ const NEUE_TOUR = [
   ['>&bdquo;{{ VERS_TEXT }}&ldquo;</p>', '>&ldquo;{{ VERS_TEXT }}&rdquo;</p>'],
   ['>{{ VERS_STELLE }} · Schlachter 2000</p>', '>{{ VERS_STELLE }} · King James Version</p>'],
   ['https://vegetarianhulk.de/touren/', 'https://vegetarianhulk.de/en/hikes/'],
-  ['https://vegetarianhulk.de/kooperationen.html" target="_blank" style="color:{{ FARBE_text_leise }};text-decoration:none;">Kooperationen</a>', 'https://vegetarianhulk.de/en/brands/" target="_blank" style="color:{{ FARBE_text_leise }};text-decoration:none;">Brands</a>'],
   ['Du bekommst diese Mail, weil du dich für den Berg-Starter eingetragen hast.<br>', 'You’re getting this email because you signed up for the Hike Starter.<br>'],
 ];
 

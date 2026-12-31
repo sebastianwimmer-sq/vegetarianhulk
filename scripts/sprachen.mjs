@@ -27,9 +27,6 @@ const TOUREN = ['drachenwand', 'fellhorn', 'hochalm-heutal', 'hoerndlwand', 'kne
 export const PAARE = [
   { de: '/', en: '/en/' },
   // ohne .html (28.12.2026): Cloudflare Pages leitet /x.html auf /x um, Canonical und Sitemap zeigen auf die Endadresse
-  { de: '/kooperationen', en: '/en/brands/' },
-  { de: '/anfrage', en: '/en/brand-inquiry/' },
-  { de: '/partner-picks/', en: '/en/partner-picks/' },
   { de: '/touren/', en: '/en/hikes/' },
   { de: '/newsletter/', en: '/en/newsletter/' },
   { de: '/weihnachtsmarkt/', en: '/en/christmas-markets/' },

@@ -15,7 +15,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..');
-const DATEIEN = ['js/anfrage.js', 'newsletter-form.js', 'weihnachtsmarkt/radar.js'];
+// js/anfrage.js ist mit der Anfrageseite weg (31.12.2026, privat ab 2027).
+const DATEIEN = ['newsletter-form.js', 'weihnachtsmarkt/radar.js'];
 const NEU = 'https://forms.vegetarianhulk.de';
 const ALT = 'https://vh-forms.peaking.workers.dev';
 const MUSTER = /\/\* rueckfall:anfang \*\/([\s\S]*?)\/\* rueckfall:ende \*\//;

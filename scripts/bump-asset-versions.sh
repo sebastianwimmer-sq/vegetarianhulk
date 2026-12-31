@@ -30,9 +30,6 @@ ASSETS=(
   touren/tour.js
   js/404.js
   js/danke.js
-  js/kooperationen.js
-  js/partner-picks.js
-  js/anfrage.js
   js/touren-hub.js
   relief3d.js
   motion-reveal.js
@@ -40,7 +37,6 @@ ASSETS=(
   newsletter-form.js
   danke-block.js
   newsletter/form.js
-  lieblingsprodukte/products.js
   weihnachtsmarkt/radar.css
   weihnachtsmarkt/radar.js
   weihnachtsmarkt/schirm.js

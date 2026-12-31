@@ -31,10 +31,7 @@
   var weg = location.pathname.replace(/index\.html$/, '');
   var Z = en ? {
     touren: ['All hikes', 'Hulk Hikes', '/en/hikes/'],
-    picks: ['Gear', 'Partner Picks', '/en/partner-picks/'],
     nl: ['Next summit first', 'Newsletter', '/en/newsletter/'],
-    brands: ['What I do', 'For brands', '/en/brands/'],
-    anfrage: ['Work with me', 'Inquiry', '/en/brand-inquiry/'],
     berg3d: ['Watzmann in 3D', 'Home', '/en/#grat'],
     start: ['Back', 'Home', '/en/'],
     erste: ['First hike', 'Hulk Hikes', '/en/hikes/'],
@@ -43,10 +40,7 @@
     insta: 'On the trail', kicker: 'Where it goes from here', label: 'Ways on'
   } : {
     touren: ['Alle Touren', 'Hulk Hikes', '/touren/'],
-    picks: ['Ausrüstung', 'Partner-Picks', '/partner-picks/'],
     nl: ['Nächster Gipfel zuerst', 'Newsletter', '/newsletter'],
-    brands: ['Was ich mache', 'Für Brands', '/kooperationen.html'],
-    anfrage: ['Zusammenarbeiten', 'Anfrage', '/anfrage.html'],
     berg3d: ['Watzmann in 3D', 'Start', '/#grat'],
     start: ['Zurück', 'Start', '/'],
     erste: ['Erste Tour', 'Hulk Hikes', '/touren/'],
@@ -55,12 +49,9 @@
     insta: 'Unterwegs', kicker: 'Wie es weitergeht', label: 'Weiter von hier'
   };
   var paar =
-    /^\/(touren|en\/hikes)\/[^/]+\/$/.test(weg) ? ['touren', 'picks'] :
-    /^\/(touren|en\/hikes)\/$/.test(weg) ? ['picks', 'berg3d'] :
-    /^\/(kooperationen\.html|en\/brands\/)$/.test(weg) ? ['anfrage', 'schauen'] :
-    /^\/(anfrage\.html|en\/brand-inquiry\/)$/.test(weg) ? ['brands', 'schauen'] :
-    /^\/(newsletter|berg-starter|en\/newsletter|en\/hike-starter)\/$/.test(weg) ? ['erste', 'picks'] :
-    /^\/(partner-picks|en\/partner-picks)\/$/.test(weg) ? ['wo', 'nl'] :
+    /^\/(touren|en\/hikes)\/[^/]+\/$/.test(weg) ? ['touren', 'nl'] :
+    /^\/(touren|en\/hikes)\/$/.test(weg) ? ['nl', 'berg3d'] :
+    /^\/(newsletter|berg-starter|en\/newsletter|en\/hike-starter)\/$/.test(weg) ? ['erste', 'berg3d'] :
     /^\/(danke\.html|en\/thanks\/)$/.test(weg) ? ['erste', 'start'] :
     ['start', 'touren'];
   function schild(k, art) {

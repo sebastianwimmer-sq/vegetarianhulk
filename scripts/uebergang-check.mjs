@@ -88,10 +88,11 @@ pruefen('Pin -> Hochalm', await lesen(), 'hoch', 'tour-hochalm-heutal');
 
 // 4) gleiche Ebene ueber die Nav
 await seite.waitForTimeout(700);
-await seite.goto(`${BASIS}/partner-picks/`, { waitUntil: 'load' });
+// (bis 31.12.2026 Picks -> Kooperationen; beide Seiten sind beendet, privat ab 2027)
+await seite.goto(`${BASIS}/newsletter/`, { waitUntil: 'load' });
 await seite.waitForTimeout(600);
-await Promise.all([seite.waitForURL(/kooperationen/), seite.locator('.nav a[href*="kooperationen"]').first().click()]);
-pruefen('Picks -> Kooperationen (Nav)', await lesen(), 'quer', null);
+await Promise.all([seite.waitForURL(/\/touren\/$/), seite.locator('.nav a[href="/touren/"]').first().click()]);
+pruefen('Newsletter -> Touren (Nav)', await lesen(), 'quer', null);
 
 await browser.close();
 server.close();

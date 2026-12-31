@@ -31,33 +31,9 @@ CONTROL = "var(--r-control)"
 
 ZUORDNUNG = {
     "404.html": {".err-anker": KARTE},
-    "anfrage.html": {
-        ".anf-card": KARTE,
-        ".anf-figs": CONTROL,
-        '.anf-card input[type="text"]': CONTROL,
-        ".anf-chip span": CONTROL,     # war 999px (Pille)
-        ".anf-error": CONTROL,
-    },
     "danke.html": {".ty-card": KARTE, ".ty-detail": CONTROL},
     "datenschutz.html": {".legal-doc": KARTE},
     "impressum.html": {".legal-doc": KARTE},
-    "kooperationen.html": {
-        ".koop-stage__frame": KARTE,
-        ".koop-cream": KARTE,
-        ".koop-flow__rail": KARTE,
-        ".koop-ab-panel": KARTE,
-        ".koop-pkg-hero": KARTE,
-        ".koop-close__card": KARTE,
-        ".koop-stage img": CONTROL,
-        ".koop-reel__brandchip": CONTROL,
-        ".koop-yield-signal": CONTROL,
-        ".koop-ab-paytag": CONTROL,
-        ".koop-pkg-flag": CONTROL,
-        ".koop-offer": CONTROL,
-        ".koop-pill": CONTROL,
-        ".koop-notiz": CONTROL,
-        ".koop-faq details": CONTROL,
-    },
     "berg-starter/index.html": {
         ".bs-sheet": KARTE,
         ".bs-end": KARTE,
@@ -72,13 +48,6 @@ ZUORDNUNG = {
         ".repeat-inner": KARTE,
         ".nl-benefit": CONTROL,
         ".sticky-cta": CONTROL,
-    },
-    "partner-picks/index.html": {
-        ".pp-card": KARTE,
-        ".pp-code": CONTROL,
-        ".pp-copy": CONTROL,
-        ".pp-pending": CONTROL,
-        ".pp-noscript": CONTROL,
     },
 }
 

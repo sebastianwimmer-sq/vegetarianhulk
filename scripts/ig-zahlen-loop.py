@@ -114,7 +114,12 @@ def ausliefern(heute, trocken):
 def main(trocken=False):
     heute = datetime.date.today()
     baum_bereit()
-    stand = stand_aus(open(os.path.join(BAUM, 'kooperationen.html'), encoding='utf8').read())
+    seite = open(os.path.join(BAUM, 'kooperationen.html'), encoding='utf8').read()
+    if 'data-ig' not in seite:
+        # Brands-Seiten beendet (Sebi 31.12.2026: privat ab 2027): nichts mehr zu zaehlen, launchd com.vh.ig-zahlen kann aus.
+        log('Brands-Seiten beendet, keine Zahlen mehr zu pflegen')
+        return 0
+    stand = stand_aus(seite)
     alter = alter_tage(stand, heute)
     if alter < FAELLIG_TAGE and not trocken:
         log(f'Stand {stand}, {alter} Tage — noch nicht faellig')
