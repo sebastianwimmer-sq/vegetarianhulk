@@ -19,12 +19,6 @@
                  Leer = Monogramm-Platzhalter.
      active      Pflicht — false = nicht rendern
 
-   ── KANAL-REGEL (verbindlich) ───────────────────────────────
-   Produkte, die es bei Nature Heart ODER Alpin Loacker gibt, werden
-   AUSSCHLIESSLICH über deren Affiliate-Link/Code verlinkt (siehe
-   /codes) — NIEMALS über Amazon. Amazon nur für Produkte, die WEDER
-   NH NOCH AL führen. Die aktuellen 4 Geräte sind reines Creator-Gear,
-   kein Konflikt. Bei neuem Produkt zuerst NH/AL-Sortiment prüfen.
 
    ── otonOffen ──
    true = die Zeile ist nur sachlich (was das Ding IST), Sebis eigener Satz

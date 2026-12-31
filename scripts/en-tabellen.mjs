@@ -143,7 +143,7 @@ const STARTER = [
   ['<h2>Was wirklich mitkommt.</h2>', '<h2>What really comes along.</h2>'],
   ['<h3>Im Rucksack<small>Mehr brauchst du nicht</small></h3>', '<h3>In the backpack<small>That’s all you need</small></h3>'],
   ['<span><b>Feste Wanderschuhe</b> mit Profil — keine Turnschuhe</span>', '<span><b>Sturdy hiking boots</b> with good tread — no sneakers</span>'],
-  ['<span><b>Stöcke</b> — die von Alpin Loacker sind echt goat</span>', '<span><b>Poles</b> — the ones from Alpin Loacker are honestly goat</span>'],
+  ['<span><b>Stöcke</b> — bergab Gold wert</span>', '<span><b>Poles</b> — worth their weight on the way down</span>'],
   ['<span><b>Sonnenbrille</b> + Creme + Cap — oben knallt\'s</span>', '<span><b>Sunglasses</b> + sunscreen + cap — the sun hits hard up top</span>'],
   ['<span><b>Mind. 1,5 L Wasser</b> + Brotzeit</span>', '<span><b>At least 1.5 L of water</b> + a snack</span>'],
   ['<span><b>Regenjacke + warme Schicht</b> — Berg = Wetterwechsel</span>', '<span><b>Rain jacket + a warm layer</b> — mountain = changing weather</span>'],

@@ -40,7 +40,6 @@ ASSETS=(
   newsletter-form.js
   danke-block.js
   newsletter/form.js
-  codes/partners.js
   lieblingsprodukte/products.js
   weihnachtsmarkt/radar.css
   weihnachtsmarkt/radar.js

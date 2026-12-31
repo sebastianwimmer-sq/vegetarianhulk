@@ -41,7 +41,7 @@ if (alsSkript && process.argv.includes("--selbsttest")) {
   process.chdir(resolve(import.meta.dirname, "..")); // auch aus einem fremden Ordner messbar (cloudflare-check startet Tore ohne cwd)
   const f = [], ok = (n, b) => b || f.push(n);
   for (const p of ["index.html", "en/index.html", "404.html", "touren/hochalm-heutal/index.html", "email-templates/assets/kopf.jpg", "links/index.html",
-    "llms.txt", "robots.txt", "sitemap.xml", "9eac2b799928c827f254749620cd5c66.txt", "google44187d5a4a7fe3f1.html", "_headers", "v3.css", "go/nature-heart/index.html", "codes/partners.js"]) ok(p + " muss rein", darf(p));
+    "llms.txt", "robots.txt", "sitemap.xml", "9eac2b799928c827f254749620cd5c66.txt", "google44187d5a4a7fe3f1.html", "_headers", "v3.css", "go/nature-heart/index.html", "codes/index.html"]) ok(p + " muss rein", darf(p));
   for (const p of ["docs/dns/zone-vegetarianhulk.json", "scripts/x.mjs", "workers/vh-forms/src/index.js", "mail-templates/a.html", "email-templates/willkommen.html",
     "email-templates/daten.json", "release/v3.tar.gz.enc", ".github/workflows/x.yml", "CNAME", "_config.yml", "SICHERHEIT.md", "touren/HUB-WORKFLOW.md",
     "assets/og/README.md", "neuerordner/x.html", "_pausiert/x.html"]) ok(p + " darf nicht rein", !darf(p));
