@@ -39,7 +39,7 @@
     pauseKopf: 'The radar is back in November.', pauseUnter: 'With Christmas markets near you and their dates.',
     pauseFrage: 'Shall I let you know when it starts?', pauseVersprechen: 'I will write as soon as the new dates are in. That is one or two emails a year.',
     rbKopf: function (s) { return 'The radar, Christmas ' + s.jahr; },
-    rbText: function (s) { return zahl(s.maerkte) + ' markets in Germany and just across the Austrian border were on the radar, ' + zahl(s.bestaetigt) + ' of them with a confirmed ' + s.jahr + ' date. According to the sources, the last market was open until ' + datumLang(s.saison_ende) + '.'; },
+    rbText: function (s) { return zahl(s.maerkte) + ' markets in Germany and just across the Austrian border were on the radar, ' + zahl(s.bestaetigt) + ' of them with a confirmed ' + s.jahr + ' date. According to the sources, the last market ' + (iso(heute()) > s.saison_ende ? 'was' : 'is') + ' open until ' + datumLang(s.saison_ende) + '.'; },
     rbQuelle: function (s) { return 'Last update ' + datumLang(s.gebaut) + '. Dates as stated by the sources, without guarantee. Location data © OpenStreetMap contributors. Dates: open data of the German tourism boards via the German National Tourist Board, City of Essen, and the organisers’ pages.'; },
     funkenAn: 'Pause snow', funkenAus: 'Resume snow',
     bescheid: { dabei: 'You are in. I will write when something happens on the radar.', 'anmeldung-abgelaufen': 'The link from the email has expired. Just sign up again.', 'anmeldung-fehler': 'Signing up did not work. Please try again or write to ' }, laeuft: 'Open now', ab: 'from ',
@@ -66,7 +66,7 @@
     pauseKopf: 'Im November ist der Radar wieder da.', pauseUnter: 'Mit Weihnachtsmärkten in deiner Nähe und ihren Terminen.',
     pauseFrage: 'Soll ich dir Bescheid geben, wenn er startet?', pauseVersprechen: 'Ich schreibe dir, sobald die neuen Termine drin sind. Das sind ein bis zwei Mails im Jahr.',
     rbKopf: function (s) { return 'Der Radar im Advent ' + s.jahr; },
-    rbText: function (s) { return zahl(s.maerkte) + ' Märkte in Deutschland und im grenznahen Österreich waren im Radar, ' + zahl(s.bestaetigt) + ' davon mit bestätigtem Termin ' + s.jahr + '. Der letzte Markt hatte laut Quelle bis ' + datumLang(s.saison_ende) + ' offen.'; },
+    rbText: function (s) { return zahl(s.maerkte) + ' Märkte in Deutschland und im grenznahen Österreich waren im Radar, ' + zahl(s.bestaetigt) + ' davon mit bestätigtem Termin ' + s.jahr + '. Der letzte Markt ' + (iso(heute()) > s.saison_ende ? 'hatte' : 'hat') + ' laut Quelle bis ' + datumLang(s.saison_ende) + ' offen.'; },
     rbQuelle: function (s) { return 'Stand ' + datumLang(s.gebaut) + '. Termine laut Quelle, ohne Gewähr. Ortsdaten © OpenStreetMap-Mitwirkende. Termine: offene Daten der Tourismusverbände über die Deutsche Zentrale für Tourismus, Stadt Essen und die Seiten der Veranstalter.'; },
     funkenAn: 'Schnee anhalten', funkenAus: 'Schnee weiter',
     bescheid: { dabei: 'Du bist dabei. Ich melde mich, wenn sich am Radar etwas tut.', 'anmeldung-abgelaufen': 'Der Link aus der Mail ist abgelaufen. Trag dich einfach nochmal ein.', 'anmeldung-fehler': 'Das Eintragen hat nicht geklappt. Versuch es nochmal oder schreib an ' }, laeuft: 'Jetzt offen', ab: 'ab ',
@@ -307,7 +307,9 @@
   });
   /* Nach dem letzten Markttag laut Quelle schaltet die Seite von selbst in die Pause: kein Suchfeld mehr, oben „Bescheid geben“,
      darunter der Rückblick mit den Zahlen aus stand.json. Kommen im Herbst neue Termine, rückt saison_ende nach vorn und die Suche ist wieder da. */
-  function nachSaison(s) { return !!(s && s.saison_ende && iso(heute()) > s.saison_ende); }
+  /* geschlossen_ab: von Hand vorgezogene Pause (Sebi 02.01.2027: „kann dann auch ins Archiv“). Der erste Datenlauf im Herbst schreibt
+     stand.json neu und ohne das Feld, damit ist der Radar wieder offen. */
+  function nachSaison(s) { return !!(s && ((s.saison_ende && iso(heute()) > s.saison_ende) || (s.geschlossen_ab && iso(heute()) >= s.geschlossen_ab))); }
   function zeigePause(s) {
     pausiert = true; seite.classList.add('wm-pause');
     [form, vertrauenEl, auftaktEl, arbeit, rueck].forEach(function (x) { x.hidden = true; });

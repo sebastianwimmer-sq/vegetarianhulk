@@ -36,7 +36,9 @@ export function stichtage(liste, ende) {
   const n = new Date(`${ende}T12:00:00Z`); n.setUTCDate(n.getUTCDate() + 1);
   return { vor, nach: n.toISOString().slice(0, 10) };
 }
-const { vor: VOR, nach: NACH } = stichtage(maerkte, stand.saison_ende);
+const { vor: VOR, nach: NACH_ENDE } = stichtage(maerkte, stand.saison_ende);
+/* Von Hand vorgezogene Pause (stand.json › geschlossen_ab): dann ist schon dieser Tag der erste Pausentag */
+const NACH = stand.geschlossen_ab && (!NACH_ENDE || stand.geschlossen_ab < NACH_ENDE) ? stand.geschlossen_ab : NACH_ENDE;
 const uhr = (tag) => new Date(`${tag}T12:00:00`);
 /* Postleitzahl fuer die Suche: Burghausen, solange dort Maerkte laufen; sonst die mit den meisten offenen Maerkten im
    Umkreis von 25 km. 22.12.2026: um 84489 waren alle Maerkte mit Termin vorbei, die Seite blendet sie (richtig) aus,
@@ -243,7 +245,7 @@ async function pause(browser, kontext, pfad, name, sprache) {
   await s.goto(basis + pfad);
   pruef((await s.locator('html').getAttribute('lang')) === sprache, `${name}: Sprache der Seite ist nicht ${sprache}`);
   const da = await s.waitForFunction(() => { const b = document.querySelector('.wm-rueckblick'); return b && !b.hidden && b.getBoundingClientRect().height > 0; }, null, { timeout: 8000 }).then(() => true, () => false);
-  pruef(da, `${name}: am ${NACH} (Tag nach dem letzten Markttag ${stand.saison_ende}) steht kein Rückblick da`);
+  pruef(da, `${name}: am ${NACH} (erster Pausentag, letzter Markttag ${stand.saison_ende}) steht kein Rückblick da`);
   if (!da) { await k.close(); return; }
   await s.evaluate(() => document.getAnimations().forEach((a) => { if (a.effect?.getComputedTiming().iterations !== Infinity) a.finish(); }));
   for (const [sel, was] of [['#wm-form', 'Suchfeld'], ['.wm-auftakt', 'Liste „offen und bald los“'], ['.wm-arbeit', 'Filter und Treffer'], ['.wm-rueck', 'Rückmeldung zur Suche']])
@@ -253,6 +255,8 @@ async function pause(browser, kontext, pfad, name, sprache) {
   for (const [wert, was] of [[zahlen(stand.maerkte), 'Zahl der Märkte'], [zahlen(stand.bestaetigt), 'Zahl mit bestätigtem Termin']])
     pruef(blick.includes(wert), `${name}: Rückblick nennt die ${was} aus stand.json nicht (${wert})`);
   pruef(/\d{4}/.test(blick) && blick.includes(String(+stand.saison_ende.slice(8, 10))), `${name}: Rückblick nennt den letzten Markttag laut Quelle nicht (${stand.saison_ende})`);
+  const laeuftNoch = NACH <= stand.saison_ende, soll = sprache === 'en' ? (laeuftNoch ? 'market is open' : 'market was open') : (laeuftNoch ? 'Markt hat ' : 'Markt hatte ');
+  pruef(blick.includes(soll), `${name}: Rückblick spricht in der falschen Zeit vom letzten Markt (erwartet „${soll}“)`);
   pruef(/November/.test(await s.locator('.wm-kopf').innerText()), `${name}: Kopf der Seite sagt nicht, was im November kommt`);
   // die eine Handlung: Mailfeld „Bescheid geben“ über dem Falz, ohne zu scrollen
   const feld = await s.locator('vh-newsletter-form').evaluate((e) => { const i = e.shadowRoot?.querySelector('input[type="email"]'); if (!i) return null; const r = i.getBoundingClientRect(); return { unten: r.bottom, h: r.height }; });
